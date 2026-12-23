@@ -1,0 +1,162 @@
+import 'package:flutter/material.dart';
+
+/// Hand-written localisation layer for Arabic and English.
+///
+/// Kept dependency-free on purpose: the strings live in this file, so the
+/// app has no code-generation step and runs the same offline.
+class AppLocalizations {
+  const AppLocalizations(this.locale);
+
+  final Locale locale;
+
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+  ];
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  static AppLocalizations of(BuildContext context) {
+    final AppLocalizations? instance =
+        Localizations.of<AppLocalizations>(context, AppLocalizations);
+    assert(instance != null, 'AppLocalizations is not registered');
+    return instance ?? const AppLocalizations(Locale('en'));
+  }
+
+  bool get isArabic => locale.languageCode == 'ar';
+
+  String text(String key) {
+    final Map<String, String> table =
+        _values[locale.languageCode] ?? _values['en']!;
+    return table[key] ?? _values['en']![key] ?? key;
+  }
+
+  // Common strings used by more than one screen.
+  String get appTitle => text('appTitle');
+  String get catalog => text('catalog');
+  String get cart => text('cart');
+  String get checkout => text('checkout');
+  String get search => text('search');
+  String get all => text('all');
+  String get addToCart => text('addToCart');
+  String get goToCart => text('goToCart');
+  String get emptyCart => text('emptyCart');
+  String get emptyCartBody => text('emptyCartBody');
+  String get continueShopping => text('continueShopping');
+  String get subtotal => text('subtotal');
+  String get shipping => text('shipping');
+  String get total => text('total');
+  String get quantity => text('quantity');
+  String get remove => text('remove');
+  String get placeOrder => text('placeOrder');
+  String get fullName => text('fullName');
+  String get phone => text('phone');
+  String get address => text('address');
+  String get orderPlaced => text('orderPlaced');
+  String get orderPlacedBody => text('orderPlacedBody');
+  String get backToCatalog => text('backToCatalog');
+  String get demoNotice => text('demoNotice');
+  String get description => text('description');
+  String get relatedProducts => text('relatedProducts');
+  String get language => text('language');
+  String get fieldRequired => text('fieldRequired');
+  String get loading => text('loading');
+  String get errorGeneric => text('errorGeneric');
+  String get retry => text('retry');
+  String get free => text('free');
+  String get rating => text('rating');
+
+  static const Map<String, Map<String, String>> _values =
+      <String, Map<String, String>>{
+    'en': <String, String>{
+      'appTitle': 'Marketo',
+      'catalog': 'Catalog',
+      'cart': 'Cart',
+      'checkout': 'Checkout',
+      'search': 'Search products',
+      'all': 'All',
+      'addToCart': 'Add to cart',
+      'goToCart': 'Go to cart',
+      'emptyCart': 'Your cart is empty',
+      'emptyCartBody': 'Browse the catalog and add something you like.',
+      'continueShopping': 'Continue shopping',
+      'subtotal': 'Subtotal',
+      'shipping': 'Shipping',
+      'total': 'Total',
+      'quantity': 'Quantity',
+      'remove': 'Remove',
+      'placeOrder': 'Place order',
+      'fullName': 'Full name',
+      'phone': 'Phone number',
+      'address': 'Delivery address',
+      'orderPlaced': 'Order received',
+      'orderPlacedBody':
+          'We saved your order. A team member will call you to confirm the '
+              'delivery details.',
+      'backToCatalog': 'Back to catalog',
+      'demoNotice': 'Demo catalog - sample products, no live connection',
+      'description': 'Description',
+      'relatedProducts': 'You may also like',
+      'language': 'Language',
+      'fieldRequired': 'This field is required',
+      'loading': 'Loading...',
+      'errorGeneric': 'Something went wrong. Please try again.',
+      'retry': 'Retry',
+      'free': 'Free',
+      'rating': 'Rating',
+    },
+    'ar': <String, String>{
+      'appTitle': 'ماركتو',
+      'catalog': 'الكتالوج',
+      'cart': 'السلة',
+      'checkout': 'إتمام الأوردر',
+      'search': 'ابحث عن منتج',
+      'all': 'الكل',
+      'addToCart': 'أضف للسلة',
+      'goToCart': 'اذهب للسلة',
+      'emptyCart': 'السلة فاضية',
+      'emptyCartBody': 'اتفرج على الكتالوج وضيف اللي يعجبك.',
+      'continueShopping': 'كمل تسوق',
+      'subtotal': 'الإجمالي الفرعي',
+      'shipping': 'الشحن',
+      'total': 'الإجمالي',
+      'quantity': 'الكمية',
+      'remove': 'حذف',
+      'placeOrder': 'تأكيد الأوردر',
+      'fullName': 'الاسم بالكامل',
+      'phone': 'رقم الموبايل',
+      'address': 'عنوان التوصيل',
+      'orderPlaced': 'تم استلام الأوردر',
+      'orderPlacedBody':
+          'سجلنا الأوردر. حد من الفريق هيتواصل معاك لتأكيد تفاصيل التوصيل.',
+      'backToCatalog': 'رجوع للكتالوج',
+      'demoNotice': 'كتالوج تجريبي - منتجات نموذجية بدون اتصال مباشر',
+      'description': 'الوصف',
+      'relatedProducts': 'ممكن يعجبك كمان',
+      'language': 'اللغة',
+      'fieldRequired': 'الحقل ده مطلوب',
+      'loading': 'جاري التحميل...',
+      'errorGeneric': 'حصلت مشكلة. جرب تاني.',
+      'retry': 'إعادة المحاولة',
+      'free': 'مجاني',
+      'rating': 'التقييم',
+    },
+  };
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  bool isSupported(Locale locale) => AppLocalizations.supportedLocales
+      .any((Locale item) => item.languageCode == locale.languageCode);
+
+  @override
+  Future<AppLocalizations> load(Locale locale) async =>
+      AppLocalizations(locale);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
