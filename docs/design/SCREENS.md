@@ -7,6 +7,12 @@ Build order below is the order the app should be built in, not the frame order; 
 number is given so a screen can be found in the set. Where a frame and the spec disagree,
 the disagreement is listed under that screen's open questions rather than resolved here.
 
+## Exported frames
+
+The exported images are in `docs/design/frames/`: 62 PNGs, Arabic and English for each of the 31
+screens, every one 1170 × 2532 px. The file name carries the build order, the screen and the
+language, for example `18-categories-ar.png`. `00-manifest.txt` maps every file to its frame name.
+
 ## Global rules that apply to every screen
 
 - Master frame 390 × 844 pt. Safe area 44 pt top, 34 pt bottom; content box 390 × 766.

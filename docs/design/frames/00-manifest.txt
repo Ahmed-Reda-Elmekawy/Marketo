@@ -1,0 +1,68 @@
+Marketo app UI - named frame export
+Every PNG is 1170 x 2532 px, exported at 3x from a 390 x 844 pt master.
+File name: <number>-<screen>-<ar|en>.png. Arabic frames are RTL, English frames are the LTR mirror.
+
+No.  File                                  Frame name in the file
+
+01   01-splash-ar.png                     سبلاش / Splash
+01   01-splash-en.png                     سبلاش / Splash
+02   02-onboarding-1-ar.png               الأونبوردنج ١ — كل ما تحتاجه في مكان واحد / Onboarding 1
+02   02-onboarding-1-en.png               الأونبوردنج ١ — كل ما تحتاجه في مكان واحد / Onboarding 1
+03   03-onboarding-2-ar.png               الأونبوردنج ٢ — عروض حقيقية / Onboarding 2
+03   03-onboarding-2-en.png               الأونبوردنج ٢ — عروض حقيقية / Onboarding 2
+04   04-onboarding-3-ar.png               الأونبوردنج ٣ — توصيل لكل المحافظات / Onboarding 3
+04   04-onboarding-3-en.png               الأونبوردنج ٣ — توصيل لكل المحافظات / Onboarding 3
+05   05-onboarding-4-ar.png               الأونبوردنج ٤ — ابدأ التسوق / Onboarding 4
+05   05-onboarding-4-en.png               الأونبوردنج ٤ — ابدأ التسوق / Onboarding 4
+06   06-sign-in-ar.png                    تسجيل الدخول / Sign in
+06   06-sign-in-en.png                    تسجيل الدخول / Sign in
+07   07-verification-code-ar.png          كود التحقق / Verification code
+07   07-verification-code-en.png          كود التحقق / Verification code
+08   08-create-account-ar.png             إنشاء حساب / Create account
+08   08-create-account-en.png             إنشاء حساب / Create account
+09   09-verify-email-ar.png               تأكيد البريد الإلكتروني / Verify email
+09   09-verify-email-en.png               تأكيد البريد الإلكتروني / Verify email
+10   10-verify-phone-ar.png               تأكيد الهاتف / Verify phone
+10   10-verify-phone-en.png               تأكيد الهاتف / Verify phone
+11   11-forgot-password-ar.png            نسيت كلمة المرور / Forgot password
+11   11-forgot-password-en.png            نسيت كلمة المرور / Forgot password
+12   12-code-sent-ar.png                  تم إرسال الكود / Code sent
+12   12-code-sent-en.png                  تم إرسال الكود / Code sent
+13   13-confirm-password-ar.png           تأكيد كلمة المرور / Confirm password
+13   13-confirm-password-en.png           تأكيد كلمة المرور / Confirm password
+14   14-new-password-ar.png               كلمة مرور جديدة / New password
+14   14-new-password-en.png               كلمة مرور جديدة / New password
+15   15-password-changed-ar.png           تم تغيير كلمة المرور / Password changed
+15   15-password-changed-en.png           تم تغيير كلمة المرور / Password changed
+16   16-message-states-ar.png             حالات الرسائل / Message states
+16   16-message-states-en.png             حالات الرسائل / Message states
+17   17-home-ar.png                       الرئيسية / Home
+17   17-home-en.png                       الرئيسية / Home
+18   18-categories-ar.png                 الأقسام / Categories
+18   18-categories-en.png                 الأقسام / Categories
+19   19-filters-ar.png                    عوامل التصفية / Filters
+19   19-filters-en.png                    عوامل التصفية / Filters
+20   20-product-ar.png                    المنتج / Product
+20   20-product-en.png                    المنتج / Product
+21   21-cart-ar.png                       السلة / Cart
+21   21-cart-en.png                       السلة / Cart
+22   22-checkout-ar.png                   إتمام الطلب / Checkout
+22   22-checkout-en.png                   إتمام الطلب / Checkout
+23   23-success-ar.png                    النجاح / Success
+23   23-success-en.png                    النجاح / Success
+24   24-favourites-ar.png                 المفضلة / Favourites
+24   24-favourites-en.png                 المفضلة / Favourites
+25   25-favourites-empty-ar.png           المفضلة فاضية / Favourites empty
+25   25-favourites-empty-en.png           المفضلة فاضية / Favourites empty
+26   26-my-account-ar.png                 حسابي / My account
+26   26-my-account-en.png                 حسابي / My account
+27   27-profile-photo-ar.png              صورة الحساب / Profile photo
+27   27-profile-photo-en.png              صورة الحساب / Profile photo
+28   28-new-address-ar.png                عنوان جديد / New address
+28   28-new-address-en.png                عنوان جديد / New address
+29   29-pick-on-map-ar.png                الموقع على الخريطة / Pick on map
+29   29-pick-on-map-en.png                الموقع على الخريطة / Pick on map
+30   30-cart-empty-ar.png                 السلة فاضية / Cart empty
+30   30-cart-empty-en.png                 السلة فاضية / Cart empty
+31   31-search-no-results-ar.png          لا نتائج للبحث / Search no results
+31   31-search-no-results-en.png          لا نتائج للبحث / Search no results
