@@ -104,7 +104,7 @@ class CartPage extends StatelessWidget {
                                   ),
                                   const SizedBox(height: 6),
                                   Text(
-                                    formatPrice(item.lineTotal),
+                                    formatPrice(item.lineTotal, currency: l10n.currency),
                                     style: const TextStyle(
                                       color: AppColors.accent,
                                       fontWeight: FontWeight.w700,
@@ -161,14 +161,20 @@ class CartPage extends StatelessWidget {
       ),
       child: Column(
         children: <Widget>[
-          _row(l10n.subtotal, formatPrice(cart.subtotal)),
+          _row(l10n.subtotal, formatPrice(cart.subtotal, currency: l10n.currency)),
           const SizedBox(height: AppSpacing.xs),
           _row(
             l10n.shipping,
-            cart.shipping == 0 ? l10n.free : formatPrice(cart.shipping),
+            cart.shipping == 0
+                ? l10n.free
+                : formatPrice(cart.shipping, currency: l10n.currency),
           ),
           const Divider(height: AppSpacing.lg),
-          _row(l10n.total, formatPrice(cart.total), bold: true),
+          _row(
+            l10n.total,
+            formatPrice(cart.total, currency: l10n.currency),
+            bold: true,
+          ),
           const SizedBox(height: AppSpacing.md),
           PrimaryButton(
             label: l10n.placeOrder,

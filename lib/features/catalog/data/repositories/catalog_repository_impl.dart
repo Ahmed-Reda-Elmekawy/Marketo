@@ -2,22 +2,26 @@ import '../../../../core/error/failures.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/catalog_repository.dart';
+import '../datasources/bundled_catalog_data_source.dart';
 import '../datasources/catalog_remote_data_source.dart';
 import '../datasources/demo_catalog_data_source.dart';
 
 /// Catalog repository.
 ///
-/// Tries the remote source first when one is configured, and falls back to
-/// the bundled demo catalog so the app always has something to show. That
-/// fallback is what keeps the demo working with no internet.
+/// Source order: the Marketo API worker when one is configured, then the real
+/// catalog bundled in the app, then the small demo set. Every step down is a
+/// fallback, so the app always has products to show.
 class CatalogRepositoryImpl implements CatalogRepository {
   CatalogRepositoryImpl({
     required DemoCatalogDataSource demoDataSource,
+    required BundledCatalogDataSource bundledDataSource,
     CatalogRemoteDataSource? remoteDataSource,
   })  : _demoDataSource = demoDataSource,
+        _bundledDataSource = bundledDataSource,
         _remoteDataSource = remoteDataSource;
 
   final DemoCatalogDataSource _demoDataSource;
+  final BundledCatalogDataSource _bundledDataSource;
   final CatalogRemoteDataSource? _remoteDataSource;
 
   @override
@@ -25,28 +29,28 @@ class CatalogRepositoryImpl implements CatalogRepository {
     final CatalogRemoteDataSource? remote = _remoteDataSource;
     if (remote != null) {
       try {
-        return await remote.fetchCategories();
+        final List<Category> categories = await remote.fetchCategories();
+        if (categories.isNotEmpty) {
+          return categories;
+        }
       } catch (_) {
         // Fall through to the bundled catalog.
       }
+    }
+    try {
+      final List<Category> categories = await _bundledDataSource.fetchCategories();
+      if (categories.isNotEmpty) {
+        return categories;
+      }
+    } catch (_) {
+      // Fall through to the demo catalog.
     }
     return _demoDataSource.fetchCategories();
   }
 
   @override
   Future<List<Product>> getProducts({String? categoryId}) async {
-    List<Product> products;
-    final CatalogRemoteDataSource? remote = _remoteDataSource;
-    if (remote != null) {
-      try {
-        products = await remote.fetchProducts();
-      } catch (_) {
-        products = await _demoDataSource.fetchProducts();
-      }
-    } else {
-      products = await _demoDataSource.fetchProducts();
-    }
-
+    final List<Product> products = await _allProducts();
     if (categoryId == null || categoryId.isEmpty) {
       return products;
     }
@@ -55,11 +59,33 @@ class CatalogRepositoryImpl implements CatalogRepository {
         .toList(growable: false);
   }
 
+  Future<List<Product>> _allProducts() async {
+    final CatalogRemoteDataSource? remote = _remoteDataSource;
+    if (remote != null) {
+      try {
+        final List<Product> products = await remote.fetchProducts();
+        if (products.isNotEmpty) {
+          return products;
+        }
+      } catch (_) {
+        // Fall through to the bundled catalog.
+      }
+    }
+    try {
+      final List<Product> products = await _bundledDataSource.fetchProducts();
+      if (products.isNotEmpty) {
+        return products;
+      }
+    } catch (_) {
+      // Fall through to the demo catalog.
+    }
+    return _demoDataSource.fetchProducts();
+  }
+
   @override
   Future<Product?> getProductById(String id) async {
     try {
-      final List<Product> products = await getProducts();
-      for (final Product product in products) {
+      for (final Product product in await _allProducts()) {
         if (product.id == id) {
           return product;
         }

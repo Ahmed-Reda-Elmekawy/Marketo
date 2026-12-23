@@ -126,7 +126,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                             ),
                             const SizedBox(width: AppSpacing.sm),
                             Text(
-                              formatPrice(item.lineTotal),
+                              formatPrice(item.lineTotal, currency: l10n.currency),
                               style:
                                   const TextStyle(fontWeight: FontWeight.w600),
                             ),
@@ -134,16 +134,23 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         ),
                       ),
                     const Divider(),
-                    _totalRow(l10n.subtotal, formatPrice(cart.subtotal)),
+                    _totalRow(
+                      l10n.subtotal,
+                      formatPrice(cart.subtotal, currency: l10n.currency),
+                    ),
                     const SizedBox(height: AppSpacing.xs),
                     _totalRow(
                       l10n.shipping,
                       cart.shipping == 0
                           ? l10n.free
-                          : formatPrice(cart.shipping),
+                          : formatPrice(cart.shipping, currency: l10n.currency),
                     ),
                     const SizedBox(height: AppSpacing.sm),
-                    _totalRow(l10n.total, formatPrice(cart.total), bold: true),
+                    _totalRow(
+                      l10n.total,
+                      formatPrice(cart.total, currency: l10n.currency),
+                      bold: true,
+                    ),
                   ],
                 ),
               ),

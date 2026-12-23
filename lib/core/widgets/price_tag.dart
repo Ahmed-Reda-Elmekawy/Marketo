@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../../l10n/app_localizations.dart';
 import '../utils/formatters.dart';
 
 /// Price with an optional crossed-out previous price.
@@ -18,12 +19,13 @@ class PriceTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final String currency = AppLocalizations.of(context).currency;
     return Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       spacing: 6,
       children: <Widget>[
         Text(
-          formatPrice(price),
+          formatPrice(price, currency: currency),
           style: TextStyle(
             fontSize: size,
             fontWeight: FontWeight.w700,
@@ -32,7 +34,7 @@ class PriceTag extends StatelessWidget {
         ),
         if (oldPrice != null && oldPrice! > price)
           Text(
-            formatPrice(oldPrice!),
+            formatPrice(oldPrice!, currency: currency),
             style: TextStyle(
               fontSize: size - 3,
               color: AppColors.muted,

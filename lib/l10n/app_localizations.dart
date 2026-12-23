@@ -65,6 +65,7 @@ class AppLocalizations {
   String get retry => text('retry');
   String get free => text('free');
   String get rating => text('rating');
+  String get currency => text('currency');
   String get home => text('home');
   String get categories => text('categories');
   String get account => text('account');
@@ -123,6 +124,7 @@ class AppLocalizations {
       'retry': 'Retry',
       'free': 'Free',
       'rating': 'Rating',
+      'currency': 'EGP',
       'home': 'Home',
       'categories': 'Categories',
       'account': 'Account',
@@ -176,6 +178,7 @@ class AppLocalizations {
       'retry': 'إعادة المحاولة',
       'free': 'مجاني',
       'rating': 'التقييم',
+      'currency': 'ج.م',
       'home': 'الرئيسية',
       'categories': 'الأقسام',
       'account': 'حسابي',

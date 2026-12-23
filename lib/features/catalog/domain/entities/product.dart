@@ -35,10 +35,22 @@ class Product {
   final String unitEn;
   final String unitAr;
 
-  String name(String languageCode) => languageCode == 'ar' ? nameAr : nameEn;
+  String name(String languageCode) {
+    final String value = languageCode == 'ar' ? nameAr : nameEn;
+    if (value.trim().isNotEmpty) {
+      return value;
+    }
+    return languageCode == 'ar' ? nameEn : nameAr;
+  }
 
-  String description(String languageCode) =>
-      languageCode == 'ar' ? descriptionAr : descriptionEn;
+  String description(String languageCode) {
+    final String value =
+        languageCode == 'ar' ? descriptionAr : descriptionEn;
+    if (value.trim().isNotEmpty) {
+      return value;
+    }
+    return languageCode == 'ar' ? descriptionEn : descriptionAr;
+  }
 
   String unit(String languageCode) => languageCode == 'ar' ? unitAr : unitEn;
 

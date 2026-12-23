@@ -8,6 +8,7 @@ import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
 import '../features/cart/presentation/cubit/cart_cubit.dart';
 import '../features/catalog/data/datasources/api_catalog_data_source.dart';
+import '../features/catalog/data/datasources/bundled_catalog_data_source.dart';
 import '../features/catalog/data/datasources/demo_catalog_data_source.dart';
 import '../features/catalog/data/repositories/catalog_repository_impl.dart';
 import '../features/catalog/presentation/cubit/catalog_cubit.dart';
@@ -27,6 +28,7 @@ class MarketoApp extends StatelessWidget {
 
     final CatalogRepositoryImpl catalogRepository = CatalogRepositoryImpl(
       demoDataSource: const DemoCatalogDataSource(),
+      bundledDataSource: BundledCatalogDataSource(),
       remoteDataSource:
           apiClient == null ? null : ApiCatalogDataSource(client: apiClient),
     );
