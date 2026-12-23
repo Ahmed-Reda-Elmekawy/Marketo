@@ -52,7 +52,15 @@ Self-check before every push:
 - [ ] the branch is mine and touches only my lane
 - [ ] I did not commit to, rebase or force-push `feat/app-core`
 
-## 8. Pulling
+## 8. Copy
+
+- Every Arabic string in the app is Modern Standard Arabic. Egyptian colloquial is not allowed, in any string, label, button, helper line, empty state, error message or notification.
+- Loanwords written in Arabic letters are not allowed where an Arabic word exists. The order is "الطلب", never "الأوردر". Cart is "السلة". Account is "الحساب".
+- The Arabic source is the source of truth; English is a mirror of it, same numbers, same EGP wording, LTR.
+- No string is invented for a screen. The bilingual table under `docs/design/` is the only source, and a missing key is a question, not a guess.
+- Numbers and currency follow the screen's language: "جنيه" in Arabic, "EGP" in English.
+
+## 9. Pulling
 
 The laptop agent pulls `main` to read `AGENTS.md`, `UI_SPEC.md` and the assets.
 That merge is a new-file and new-asset merge, not a code merge.
