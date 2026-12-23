@@ -280,7 +280,6 @@ One row per text node in the 31 frames and in the seven screens that have no fra
 | `my-account.07` | 26 my-account | طلباتي | My orders |  |
 | `my-account.08` | 26 my-account | عناوين التوصيل | Delivery addresses | promise |
 | `my-account.09` | 26 my-account | المفضلة | Favourites |  |
-| `my-account.10` | 26 my-account | طرق الدفع | Payment methods |  |
 | `my-account.11` | 26 my-account | الإشعارات | Notifications |  |
 | `my-account.12` | 26 my-account | الإعدادات | Settings |  |
 | `my-account.13` | 26 my-account | المساعدة والدعم | Help and support |  |
