@@ -27,8 +27,9 @@ regenerate them. A rename is a breaking change and goes through Ahmed.
 ## 4. Spec over guesswork
 
 `UI_SPEC.md` carries every measurement in logical points: item heights, gaps
-and column counts for every list and grid. Where the spec is silent, ask Ahmed
-instead of inventing a value.
+and column counts for every list and grid. `SCREENS.md` carries the per-screen
+build spec for the same frames. Where the spec is silent, ask Ahmed instead of
+inventing a value.
 
 ## 5. One source of product data
 
@@ -68,6 +69,7 @@ Self-check before every push:
 
 ## 9. Pulling
 
-The laptop agent pulls `main` to read `AGENTS.md`, `UI_SPEC.md`, everything under
-`docs/design/` and the assets. That merge is a new-file and new-asset merge, not a
-code merge.
+The laptop agent pulls `main` to read `AGENTS.md`, the design documents in
+`docs/design/` (`UI_SPEC.md`, `SCREENS.md`, `ARABIC_STRINGS.md`, `TERMINOLOGY_AR.md`,
+`DELTA.md`, `DARK_TOKENS.md`) and the assets. That merge is a new-file and new-asset
+merge, not a code merge.
