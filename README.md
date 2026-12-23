@@ -87,6 +87,14 @@ test/                      unit and widget tests
 docs/ARCHITECTURE.md       layers, decisions and stage status
 ```
 
+## Catalog data
+
+`assets/catalog/marketo_catalog.json` holds the real Marketo catalog: 994
+published products with Arabic and English names, prices, categories and image
+URLs. It is the default source, so the app opens with real products offline.
+Source order is: API worker (when `API_BASE_URL` is set) → bundled catalog →
+the small demo set.
+
 ## Backend
 
 `worker/` holds a small Cloudflare Worker that talks to Odoo and keeps the API

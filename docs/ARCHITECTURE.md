@@ -77,8 +77,18 @@ remote failure, which is what makes the app demo-able with no connection.
 
 `ApiCatalogDataSource` reads the catalog from the worker; `ApiOrderDataSource`
 posts the order. Both sit behind `AppConfig.hasApi`, so a build with no
-`API_BASE_URL` keeps using the bundled demo data and issues local order
-references.
+`API_BASE_URL` stays fully local.
+
+Source order for the catalog:
+
+1. `ApiCatalogDataSource` - the worker, when `API_BASE_URL` is set.
+2. `BundledCatalogDataSource` - the real catalog in
+   `assets/catalog/marketo_catalog.json` (994 products, six categories, Arabic
+   and English names, prices, image URLs). Parsed once and reused.
+3. `DemoCatalogDataSource` - twelve sample products, the last resort.
+
+Order submission without a worker issues a local reference instead of a real
+Odoo order.
 
 `CourseApiCatalogDataSource` remains a contract for the training-content
 catalog.
