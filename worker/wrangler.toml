@@ -1,0 +1,10 @@
+name = "marketo-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# Public configuration only. Secrets are set with:
+#   wrangler secret put ODOO_API_KEY
+# and ODOO_URL / ODOO_DB below can also be overridden as secrets.
+[vars]
+ODOO_URL = "https://marketo.odoo.com"
+ODOO_DB = "marketo"
