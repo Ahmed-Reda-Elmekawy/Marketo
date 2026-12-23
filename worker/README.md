@@ -25,6 +25,26 @@ an Odoo key: the key lives here as a Worker secret.
 Reads are cached for 5 minutes with the Cache API. CORS is open so the Flutter
 app (web, Android, iOS) can call it directly.
 
+## Odoo transport
+
+The worker tries Odoo's External JSON-2 API first
+(`POST /json/2/<model>/<method>` with `Authorization: bearer <key>`). If the
+instance does not serve that route, it falls back automatically to the legacy
+`POST /jsonrpc` endpoint: `common.login` with `[db, login, api_key]` to get the
+uid, then `object.execute_kw`. Each call logs which transport answered.
+
+The app never sees the difference, and both transports work in practice on the
+One App Free plan, even though Odoo's documentation lists the external API for
+Custom plans only. The legacy path needs `ODOO_LOGIN` (the user the key belongs
+to) as an extra secret:
+
+```bash
+npx wrangler secret put ODOO_LOGIN
+```
+
+Orders are created as draft sales orders; mapping `payment_method` to an Odoo
+payment field is a later decision.
+
 ## Deploy
 
 ```bash
@@ -48,7 +68,7 @@ URL and pass it to the app as `API_BASE_URL`.
 
 ## Notes
 
-- The Odoo key is an External JSON-2 API key (Odoo Preferences → Account
-  Security → New API Key). Rotate it at least every three months.
-- The external API needs a Custom Odoo plan; the free one-app plan does not
-  expose it.
+- The Odoo key is an API key (Odoo Preferences → Account Security → New API
+  Key). Rotate it at least every three months.
+- JSON-2 is tried first; the legacy JSON-RPC path is the fallback and needs
+  `ODOO_LOGIN`.

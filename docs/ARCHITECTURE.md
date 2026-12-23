@@ -47,9 +47,15 @@ The worker lives in `worker/` and exposes:
   sales order with one line per cart item, and returns `{order_name}`.
 - `GET /health`.
 
-Reads are cached for five minutes with the Cache API, CORS is open for the
-app, and every Odoo call uses Odoo's External JSON-2 API
-(`POST /json/2/<model>/<method>` with a bearer key).
+Reads are cached for five minutes with the Cache API and CORS is open for the
+app. Every Odoo call goes through one helper that tries the External JSON-2
+API (`POST /json/2/<model>/<method>` with a bearer key) and falls back to the
+legacy `/jsonrpc` endpoint (`common.login` then `object.execute_kw`) when the
+instance does not serve JSON-2. The fallback is logged and invisible to the
+app; the legacy path needs `ODOO_LOGIN` in addition to the key.
+
+Orders are created as draft sales orders. Mapping `payment_method` onto an
+Odoo payment field is still an open decision.
 
 ### Security
 

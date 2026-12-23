@@ -8,3 +8,6 @@ compatibility_date = "2026-12-01"
 [vars]
 ODOO_URL = "https://marketo.odoo.com"
 ODOO_DB = "marketo"
+# ODOO_LOGIN is the Odoo user the API key belongs to; it is only used by the
+# legacy /jsonrpc fallback. Set it as a secret when that path is needed:
+#   wrangler secret put ODOO_LOGIN
