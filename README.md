@@ -1,0 +1,95 @@
+# Marketo
+
+A Flutter shopping app for Marketo customers: browse the catalog, open a
+product, build a cart and place an order. The app ships with a bundled demo
+catalog so it runs with no backend and no internet.
+
+> Marketo is a personal project. It is not affiliated with, endorsed by or
+> operated by any company.
+
+## Requirements
+
+- Flutter 3.24 or newer (stable channel) with the Dart SDK it ships with
+- Chrome for the fastest run, or an Android emulator / device
+
+## Run it
+
+```bash
+flutter pub get
+flutter run -d chrome        # fastest
+flutter run                  # Android emulator or connected device
+```
+
+Analyze and test:
+
+```bash
+flutter analyze
+flutter test
+```
+
+Build an Android APK for the demo:
+
+```bash
+flutter build apk --debug
+# or, for a phone: flutter build apk --release
+```
+
+## Project structure
+
+```
+lib/
+  app/                     app widget: providers, theme, router
+  core/
+    constants/             app-wide constants
+    error/                 failures and exceptions
+    network/               transport contracts
+    routing/               go_router configuration
+    theme/                 colors, spacing, light theme
+    utils/                 small helpers (price formatting)
+    widgets/               shared widgets
+  features/
+    catalog/               data | domain | presentation
+    product/               presentation
+    cart/                  domain | presentation
+    checkout/              presentation
+  l10n/                    Arabic and English strings and the locale Cubit
+test/                      unit and widget tests
+docs/ARCHITECTURE.md       layers, decisions and stage status
+```
+
+## Stages
+
+- Stage 1 (done): project skeleton, theme, localisation, routing, catalog,
+  product page, cart and checkout with bundled demo data.
+- Stage 2 (next): read the catalog from the Marketo Odoo database with the
+  bundled data as the offline fallback.
+- Stage 3: order submission, accounts and payment.
+
+## العربية
+
+**نظرة عامة:** تطبيق ماركتو لعملاء المتجر، بيعرض الكتالوج والأقسام، وصفحة
+المنتج، والسلة، وشاشة إتمام الأوردر، وبيانات تجريبية محفوظة جوه التطبيق تشتغل
+من غير إنترنت.
+
+**المتطلبات:** Flutter نسخة 3.24 أو أحدث (stable)، ومتصفح Chrome أو محاكي
+أندرويد.
+
+**خطوات التشغيل:**
+
+```bash
+flutter pub get
+flutter run -d chrome
+flutter test
+flutter build apk --debug
+```
+
+**هيكل المجلدات:** `lib/app` للتطبيق، و`lib/core` للأساسيات (الثيم، التوجيه،
+الأخطاء، الشبكة)، و`lib/features` لكل ميزة مقسمة إلى data وdomain وpresentation،
+و`lib/l10n` للنصوص العربية والإنجليزية.
+
+**حالة المراحل:** المرحلة الأولى (الهيكل + الكتالوج + السلة + إتمام الأوردر
+ببيانات تجريبية) خلصت. المرحلة الثانية ربط الكتالوج بقاعدة ماركتو على أودو
+مع بقاء البيانات التجريبية كبديل. المرحلة الثالثة إرسال الأوردر والحسابات
+والدفع.
+
+**ملاحظة:** ماركتو مشروع شخصي، وغير تابع لأي شركة.
