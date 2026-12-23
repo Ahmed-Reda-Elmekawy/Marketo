@@ -5,7 +5,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
 import '../features/cart/presentation/cubit/cart_cubit.dart';
+import '../core/config/app_config.dart';
 import '../features/catalog/data/datasources/demo_catalog_data_source.dart';
+import '../features/catalog/data/datasources/odoo_catalog_data_source.dart';
 import '../features/catalog/data/repositories/catalog_repository_impl.dart';
 import '../features/catalog/presentation/cubit/catalog_cubit.dart';
 import '../l10n/app_localizations.dart';
@@ -18,6 +20,14 @@ class MarketoApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final CatalogRepositoryImpl catalogRepository = CatalogRepositoryImpl(
       demoDataSource: const DemoCatalogDataSource(),
+      remoteDataSource: AppConfig.hasOdoo
+          ? OdooCatalogDataSource(
+              baseUrl: AppConfig.odooBaseUrl,
+              database: AppConfig.odooDatabase,
+              login: AppConfig.odooLogin,
+              password: AppConfig.odooPassword,
+            )
+          : null,
     );
 
     return MultiBlocProvider(
