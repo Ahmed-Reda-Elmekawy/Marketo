@@ -140,7 +140,6 @@ class AppLocalizations {
       'comingSoonBody': 'Sign in, saved addresses and order tracking arrive in the next stage.',
       'freeShippingNote': 'Free delivery on orders over 1,500 EGP',
       'clearCart': 'Clear cart',
-      'loading': 'Loading...',
     },
     'ar': <String, String>{
       'appTitle': 'ماركتو',
@@ -194,7 +193,6 @@ class AppLocalizations {
       'comingSoonBody': 'تسجيل الدخول والعناوين المحفوظة وتتبع الأوردر في المرحلة الجاية.',
       'freeShippingNote': 'توصيل مجاني للأوردرات فوق 1500 جنيه',
       'clearCart': 'تفريغ السلة',
-      'loading': 'جاري التحميل...',
     },
   };
 }
