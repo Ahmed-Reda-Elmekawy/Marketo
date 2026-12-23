@@ -130,6 +130,66 @@ class DemoCatalogDataSource {
       unitEn: '20 kg',
       unitAr: '20 كجم',
     ),
+    Product(
+      id: 'p9',
+      categoryId: 'electronics',
+      nameEn: 'Power Bank 20000mAh',
+      nameAr: 'باور بانك 20000 مللي أمبير',
+      descriptionEn: 'Fast-charging power bank with two USB ports and a '
+          'USB-C input, charges a phone four times.',
+      descriptionAr: 'باور بانك شحن سريع بمنفذين USB ومدخل USB-C، بيشحن '
+          'الموبايل أربع مرات.',
+      price: 690,
+      oldPrice: 850,
+      emoji: '🔋',
+      rating: 4.5,
+      unitEn: '20000 mAh',
+      unitAr: '20000 مللي أمبير',
+    ),
+    Product(
+      id: 'p10',
+      categoryId: 'home',
+      nameEn: 'Stainless Steel Cookware Set',
+      nameAr: 'طقم حلل ستانلس',
+      descriptionEn: 'Five-piece stainless steel set with glass lids, works '
+          'on gas and induction.',
+      descriptionAr: 'طقم خمس قطع ستانلس بأغطية زجاج، يشتغل على البوتاجاز '
+          'والإندكشن.',
+      price: 1850,
+      emoji: '🍳',
+      rating: 4.4,
+      unitEn: '5 pieces',
+      unitAr: '5 قطع',
+    ),
+    Product(
+      id: 'p11',
+      categoryId: 'beauty',
+      nameEn: 'Electric Face Cleanser',
+      nameAr: 'فرشاة تنظيف الوجه',
+      descriptionEn: 'Silicone facial brush with three speeds and a USB '
+          'charger, waterproof body.',
+      descriptionAr: 'فرشاة سيليكون بثلاث سرعات وشاحن USB وجسم مقاوم للماء.',
+      price: 780,
+      emoji: '🧼',
+      rating: 4.2,
+      unitEn: 'USB',
+      unitAr: 'USB',
+    ),
+    Product(
+      id: 'p12',
+      categoryId: 'sports',
+      nameEn: 'Sports Water Bottle 1L',
+      nameAr: 'زجاجة مياه رياضية 1 لتر',
+      descriptionEn: 'BPA-free bottle with a time marker and a leak-proof '
+          'lid, keeps drinks cold for 12 hours.',
+      descriptionAr: 'زجاجة بدون BPA بعلامات وقت وغطاء محكم، بتحفظ البرودة '
+          '12 ساعة.',
+      price: 260,
+      emoji: '🚰',
+      rating: 4.5,
+      unitEn: '1 Liter',
+      unitAr: '1 لتر',
+    ),
   ];
 
   Future<List<Category>> fetchCategories() async => _categories;

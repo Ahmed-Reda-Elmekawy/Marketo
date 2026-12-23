@@ -17,7 +17,7 @@ class MarketoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final CatalogRepositoryImpl catalogRepository = CatalogRepositoryImpl(
-      demoDataSource: DemoCatalogDataSource(),
+      demoDataSource: const DemoCatalogDataSource(),
     );
 
     return MultiBlocProvider(
