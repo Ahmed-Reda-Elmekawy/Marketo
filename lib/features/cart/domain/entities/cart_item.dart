@@ -1,0 +1,14 @@
+import '../../../catalog/domain/entities/product.dart';
+
+/// A product in the cart with its quantity.
+class CartItem {
+  const CartItem({required this.product, required this.quantity});
+
+  final Product product;
+  final int quantity;
+
+  double get lineTotal => product.price * quantity;
+
+  CartItem copyWith({int? quantity}) =>
+      CartItem(product: product, quantity: quantity ?? this.quantity);
+}
