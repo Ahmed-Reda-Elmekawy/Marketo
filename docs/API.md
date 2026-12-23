@@ -5,8 +5,21 @@ the only piece that reaches the database, so this document is the whole
 contract between the app and the backend.
 
 Every shape below is the shape the worker returns today, read from
-`worker/src/index.js` on `main`. Anything not built yet is marked **proposed**
+`worker/src/index.js` on `main`. Anything not built yet is marked **Proposed**
 and is not to be treated as available.
+
+## What is live, and what is not
+
+| Endpoint | Today, live | Proposed, not built |
+| --- | --- | --- |
+| `GET /health` | `{"ok": true}` | - |
+| `GET /products` | one list capped at 200, no parameters | pagination, search, filter, sort, bilingual names |
+| `GET /categories` | one list capped at 100, no parameters | the same set as products |
+| `POST /orders` | creates a draft order, returns its reference | authentication, a confirmed delivery method, a confirmed payment method |
+
+Two markers are used throughout. **Today** is what the worker on `main` does now,
+and the app may build against it. **Proposed** is written down but not built, and
+no screen may depend on it.
 
 ## Base URL
 
@@ -18,8 +31,9 @@ build time as `--dart-define=API_BASE_URL=...` and has no other backend address.
 - JSON over HTTPS, `Content-Type: application/json; charset=utf-8`.
 - CORS is open (`Access-Control-Allow-Origin: *`, methods `GET, POST, OPTIONS`),
   so the same worker serves the web build, Android and iOS.
-- Reads carry `Cache-Control: public, max-age=300` and are cached for five
-  minutes at the edge.
+- The two GET reads carry `Cache-Control: public, max-age=300` and are cached
+  for five minutes at the edge. `POST /orders` carries the same header today,
+  which is a defect listed under Error codes.
 
 ## Authentication
 
@@ -148,10 +162,17 @@ Coupon states are local to the app for now and use their own messages: invalid
 code, expired code and already-used code each have one short sentence in both
 languages.
 
-**Defect to fix:** the 502 body today carries upstream detail, which can name
-models and fields. It must become a fixed code (`{"error":"unavailable"}`) with
-the detail kept in the worker log only. Until that lands, the app must never
-display a 502 body.
+**Defects to fix, all proposed and none of them live behaviour to build on:**
+
+1. The 502 body today carries upstream detail, which can name models and fields.
+   It must become a fixed code (`{"error":"unavailable"}`) with the detail kept in
+   the worker log only. Until that lands, the app must never display a 502 body.
+2. A malformed or missing JSON body on `POST /orders` answers 502, because the
+   body is parsed inside the same `try` as the backend call. It must answer 400
+   with a fixed code, so a bad request never reads as a backend failure.
+3. `POST /orders` answers with `Cache-Control: public, max-age=300`, the same as a
+   read. A created order must not be cacheable: the header belongs on the two GET
+   reads only.
 
 ## Pagination, caching and limits
 
