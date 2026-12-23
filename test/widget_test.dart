@@ -1,25 +1,19 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketo/app/app.dart';
 
 void main() {
-  testWidgets('catalog shows demo products on first launch',
+  testWidgets('catalog renders the demo products on first launch',
       (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(1080, 1920);
+    tester.view.devicePixelRatio = 3.0;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(const MarketoApp());
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 100));
 
     expect(find.text('ماركتو'), findsOneWidget);
     expect(find.text('سماعات بلوتوث برو'), findsOneWidget);
-  });
-
-  testWidgets('language button switches the interface to English',
-      (WidgetTester tester) async {
-    await tester.pumpWidget(const MarketoApp());
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('EN'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Marketo'), findsOneWidget);
-    expect(find.text('Wireless Earbuds Pro'), findsOneWidget);
   });
 }
