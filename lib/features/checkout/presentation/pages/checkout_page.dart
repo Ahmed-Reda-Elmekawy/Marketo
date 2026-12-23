@@ -12,6 +12,9 @@ import '../../../../core/widgets/language_toggle_button.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
+import '../../../coupons/domain/coupon_repository.dart';
+import '../../../coupons/presentation/cubit/coupon_cubit.dart';
+import '../../../coupons/presentation/cubit/coupon_state.dart';
 import '../../../cart/presentation/cubit/cart_state.dart';
 import '../../domain/order_repository.dart';
 
@@ -46,6 +49,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final String language = Localizations.localeOf(context).languageCode;
     final CartState cart = context.watch<CartCubit>().state;
+    final CouponState coupon = context.watch<CouponCubit>().state;
+    final double discount = coupon.discountFor(cart.subtotal);
+    final double total = cart.subtotal - discount + cart.shipping;
 
     return Scaffold(
       appBar: AppBar(
@@ -145,6 +151,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
                       l10n.subtotal,
                       formatPrice(cart.subtotal, currency: l10n.currency),
                     ),
+                    if (discount > 0) ...<Widget>[
+                      const SizedBox(height: AppSpacing.xs),
+                      _totalRow(
+                        l10n.discount,
+                        '-${formatPrice(discount, currency: l10n.currency)}',
+                      ),
+                    ],
                     const SizedBox(height: AppSpacing.xs),
                     _totalRow(
                       l10n.shipping,
@@ -155,7 +168,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     const SizedBox(height: AppSpacing.sm),
                     _totalRow(
                       l10n.total,
-                      formatPrice(cart.total, currency: l10n.currency),
+                      formatPrice(total, currency: l10n.currency),
                       bold: true,
                     ),
                   ],
@@ -218,12 +231,31 @@ class _CheckoutPageState extends State<CheckoutPage> {
     }
 
     final CartCubit cartCubit = context.read<CartCubit>();
+    final CouponCubit couponCubit = context.read<CouponCubit>();
     final GoRouter router = GoRouter.of(context);
     final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
     final OrderRepository orderRepository = context.read<OrderRepository>();
 
     setState(() => _submitting = true);
     try {
+      final bool couponStillValid =
+          await couponCubit.revalidate(cart.subtotal);
+      if (!mounted) {
+        return;
+      }
+      if (!couponStillValid) {
+        final CouponStatus status = couponCubit.state.status;
+        messenger.showSnackBar(
+          SnackBar(
+            content: Text(
+              status == CouponStatus.expired
+                  ? l10n.couponExpired
+                  : l10n.couponInvalid,
+            ),
+          ),
+        );
+        return;
+      }
       final String orderName = await orderRepository.submitOrder(
             customerName: _nameController.text.trim(),
             phone: _phoneController.text.trim(),

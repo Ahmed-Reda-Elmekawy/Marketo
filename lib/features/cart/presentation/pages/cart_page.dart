@@ -13,6 +13,9 @@ import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../../catalog/presentation/widgets/product_image.dart';
+import '../../../coupons/presentation/cubit/coupon_cubit.dart';
+import '../../../coupons/presentation/cubit/coupon_state.dart';
+import '../../../coupons/presentation/widgets/coupon_field.dart';
 import '../../domain/entities/cart_item.dart';
 import '../cubit/cart_cubit.dart';
 import '../cubit/cart_state.dart';
@@ -161,30 +164,49 @@ class CartPage extends StatelessWidget {
         color: AppColors.card,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
-      child: Column(
-        children: <Widget>[
-          _row(l10n.subtotal, formatPrice(cart.subtotal, currency: l10n.currency)),
-          const SizedBox(height: AppSpacing.xs),
-          _row(
-            l10n.shipping,
-            cart.shipping == 0
-                ? l10n.free
-                : formatPrice(cart.shipping, currency: l10n.currency),
-          ),
-          const Divider(height: AppSpacing.lg),
-          _row(
-            l10n.total,
-            formatPrice(cart.total, currency: l10n.currency),
-            bold: true,
-          ),
-          const SizedBox(height: AppSpacing.md),
-          PrimaryButton(
-            label: l10n.placeOrder,
-            icon: Icons.arrow_forward,
-            accent: true,
-            onPressed: () => context.push(AppRoutes.checkout),
-          ),
-        ],
+      child: BlocBuilder<CouponCubit, CouponState>(
+        builder: (BuildContext context, CouponState coupon) {
+          final double discount = coupon.discountFor(cart.subtotal);
+          final double total = cart.subtotal - discount + cart.shipping;
+
+          return Column(
+            children: <Widget>[
+              CouponField(subtotal: cart.subtotal),
+              const SizedBox(height: AppSpacing.md),
+              _row(
+                l10n.subtotal,
+                formatPrice(cart.subtotal, currency: l10n.currency),
+              ),
+              if (discount > 0) ...<Widget>[
+                const SizedBox(height: AppSpacing.xs),
+                _row(
+                  l10n.discount,
+                  '-${formatPrice(discount, currency: l10n.currency)}',
+                ),
+              ],
+              const SizedBox(height: AppSpacing.xs),
+              _row(
+                l10n.shipping,
+                cart.shipping == 0
+                    ? l10n.free
+                    : formatPrice(cart.shipping, currency: l10n.currency),
+              ),
+              const Divider(height: AppSpacing.lg),
+              _row(
+                l10n.total,
+                formatPrice(total, currency: l10n.currency),
+                bold: true,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              PrimaryButton(
+                label: l10n.placeOrder,
+                icon: Icons.arrow_forward,
+                accent: true,
+                onPressed: () => context.push(AppRoutes.checkout),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

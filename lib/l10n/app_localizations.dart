@@ -66,6 +66,16 @@ class AppLocalizations {
   String get free => text('free');
   String get rating => text('rating');
   String get currency => text('currency');
+  String get couponTitle => text('couponTitle');
+  String get couponHint => text('couponHint');
+  String get couponApply => text('couponApply');
+  String get couponChecking => text('couponChecking');
+  String get couponApplied => text('couponApplied');
+  String get couponInvalid => text('couponInvalid');
+  String get couponExpired => text('couponExpired');
+  String get couponBelowMinimum => text('couponBelowMinimum');
+  String get couponRemove => text('couponRemove');
+  String get discount => text('discount');
   String get home => text('home');
   String get categories => text('categories');
   String get account => text('account');
@@ -126,6 +136,16 @@ class AppLocalizations {
       'free': 'Free',
       'rating': 'Rating',
       'currency': 'EGP',
+      'couponTitle': 'Coupon code',
+      'couponHint': 'Enter your code',
+      'couponApply': 'Apply',
+      'couponChecking': 'Checking...',
+      'couponApplied': 'Coupon applied',
+      'couponInvalid': 'This code is not valid',
+      'couponExpired': 'This code has expired',
+      'couponBelowMinimum': 'Your cart is below this coupon minimum',
+      'couponRemove': 'Remove coupon',
+      'discount': 'Discount',
       'home': 'Home',
       'categories': 'Categories',
       'account': 'Account',
@@ -182,6 +202,16 @@ class AppLocalizations {
       'free': 'مجاني',
       'rating': 'التقييم',
       'currency': 'ج.م',
+      'couponTitle': 'كود الخصم',
+      'couponHint': 'اكتب الكود',
+      'couponApply': 'تطبيق',
+      'couponChecking': 'جاري التحقق...',
+      'couponApplied': 'تم تطبيق الكوبون',
+      'couponInvalid': 'الكود غير صحيح',
+      'couponExpired': 'الكود منتهي الصلاحية',
+      'couponBelowMinimum': 'قيمة السلة أقل من الحد الأدنى للكوبون',
+      'couponRemove': 'إزالة الكوبون',
+      'discount': 'الخصم',
       'home': 'الرئيسية',
       'categories': 'الأقسام',
       'account': 'حسابي',

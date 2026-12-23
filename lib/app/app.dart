@@ -10,6 +10,8 @@ import '../core/network/api_client.dart';
 import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
 import '../features/cart/presentation/cubit/cart_cubit.dart';
+import '../features/coupons/data/coupon_repository_impl.dart';
+import '../features/coupons/presentation/cubit/coupon_cubit.dart';
 import '../features/catalog/data/datasources/api_catalog_data_source.dart';
 import '../features/catalog/data/datasources/bundled_catalog_data_source.dart';
 import '../features/catalog/data/datasources/demo_catalog_data_source.dart';
@@ -60,6 +62,9 @@ class MarketoApp extends StatelessWidget {
             create: (_) => CatalogCubit(catalog)..loadCatalog(),
           ),
           BlocProvider<CartCubit>(create: (_) => CartCubit()),
+          BlocProvider<CouponCubit>(
+            create: (_) => CouponCubit(CouponRepositoryImpl()),
+          ),
         ],
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (BuildContext context, Locale locale) {
