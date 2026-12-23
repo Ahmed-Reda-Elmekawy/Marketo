@@ -68,5 +68,6 @@ Self-check before every push:
 
 ## 9. Pulling
 
-The laptop agent pulls `main` to read `AGENTS.md`, `UI_SPEC.md` and the assets.
-That merge is a new-file and new-asset merge, not a code merge.
+The laptop agent pulls `main` to read `AGENTS.md`, `UI_SPEC.md`, everything under
+`docs/design/` and the assets. That merge is a new-file and new-asset merge, not a
+code merge.
