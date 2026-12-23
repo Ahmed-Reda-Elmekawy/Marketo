@@ -160,9 +160,11 @@ class _ProductPageState extends State<ProductPage> {
             accent: true,
             onPressed: () {
               context.read<CartCubit>().add(product, quantity: _quantity);
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(l10n.addedToCart)),
-              );
+              ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(
+                  SnackBar(content: Text(l10n.addedToCart)),
+                );
             },
           ),
         ),
