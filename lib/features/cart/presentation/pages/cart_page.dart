@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/language_toggle_button.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -56,6 +57,7 @@ class CartPage extends StatelessWidget {
                         ),
                       ),
                     ),
+                    const LanguageToggleButton(),
                     TextButton(
                       onPressed: () => context.read<CartCubit>().clear(),
                       child: Text(l10n.clearCart),

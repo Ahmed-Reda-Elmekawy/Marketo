@@ -8,6 +8,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/language_toggle_button.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
@@ -47,7 +48,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
     final CartState cart = context.watch<CartCubit>().state;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.checkout)),
+      appBar: AppBar(
+        title: Text(l10n.checkout),
+        actions: const <Widget>[
+          LanguageToggleButton(),
+          SizedBox(width: AppSpacing.sm),
+        ],
+      ),
       body: Form(
         key: _formKey,
         child: ListView(
