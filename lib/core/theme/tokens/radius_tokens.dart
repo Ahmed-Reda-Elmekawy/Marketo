@@ -1,6 +1,9 @@
-/// Corner radii from docs/design/UI_SPEC.md: cards 12, fields 8, pills 999.
+/// Corner radii from docs/design/DELTA.md:
+/// card 16, button 12, input 12, chip 999, sheet 24.
 abstract final class MarketoRadius {
-  static const double card = 12;
-  static const double field = 8;
-  static const double pill = 999;
+  static const double card = 16;
+  static const double button = 12;
+  static const double field = 12;
+  static const double chip = 999;
+  static const double sheet = 24;
 }

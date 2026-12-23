@@ -25,7 +25,7 @@ void main() {
   });
 
   group('spacing scale', () {
-    test('is 4, 8, 16, 24, 32, 40, 64 with a 16 safe padding', () {
+    test('is 4, 8, 12, 16, 20, 24, 32, 40, 48 with a 16 safe padding', () {
       expect(
         <double>[
           MarketoSpacing.x1,
@@ -35,18 +35,23 @@ void main() {
           MarketoSpacing.x5,
           MarketoSpacing.x6,
           MarketoSpacing.x7,
+          MarketoSpacing.x8,
+          MarketoSpacing.x9,
         ],
-        <double>[4, 8, 16, 24, 32, 40, 64],
+        <double>[4, 8, 12, 16, 20, 24, 32, 40, 48],
       );
       expect(MarketoSpacing.safe, 16);
     });
   });
 
   group('radii', () {
-    test('are 12 for cards, 8 for fields and 999 for pills', () {
-      expect(MarketoRadius.card, 12);
-      expect(MarketoRadius.field, 8);
-      expect(MarketoRadius.pill, 999);
+    test('follow the delta: card 16, button 12, input 12, chip 999, sheet 24',
+        () {
+      expect(MarketoRadius.card, 16);
+      expect(MarketoRadius.button, 12);
+      expect(MarketoRadius.field, 12);
+      expect(MarketoRadius.chip, 999);
+      expect(MarketoRadius.sheet, 24);
     });
   });
 
@@ -90,6 +95,16 @@ void main() {
       expect(theme.textTheme.bodyMedium?.fontSize, 15);
       expect(theme.cardTheme.shape, isA<RoundedRectangleBorder>());
       expect(theme.dividerTheme.color, MarketoColorTokens.light.border);
+    });
+
+    test('builds from any colour set, so a dark palette is values only', () {
+      final ThemeData theme = MarketoTheme.build(
+        MarketoColorTokens.light,
+        Brightness.dark,
+      );
+
+      expect(theme.colorScheme.brightness, Brightness.dark);
+      expect(theme.textTheme.headlineLarge?.fontSize, 30);
     });
   });
 }

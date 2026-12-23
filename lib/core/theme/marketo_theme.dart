@@ -6,16 +6,17 @@ import 'tokens/typography_tokens.dart';
 
 /// ThemeData built from the tokens only.
 ///
-/// The light theme is complete. There is no dark theme yet: the design spec
-/// carries a single palette, and a dark set has to come from design before it
-/// can be built here.
+/// One palette exists today. [build] takes the colour set and the brightness,
+/// so a dark theme lands as one more value set in [MarketoColorTokens] with no
+/// change here: the dark values are design's to provide, not ours to invent.
 abstract final class MarketoTheme {
-  static ThemeData light() {
-    const MarketoColorTokens colors = MarketoColorTokens.light;
+  static ThemeData light() =>
+      build(MarketoColorTokens.light, Brightness.light);
 
+  static ThemeData build(MarketoColorTokens colors, Brightness brightness) {
     final ColorScheme scheme = ColorScheme.fromSeed(
       seedColor: colors.ink,
-      brightness: Brightness.light,
+      brightness: brightness,
     ).copyWith(
       primary: colors.ink,
       onPrimary: colors.onInk,
@@ -40,6 +41,24 @@ abstract final class MarketoTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: false,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: colors.ink,
+          foregroundColor: colors.onInk,
+          minimumSize: const Size.fromHeight(52),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(MarketoRadius.button),
+          ),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: colors.surface,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(
+            top: Radius.circular(MarketoRadius.sheet),
+          ),
+        ),
       ),
       cardTheme: CardThemeData(
         color: colors.surface,
