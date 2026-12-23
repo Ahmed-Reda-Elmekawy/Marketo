@@ -1,4 +1,4 @@
-import 'coupon.dart';
+import 'entities/coupon.dart';
 
 /// Every state the cart can show for a coupon.
 enum CouponStatus {

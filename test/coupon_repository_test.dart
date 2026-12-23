@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketo/features/coupons/data/coupon_repository_impl.dart';
-import 'package:marketo/features/coupons/domain/coupon.dart';
+import 'package:marketo/features/coupons/domain/entities/coupon.dart';
 import 'package:marketo/features/coupons/domain/coupon_repository.dart';
 import 'package:marketo/features/coupons/presentation/cubit/coupon_cubit.dart';
 
