@@ -11,6 +11,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/product.dart';
+import '../../../catalog/presentation/widgets/product_image.dart';
 import '../../domain/entities/cart_item.dart';
 import '../cubit/cart_cubit.dart';
 import '../cubit/cart_state.dart';
@@ -84,15 +85,7 @@ class CartPage extends StatelessWidget {
                               child: SizedBox(
                                 width: 72,
                                 height: 72,
-                                child: Container(
-                                  color: AppColors.soft,
-                                  child: product.imageAsset.isEmpty
-                                      ? Center(child: Text(product.emoji))
-                                      : Image.asset(
-                                          product.imageAsset,
-                                          fit: BoxFit.cover,
-                                        ),
-                                ),
+                                child: ProductImage(product: product),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.sm),

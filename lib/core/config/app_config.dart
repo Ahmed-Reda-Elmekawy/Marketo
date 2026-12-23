@@ -1,12 +1,17 @@
-/// Build-time switches.
+/// Build-time configuration.
 ///
-/// No credentials live here: the app ships with the bundled demo catalog and
-/// the Odoo source stays behind a flag until the real, secret-free read path
-/// is added after the demo.
+/// The app holds no credentials: it only knows the URL of the Marketo API
+/// worker, which keeps the Odoo key server side.
+///
+/// ```bash
+/// flutter run -d chrome --dart-define=API_BASE_URL=https://marketo-api.example.workers.dev
+/// ```
+///
+/// With no value the app runs on the bundled demo catalog.
 abstract final class AppConfig {
-  /// Flip on only with a source that needs no credentials.
-  static const bool enableOdoo = false;
+  static const String apiBaseUrl =
+      String.fromEnvironment('API_BASE_URL', defaultValue: '');
 
-  /// Base URL of the Marketo Odoo instance. Not a secret.
-  static const String odooBaseUrl = '';
+  /// True when the worker URL was provided for this build.
+  static bool get hasApi => apiBaseUrl.isNotEmpty;
 }

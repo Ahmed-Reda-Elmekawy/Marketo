@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/price_tag.dart';
+import 'product_image.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/product.dart';
 
@@ -29,27 +30,7 @@ class ProductCard extends StatelessWidget {
               aspectRatio: 1,
               child: Hero(
                 tag: 'product-${product.id}',
-                child: Container(
-                  color: AppColors.soft,
-                  child: product.imageAsset.isEmpty
-                      ? Center(
-                          child: Text(
-                            product.emoji,
-                            style: const TextStyle(fontSize: 44),
-                          ),
-                        )
-                      : Image.asset(
-                          product.imageAsset,
-                          fit: BoxFit.cover,
-                          errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
-                              Center(
-                            child: Text(
-                              product.emoji,
-                              style: const TextStyle(fontSize: 44),
-                            ),
-                          ),
-                        ),
-                ),
+                child: ProductImage(product: product),
               ),
             ),
             Padding(

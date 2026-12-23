@@ -21,7 +21,17 @@ config only):
 flutter create --platforms=android,ios,web --org com.elmekawy .
 ```
 
-Then:
+Then, to run against the live catalog and orders:
+
+```bash
+flutter pub get
+flutter run -d chrome --dart-define=API_BASE_URL=https://<worker-url>
+```
+
+Without `API_BASE_URL` the app runs on the bundled demo catalog and issues
+local order references.
+
+Otherwise:
 
 ```bash
 flutter pub get
@@ -76,6 +86,22 @@ lib/
 test/                      unit and widget tests
 docs/ARCHITECTURE.md       layers, decisions and stage status
 ```
+
+## Backend
+
+`worker/` holds a small Cloudflare Worker that talks to Odoo and keeps the API
+key. Deploy it with:
+
+```bash
+cd worker
+npm install
+npx wrangler login
+npx wrangler secret put ODOO_API_KEY
+npx wrangler deploy
+```
+
+`ODOO_URL` and `ODOO_DB` are plain variables in `worker/wrangler.toml`; the key
+is a secret. See `worker/README.md` and `docs/ARCHITECTURE.md`.
 
 ## Stages
 

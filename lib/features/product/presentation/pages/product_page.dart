@@ -12,6 +12,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../../catalog/presentation/cubit/catalog_cubit.dart';
+import '../../../catalog/presentation/widgets/product_image.dart';
 
 /// Product details with a quantity stepper and a sticky add-to-cart bar.
 class ProductPage extends StatefulWidget {
@@ -49,17 +50,7 @@ class _ProductPageState extends State<ProductPage> {
             tag: 'product-${product.id}',
             child: AspectRatio(
               aspectRatio: 1,
-              child: Container(
-                color: AppColors.soft,
-                child: product.imageAsset.isEmpty
-                    ? Center(
-                        child: Text(
-                          product.emoji,
-                          style: const TextStyle(fontSize: 96),
-                        ),
-                      )
-                    : Image.asset(product.imageAsset, fit: BoxFit.cover),
-              ),
+              child: ProductImage(product: product),
             ),
           ),
           Padding(
@@ -148,9 +139,7 @@ class _ProductPageState extends State<ProductPage> {
                   borderRadius: BorderRadius.circular(AppSpacing.radius),
                 ),
                 clipBehavior: Clip.antiAlias,
-                child: related.imageAsset.isEmpty
-                    ? Center(child: Text(related.emoji))
-                    : Image.asset(related.imageAsset, fit: BoxFit.cover),
+                child: ProductImage(product: related),
               ),
               title: Text(related.name(language)),
               subtitle: PriceTag(price: related.price),

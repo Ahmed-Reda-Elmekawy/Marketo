@@ -25,6 +25,43 @@ an immutable class with a `copyWith`. The catalog Cubit keeps the loaded
 products and applies the category and search filters in memory, so filtering
 never touches the network.
 
+## Backend: app to worker to Odoo
+
+```
+Flutter app  ──HTTPS/JSON──▶  Cloudflare Worker  ──External JSON-2 API──▶  Odoo
+             (no secrets)      (holds the key)                          (marketo)
+```
+
+The app never talks to Odoo and never holds a backend key. It only knows the
+worker URL, passed at build time with `--dart-define=API_BASE_URL=...`. With
+no URL the app runs on the bundled demo catalog.
+
+The worker lives in `worker/` and exposes:
+
+- `GET /products` - published products (`product.template` with
+  `is_published` and `sale_ok`), returned as
+  `{id, name, price, image_url, category, sku}` with the image URL pointing at
+  Odoo's `/web/image/product.template/<id>/image_512`.
+- `GET /categories` - `product.public.category`.
+- `POST /orders` - creates the partner when the phone is unknown, then the
+  sales order with one line per cart item, and returns `{order_name}`.
+- `GET /health`.
+
+Reads are cached for five minutes with the Cache API, CORS is open for the
+app, and every Odoo call uses Odoo's External JSON-2 API
+(`POST /json/2/<model>/<method>` with a bearer key).
+
+### Security
+
+- `ODOO_API_KEY` is a Worker secret (`wrangler secret put ODOO_API_KEY`).
+  Nothing secret is committed: `wrangler.toml` holds only the public URL and
+  database name, and `worker/.env.example` lists the names with empty values.
+- The app holds no key at all; it only holds a public worker URL.
+- Odoo validates every call against the API key's user rights, so the key
+  should belong to a dedicated user with the smallest rights the worker needs
+  (products read, sales order create).
+- Rotate the key at least every three months, as Odoo caps key lifetime.
+
 ## Data and the offline fallback
 
 `CatalogRepository` is the contract the UI depends on. `CatalogRepositoryImpl`
@@ -32,13 +69,13 @@ tries a remote data source first when one is configured and otherwise uses
 `DemoCatalogDataSource`, which ships with the app. The same fallback covers a
 remote failure, which is what makes the app demo-able with no connection.
 
-Two remote contracts are defined and not yet implemented:
+`ApiCatalogDataSource` reads the catalog from the worker; `ApiOrderDataSource`
+posts the order. Both sit behind `AppConfig.hasApi`, so a build with no
+`API_BASE_URL` keeps using the bundled demo data and issues local order
+references.
 
-- `OdooCatalogDataSource` for the Marketo Odoo database (products, categories,
-  prices). It is behind `AppConfig.enableOdoo` (off) and holds no credentials.
-  The real connection is added after the demo, over a read path that needs no
-  stored credentials; nothing about the backend lives in the repository.
-- `CourseApiCatalogDataSource` for the training-content catalog.
+`CourseApiCatalogDataSource` remains a contract for the training-content
+catalog.
 
 Both return the same entities, so enabling either one changes no UI code.
 

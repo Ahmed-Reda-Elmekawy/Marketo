@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/error/failures.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -11,10 +12,10 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../../cart/presentation/cubit/cart_state.dart';
-import '../../../catalog/domain/entities/product.dart';
+import '../../domain/order_repository.dart';
 
 /// Checkout form: contact details, delivery address, order summary and the
-/// confirmation action. Nothing is sent to a backend in this stage.
+/// confirmation action that submits the order.
 class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key});
 
@@ -28,6 +29,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   final TextEditingController _phoneController = TextEditingController();
   final TextEditingController _cityController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
+  bool _submitting = false;
 
   @override
   void dispose() {
@@ -56,10 +58,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
               controller: _nameController,
               textInputAction: TextInputAction.next,
               decoration: InputDecoration(labelText: l10n.fullName),
-              validator: (String? value) => (value == null ||
-                      value.trim().isEmpty)
-                  ? l10n.fieldRequired
-                  : null,
+              validator: (String? value) =>
+                  (value == null || value.trim().isEmpty)
+                      ? l10n.fieldRequired
+                      : null,
             ),
             const SizedBox(height: AppSpacing.md),
             TextFormField(
@@ -87,20 +89,20 @@ class _CheckoutPageState extends State<CheckoutPage> {
               controller: _cityController,
               textInputAction: TextInputAction.next,
               decoration: const InputDecoration(labelText: 'المدينة / City'),
-              validator: (String? value) => (value == null ||
-                      value.trim().isEmpty)
-                  ? l10n.fieldRequired
-                  : null,
+              validator: (String? value) =>
+                  (value == null || value.trim().isEmpty)
+                      ? l10n.fieldRequired
+                      : null,
             ),
             const SizedBox(height: AppSpacing.md),
             TextFormField(
               controller: _addressController,
               maxLines: 3,
               decoration: InputDecoration(labelText: l10n.address),
-              validator: (String? value) => (value == null ||
-                      value.trim().isEmpty)
-                  ? l10n.fieldRequired
-                  : null,
+              validator: (String? value) =>
+                  (value == null || value.trim().isEmpty)
+                      ? l10n.fieldRequired
+                      : null,
             ),
             const SizedBox(height: AppSpacing.lg),
             _sectionTitle(l10n.orderSummary),
@@ -156,7 +158,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               label: l10n.placeOrder,
               icon: Icons.check_circle_outline,
               accent: true,
-              onPressed: () => _submit(context, cart),
+              onPressed: _submitting ? null : () => _submit(context, cart),
             ),
           ],
         ),
@@ -191,7 +193,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
     );
   }
 
-  void _submit(BuildContext context, CartState cart) {
+  Future<void> _submit(BuildContext context, CartState cart) async {
     final FormState? form = _formKey.currentState;
     if (form == null || !form.validate()) {
       return;
@@ -200,12 +202,32 @@ class _CheckoutPageState extends State<CheckoutPage> {
       context.go(AppRoutes.catalog);
       return;
     }
-    final String orderNumber = generateOrderNumber();
-    context.read<CartCubit>().clear();
-    context.go(AppRoutes.success, extra: orderNumber);
+
+    setState(() => _submitting = true);
+    try {
+      final String orderName = await context.read<OrderRepository>().submitOrder(
+            customerName: _nameController.text.trim(),
+            phone: _phoneController.text.trim(),
+            address: _addressController.text.trim(),
+            city: _cityController.text.trim(),
+            items: cart.items,
+          );
+      if (!mounted) {
+        return;
+      }
+      context.read<CartCubit>().clear();
+      context.go(AppRoutes.success, extra: orderName);
+    } on Failure catch (failure) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(failure.message)),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _submitting = false);
+      }
+    }
   }
 }
-
-/// Small helper so the summary can reuse the product type without importing
-/// it in several places.
-typedef CheckoutLine = Product;

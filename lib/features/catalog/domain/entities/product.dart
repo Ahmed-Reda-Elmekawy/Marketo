@@ -14,6 +14,7 @@ class Product {
     this.oldPrice,
     this.emoji = '',
     this.imageAsset = '',
+    this.imageUrl = '',
     this.rating = 4.5,
     this.unitEn = '',
     this.unitAr = '',
@@ -29,6 +30,7 @@ class Product {
   final double? oldPrice;
   final String emoji;
   final String imageAsset;
+  final String imageUrl;
   final double rating;
   final String unitEn;
   final String unitAr;

@@ -1,0 +1,58 @@
+import '../../../../core/error/exceptions.dart';
+import '../../../../core/network/api_client.dart';
+import '../../domain/entities/category.dart';
+import '../../domain/entities/product.dart';
+import 'catalog_remote_data_source.dart';
+
+/// Reads the catalog from the Marketo API worker.
+class ApiCatalogDataSource implements CatalogRemoteDataSource {
+  const ApiCatalogDataSource({required this.client});
+
+  final ApiClient client;
+
+  @override
+  Future<List<Category>> fetchCategories() async {
+    final Object? payload = await client.get('/categories');
+    if (payload is! List) {
+      throw const ParsingException('Unexpected categories payload');
+    }
+    return payload
+        .whereType<Map<String, dynamic>>()
+        .map(
+          (Map<String, dynamic> row) => Category(
+            id: '${row['id']}',
+            nameEn: '${row['name'] ?? ''}'.trim(),
+            nameAr: '${row['name'] ?? ''}'.trim(),
+          ),
+        )
+        .toList(growable: false);
+  }
+
+  @override
+  Future<List<Product>> fetchProducts() async {
+    final Object? payload = await client.get('/products');
+    if (payload is! List) {
+      throw const ParsingException('Unexpected products payload');
+    }
+    return payload
+        .whereType<Map<String, dynamic>>()
+        .map(_toProduct)
+        .toList(growable: false);
+  }
+
+  Product _toProduct(Map<String, dynamic> row) {
+    final Object? price = row['price'];
+    final String name = '${row['name'] ?? ''}'.trim();
+    final Object? category = row['category'];
+    return Product(
+      id: '${row['id']}',
+      categoryId: category == null ? '' : '$category',
+      nameEn: name,
+      nameAr: name,
+      descriptionEn: '${row['description'] ?? ''}'.trim(),
+      descriptionAr: '${row['description'] ?? ''}'.trim(),
+      price: price is num ? price.toDouble() : 0,
+      imageUrl: '${row['image_url'] ?? ''}',
+    );
+  }
+}

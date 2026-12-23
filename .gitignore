@@ -35,3 +35,8 @@ web/.dart_tool/
 # OS
 .DS_Store
 Thumbs.db
+
+# Worker
+worker/node_modules/
+worker/.dev.vars
+worker/.wrangler/
