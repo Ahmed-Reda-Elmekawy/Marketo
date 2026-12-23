@@ -65,16 +65,16 @@ Price bands: 140 (cheap) · 345 (mid) · 656 + 698 (upper) · 1,842 (top).
 | Checkout total (standard delivery) | **1,615 EGP** |
 | Success: total paid | **1,615 EGP** |
 | Delivery method | one only: standard, 3 to 5 business days. 25 EGP, free above 1,000 EGP. No express, no same-day, no scheduled slot, no second option at checkout |
-| Free-shipping threshold | 1,000 EGP (not yet confirmed by the store, see below) |
+| Free-shipping threshold | 1,000 EGP |
 | Coupon row | sits above the shipping row on cart, checkout and success (`لا يوجد` until one is applied) |
 
 One rule: there is one delivery method, standard. The cart shows no shipping charge
 because the subtotal is above the threshold; checkout shows the single standard line
 and the total stays 1,615 on all three screens. No screen offers a faster delivery.
 
-**Not confirmed yet, so no screen promises it:** cash on delivery, the 14-day return
-window and the free-shipping threshold are with the store for confirmation. Until it
-answers, the app states none of them as a promise.
+**Settled promises, and the whole list:** cash on delivery, a 14-day return window,
+free shipping above 1,000 EGP and standard delivery in 3 to 5 business days. A screen
+states one of these exactly as written here, and nothing beyond them.
 
 ## 5. Screens (frames 390 × 844, in delivery order)
 

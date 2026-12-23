@@ -15,7 +15,8 @@ and is not to be treated as available.
 | `GET /health` | `{"ok": true}` | - |
 | `GET /products` | one list capped at 200, no parameters | pagination, search, filter, sort, bilingual names |
 | `GET /categories` | one list capped at 100, no parameters | the same set as products |
-| `POST /orders` | creates a draft order, returns its reference | authentication, a confirmed delivery method, a confirmed payment method |
+| `POST /orders` | creates a draft order, returns its reference | authentication, the delivery method, the cash-on-delivery flag |
+| `GET /config` | not served | the cash-on-delivery flag the app reads |
 
 Two markers are used throughout. **Today** is what the worker on `main` does now,
 and the app may build against it. **Proposed** is written down but not built, and
@@ -134,7 +135,7 @@ Request:
 | `items` | array | yes | At least one line. |
 | `items[].product_id` | integer | yes | The `id` from `GET /products`. |
 | `items[].qty` | integer | yes | Quantity, defaulted to 1 by the worker if missing. |
-| `payment_method` | string | no | Sent today and stored nowhere yet: orders are created as drafts. `cod` is the only value the worker takes, and the store has not confirmed cash on delivery as a method it offers, so no screen presents it as one until it does. |
+| `payment_method` | string | no | Sent today and stored nowhere yet: orders are created as drafts. `cod` is the only value the worker takes, and the app sends it only while the cash-on-delivery flag is on. |
 
 Response `201`:
 
@@ -144,6 +145,27 @@ Response `201`:
 
 `order_name` is the reference the app shows on the success screen. It is not
 invented by the app.
+
+### GET /config — proposed
+
+Not built. The worker does not serve this path today, so no screen may read it yet.
+
+```json
+{ "cash_on_delivery": true }
+```
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `cash_on_delivery` | boolean | Whether the store offers cash on delivery right now. |
+
+The app does not hardcode a payment method. It reads this flag and hides the
+cash-on-delivery option when the value is `false`, so the store can stop offering
+it without an app rebuild.
+
+Default while the field is absent: `true`, because the store offers cash on
+delivery today and checkout has to work before the worker serves this path. That
+default belongs to the transition only. Once the worker answers the field, the
+worker's value decides and the app keeps no local copy of it.
 
 ## Error codes
 
