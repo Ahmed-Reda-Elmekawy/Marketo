@@ -102,6 +102,8 @@ class _CouponFieldState extends State<CouponField> {
         return l10n.couponExpired;
       case CouponStatus.belowMinimum:
         return l10n.couponBelowMinimum;
+      case CouponStatus.alreadyUsed:
+        return l10n.couponAlreadyUsed;
     }
   }
 

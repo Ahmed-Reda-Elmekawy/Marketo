@@ -33,10 +33,12 @@ function json(data, status = 200, extraHeaders = {}) {
 function odooBase(env) {
   const base = String(env.ODOO_URL || '').replace(/\/$/, '');
   if (!base) {
-    throw new Error('Worker is missing ODOO_URL');
+    console.error('[api] missing ODOO_URL');
+    throw new Error('upstream_failed');
   }
   if (!env.ODOO_API_KEY) {
-    throw new Error('Worker is missing ODOO_API_KEY');
+    console.error('[api] missing ODOO_API_KEY');
+    throw new Error('upstream_failed');
   }
   return base;
 }
@@ -98,7 +100,8 @@ async function tryLegacy(env, model, method, args, kwargs) {
     login.data.error ||
     typeof login.data.result !== 'number'
   ) {
-    throw new Error(`legacy login failed: ${login.text}`);
+    console.error(`[api] fallback sign-in failed: ${login.status}`);
+    throw new Error('upstream_failed');
   }
   const uid = login.data.result;
   const response = await postJson(
@@ -115,7 +118,8 @@ async function tryLegacy(env, model, method, args, kwargs) {
     },
   );
   if (!response.ok || !response.data || response.data.error) {
-    throw new Error(`legacy ${model}.${method} failed: ${response.text}`);
+    console.error(`[api] fallback ${model}.${method} failed: ${response.status}`);
+    throw new Error('upstream_failed');
   }
   return response.data.result;
 }
@@ -138,14 +142,15 @@ function shouldFallBack(response) {
 async function call(env, model, method, json2Body, args, kwargs) {
   const attempt = await tryJson2(env, model, method, json2Body);
   if (attempt.ok) {
-    console.log(`[odoo] ${model}.${method} via json-2`);
+    console.log(`[api] ${model}.${method} primary ok`);
     return attempt.data;
   }
   if (!shouldFallBack(attempt)) {
-    throw new Error(`Odoo ${attempt.status}: ${attempt.text}`);
+    console.error(`[api] ${model}.${method} failed: ${attempt.status}`);
+    throw new Error('upstream_failed');
   }
   console.log(
-    `[odoo] ${model}.${method} json-2 unavailable (${attempt.status}), falling back to /jsonrpc`,
+    `[api] ${model}.${method} primary unavailable (${attempt.status}), trying fallback`,
   );
   return tryLegacy(env, model, method, args, kwargs);
 }
@@ -228,10 +233,10 @@ async function createOrder(env, payload) {
   const customer = payload.customer || {};
   const items = Array.isArray(payload.items) ? payload.items : [];
   if (!customer.name || !customer.phone) {
-    return { error: 'customer.name and customer.phone are required' };
+    return { error: 'invalid_request' };
   }
   if (items.length === 0) {
-    return { error: 'items is required' };
+    return { error: 'invalid_request' };
   }
 
   const existing = await searchRead(
@@ -316,14 +321,10 @@ export default {
         }
         return cors(json(result, 201));
       }
-      return cors(json({ error: 'Not found' }, 404));
+      return cors(json({ error: 'not_found' }, 404));
     } catch (error) {
-      return cors(
-        json(
-          { error: String(error && error.message ? error.message : error) },
-          502,
-        ),
-      );
+      console.error('[api] request failed');
+      return cors(json({ error: 'unavailable' }, 502));
     }
   },
 };

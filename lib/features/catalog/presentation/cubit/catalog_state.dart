@@ -1,3 +1,4 @@
+import '../../../../core/error/error_mapper.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 
@@ -10,7 +11,7 @@ class CatalogState {
     this.products = const <Product>[],
     this.selectedCategoryId,
     this.query = '',
-    this.errorMessage,
+    this.errorKind,
   });
 
   final CatalogStatus status;
@@ -18,7 +19,7 @@ class CatalogState {
   final List<Product> products;
   final String? selectedCategoryId;
   final String query;
-  final String? errorMessage;
+  final AppErrorKind? errorKind;
 
   /// Products after the category chip and the search field are applied.
   List<Product> get visibleProducts {
@@ -45,7 +46,7 @@ class CatalogState {
     String? selectedCategoryId,
     bool clearCategory = false,
     String? query,
-    String? errorMessage,
+    AppErrorKind? errorKind,
   }) {
     return CatalogState(
       status: status ?? this.status,
@@ -55,7 +56,7 @@ class CatalogState {
           ? null
           : (selectedCategoryId ?? this.selectedCategoryId),
       query: query ?? this.query,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorKind: errorKind ?? this.errorKind,
     );
   }
 }

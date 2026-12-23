@@ -44,6 +44,14 @@ void main() {
       expect(result.discount, 0);
     });
 
+    test('a code already used is reported as used', () async {
+      final CouponValidation result =
+          await repository.validate(code: 'USEDONCE', subtotal: 1000);
+
+      expect(result.status, CouponStatus.alreadyUsed);
+      expect(result.discount, 0);
+    });
+
     test('a fixed code below its minimum does not apply', () async {
       final CouponValidation result =
           await repository.validate(code: 'SAVE100', subtotal: 300);

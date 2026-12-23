@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/error/failures.dart';
+import '../../../../core/error/error_mapper.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -268,12 +268,12 @@ class _CheckoutPageState extends State<CheckoutPage> {
       }
       cartCubit.clear();
       router.go(AppRoutes.success, extra: orderName);
-    } on Failure catch (failure) {
+    } catch (error) {
       if (!mounted) {
         return;
       }
       messenger.showSnackBar(
-        SnackBar(content: Text(failure.message)),
+        SnackBar(content: Text(mapError(error).message(l10n))),
       );
     } finally {
       if (mounted) {

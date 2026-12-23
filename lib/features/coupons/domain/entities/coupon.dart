@@ -9,6 +9,7 @@ class Coupon {
     required this.value,
     this.expiresAt,
     this.minSubtotal = 0,
+    this.usedUp = false,
   });
 
   final String code;
@@ -23,6 +24,9 @@ class Coupon {
 
   /// The subtotal the cart has to reach before the coupon applies.
   final double minSubtotal;
+
+  /// The code was already redeemed by this customer.
+  final bool usedUp;
 
   bool isExpiredAt(DateTime now) =>
       expiresAt != null && !expiresAt!.isAfter(now);

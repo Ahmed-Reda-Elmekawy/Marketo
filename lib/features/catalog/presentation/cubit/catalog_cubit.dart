@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/error/failures.dart';
+import '../../../../core/error/error_mapper.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import '../../domain/repositories/catalog_repository.dart';
@@ -13,7 +13,7 @@ class CatalogCubit extends Cubit<CatalogState> {
   final CatalogRepository _repository;
 
   Future<void> loadCatalog() async {
-    emit(state.copyWith(status: CatalogStatus.loading, errorMessage: null));
+    emit(state.copyWith(status: CatalogStatus.loading, errorKind: null));
     try {
       final List<Category> categories = await _repository.getCategories();
       final List<Product> products = await _repository.getProducts();
@@ -24,11 +24,11 @@ class CatalogCubit extends Cubit<CatalogState> {
           products: products,
         ),
       );
-    } on Failure catch (failure) {
+    } catch (error) {
       emit(
         state.copyWith(
           status: CatalogStatus.error,
-          errorMessage: failure.message,
+          errorKind: mapError(error).kind,
         ),
       );
     }

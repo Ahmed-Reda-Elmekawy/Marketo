@@ -55,18 +55,8 @@ class ApiClient {
     }
   }
 
-  String _errorMessage(http.Response response) {
-    try {
-      final Object? decoded = jsonDecode(response.body);
-      if (decoded is Map<String, dynamic>) {
-        final Object? error = decoded['error'];
-        if (error is String && error.isNotEmpty) {
-          return error;
-        }
-      }
-    } on FormatException {
-      // Fall through to the status based message.
-    }
-    return 'The API answered ${response.statusCode}';
-  }
+  /// A neutral message: the body may carry backend detail that must never
+  /// reach a screen, so only the status is kept for diagnostics.
+  String _errorMessage(http.Response response) =>
+      'request_failed_${response.statusCode}';
 }

@@ -25,6 +25,12 @@ class CouponRepositoryImpl implements CouponRepository {
       value: 100,
       minSubtotal: 500,
     ),
+    const Coupon(
+      code: 'USEDONCE',
+      kind: CouponKind.percentage,
+      value: 15,
+      usedUp: true,
+    ),
     Coupon(
       code: 'WELCOME20',
       kind: CouponKind.percentage,
@@ -56,6 +62,9 @@ class CouponRepositoryImpl implements CouponRepository {
     }
 
     final DateTime moment = now ?? DateTime.now();
+    if (match.usedUp) {
+      return CouponValidation(status: CouponStatus.alreadyUsed, coupon: match);
+    }
     if (match.isExpiredAt(moment)) {
       return CouponValidation(status: CouponStatus.expired, coupon: match);
     }

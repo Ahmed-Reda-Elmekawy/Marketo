@@ -16,6 +16,9 @@ enum CouponStatus {
 
   /// The code exists but the cart is below its minimum.
   belowMinimum,
+
+  /// The code was already redeemed.
+  alreadyUsed,
 }
 
 /// The outcome of checking one code.

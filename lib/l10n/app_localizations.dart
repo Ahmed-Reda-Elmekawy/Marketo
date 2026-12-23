@@ -76,6 +76,10 @@ class AppLocalizations {
   String get couponBelowMinimum => text('couponBelowMinimum');
   String get couponRemove => text('couponRemove');
   String get discount => text('discount');
+  String get couponAlreadyUsed => text('couponAlreadyUsed');
+  String get errorNetwork => text('errorNetwork');
+  String get errorUnavailable => text('errorUnavailable');
+  String get errorUnknown => text('errorUnknown');
   String get home => text('home');
   String get categories => text('categories');
   String get account => text('account');
@@ -141,11 +145,15 @@ class AppLocalizations {
       'couponApply': 'Apply',
       'couponChecking': 'Checking...',
       'couponApplied': 'Coupon applied',
-      'couponInvalid': 'This code is not valid',
+      'couponInvalid': "This code doesn't work. Check it and try again.",
       'couponExpired': 'This code has expired',
-      'couponBelowMinimum': 'Your cart is below this coupon minimum',
+      'couponBelowMinimum': 'Add a little more to your cart to use this code',
       'couponRemove': 'Remove coupon',
       'discount': 'Discount',
+      'couponAlreadyUsed': 'This code has already been used',
+      'errorNetwork': "We can't reach the store right now. Check your connection and try again.",
+      'errorUnavailable': 'The store is busy right now. Please try again in a moment.',
+      'errorUnknown': 'Something went wrong. Please try again.',
       'home': 'Home',
       'categories': 'Categories',
       'account': 'Account',
@@ -207,11 +215,15 @@ class AppLocalizations {
       'couponApply': 'تطبيق',
       'couponChecking': 'جاري التحقق...',
       'couponApplied': 'تم تطبيق الكوبون',
-      'couponInvalid': 'الكود غير صحيح',
+      'couponInvalid': 'الكود مش شغال. راجعه وجرب تاني.',
       'couponExpired': 'الكود منتهي الصلاحية',
-      'couponBelowMinimum': 'قيمة السلة أقل من الحد الأدنى للكوبون',
+      'couponBelowMinimum': 'ضيف شوية للسلة عشان تستخدم الكود ده',
       'couponRemove': 'إزالة الكوبون',
       'discount': 'الخصم',
+      'couponAlreadyUsed': 'الكود ده مستخدم قبل كده',
+      'errorNetwork': 'مش قادرين نوصل للمتجر دلوقتي. اتأكد من الإنترنت وجرب تاني.',
+      'errorUnavailable': 'المتجر مشغول دلوقتي. جرب تاني بعد لحظة.',
+      'errorUnknown': 'حصلت مشكلة. جرب تاني.',
       'home': 'الرئيسية',
       'categories': 'الأقسام',
       'account': 'حسابي',
