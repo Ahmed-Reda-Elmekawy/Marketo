@@ -11,6 +11,7 @@ import '../features/catalog/data/datasources/api_catalog_data_source.dart';
 import '../features/catalog/data/datasources/bundled_catalog_data_source.dart';
 import '../features/catalog/data/datasources/demo_catalog_data_source.dart';
 import '../features/catalog/data/repositories/catalog_repository_impl.dart';
+import '../features/catalog/domain/repositories/catalog_repository.dart';
 import '../features/catalog/presentation/cubit/catalog_cubit.dart';
 import '../features/checkout/data/api_order_data_source.dart';
 import '../features/checkout/data/order_repository_impl.dart';
@@ -19,31 +20,41 @@ import '../l10n/app_localizations.dart';
 import '../l10n/locale_cubit.dart';
 
 class MarketoApp extends StatelessWidget {
-  const MarketoApp({super.key});
+  const MarketoApp({this.catalogRepository, this.orderRepository, super.key});
+
+  /// Optional overrides used by the widget tests; production builds leave them
+  /// null and the app wires the real data sources.
+  final CatalogRepository? catalogRepository;
+  final OrderRepository? orderRepository;
 
   @override
   Widget build(BuildContext context) {
     final ApiClient? apiClient =
         AppConfig.hasApi ? ApiClient(baseUrl: AppConfig.apiBaseUrl) : null;
 
-    final CatalogRepositoryImpl catalogRepository = CatalogRepositoryImpl(
-      demoDataSource: const DemoCatalogDataSource(),
-      bundledDataSource: BundledCatalogDataSource(),
-      remoteDataSource:
-          apiClient == null ? null : ApiCatalogDataSource(client: apiClient),
-    );
+    final CatalogRepository catalog =
+        catalogRepository ??
+        CatalogRepositoryImpl(
+          demoDataSource: const DemoCatalogDataSource(),
+          bundledDataSource: BundledCatalogDataSource(),
+          remoteDataSource:
+              apiClient == null ? null : ApiCatalogDataSource(client: apiClient),
+        );
 
-    final OrderRepository orderRepository = OrderRepositoryImpl(
-      remote: apiClient == null ? null : ApiOrderDataSource(client: apiClient),
-    );
+    final OrderRepository orders =
+        orderRepository ??
+        OrderRepositoryImpl(
+          remote:
+              apiClient == null ? null : ApiOrderDataSource(client: apiClient),
+        );
 
     return RepositoryProvider<OrderRepository>.value(
-      value: orderRepository,
+      value: orders,
       child: MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
           BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
           BlocProvider<CatalogCubit>(
-            create: (_) => CatalogCubit(catalogRepository)..loadCatalog(),
+            create: (_) => CatalogCubit(catalog)..loadCatalog(),
           ),
           BlocProvider<CartCubit>(create: (_) => CartCubit()),
         ],
