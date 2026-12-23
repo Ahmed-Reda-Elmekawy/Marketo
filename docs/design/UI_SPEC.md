@@ -1,8 +1,9 @@
-> **Current version.** These are the values as built for the current screens.
-> A points-based rewrite of this spec is coming. Until it lands, treat this
-> file as the working reference, not as final.
-
 # Marketo — UI Spec (values as built)
+
+> **The DELTA is authoritative.** Where this file and `DELTA.md` differ, `DELTA.md` wins:
+> spacing scale, radii, margins, frame standard and the screen-level changes. This file
+> is being brought in line with it section by section; anything not yet rewritten should
+> be read against the DELTA, not on its own.
 
 Source of truth for the mockups in this folder. Everything below is generated from
 `products.py` + `screens.py` + `build.py`; regenerate the HTML/PNG with
@@ -21,10 +22,10 @@ Source of truth for the mockups in this folder. Everything below is generated fr
 | Error | `#DC2626` (tint `#FEF2F2`) |
 | Font | Cairo (400/500/600/700/800/900), RTL |
 | Type scale | H1 30/900 · H2 22/800 · H3 18/700 · Body 15/500 · Small 13/600 · Caption 11/600 |
-| Spacing scale | 4 · 8 · 16 · 24 · 32 · 40 · 64 (8-pt base) |
-| Radius | 12 cards · 8 fields · 999 pills |
-| Shadow | card `0 2px 8px rgba(15,23,42,.06)` · raised `0 8px 24px rgba(15,23,42,.14)` |
-| Frame | 390 × 844, safe padding 16 |
+| Spacing scale | 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 (8-pt base, 4-pt half step) |
+| Radius | 16 cards · 12 buttons · 12 fields · 999 chips · 24 sheets |
+| Shadow | card `0 2px 8px rgba(15,23,42,.06)` · raised `0 8px 24px rgba(15,23,42,.14)` (light mode only; dark mode uses the border instead) |
+| Frame | 390 × 844 pt · margins 20 pt · safe area 44 top / 34 bottom (content 390 × 766) · export 3x = 1170 × 2532 px · Android check 360 × 800 |
 
 ## 2. Pricing rules (current)
 
@@ -209,7 +210,7 @@ the brand-mark placeholders, the English screens page (`prev_screens-en.png`).
 Pending: the Fusha rewrite, the product card redesign, the bilingual string table,
 dark mode (§11).
 
-## 15. Screen list (current, 29 frames)
+## 15. Screen list (current, 31 frames)
 
 Onboarding is four frames now (user, 11:12), so the list below is the numbering to use;
 §5 was written before the split.
@@ -245,6 +246,8 @@ Onboarding is four frames now (user, 11:12), so the list below is the numbering 
 | 27 | `صورة الحساب` |
 | 28 | `عنوان جديد` |
 | 29 | `الموقع على الخريطة` |
+| 30 | `السلة فاضية` (variant of 21) |
+| 31 | `لا نتائج للبحث` (variant of the listing) |
 
 ## 16. Splash: assets and motion
 
@@ -281,3 +284,33 @@ Easing on every step: `cubic-bezier(0.2, 0, 0, 1)` (ease-out, no overshoot). No 
 | `lockup_transparent_1600.png` | 1600×1600, transparent | in-app wordmark lockup |
 
 All from the same 1024px master, so the mark is sharp at every density.
+
+## 17. Dark palette (values, 23 Dec)
+
+Every role from the light set, with its dark value. Colours only: no component changes,
+no new spacing, no new type sizes. Text sizes stay as §1.
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Background | `#F8FAFC` | `#0B1220` |
+| Surface (cards, sheets, header) | `#FFFFFF` | `#151F2E` |
+| Surface raised (nav, bottom bars, sheets) | `#FFFFFF` | `#1C2839` |
+| Border / hairline | `#E2E8F0` | `#2A374B` |
+| Primary text (ink) | `#0F172A` | `#F2F5F9` |
+| Muted text | `#64748B` | `#9AA7B8` |
+| Accent | `#FF6B35` | `#FF7B4A` |
+| Accent pressed | `#E85A26` | `#E2612F` |
+| Accent tint (soft backgrounds) | `#FFF1EA` | `#2A1B14` |
+| Success | `#16A34A` | `#3DD68C` |
+| Success tint | `#ECFDF5` | `#10261D` |
+| Error | `#DC2626` | `#FF6B6B` |
+| Error tint | `#FEF2F2` | `#2A1416` |
+| Skeleton / placeholder plate | `#E9EEF4` | `#1E2A3C` |
+| Scrim behind sheets | `rgba(15,23,42,.45)` | `rgba(0,0,0,.60)` |
+| Star rating | `#F59E0B` | `#FBBF24` |
+
+Rules that go with the values:
+- Shadows are off in dark mode; a 1 px `#2A374B` border separates a card from the background.
+- Product photos are not tinted, inverted or dimmed. Only the plate behind them changes.
+- The `10%` badge keeps the accent and white text in both modes.
+- Struck prices use the muted colour in both modes, never the accent.
