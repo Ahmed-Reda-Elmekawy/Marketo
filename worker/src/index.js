@@ -69,8 +69,13 @@ async function tryJson2(env, model, method, body) {
   return postJson(`${odooBase(env)}/json/2/${model}/${method}`, headers, body);
 }
 
-function legacyLogin(env) {
-  return postJson(`${odooBase(env)}/jsonrpc`, { 'Content-Type': 'application/json' }, {
+let cachedUid = null;
+
+async function legacyLogin(env) {
+  if (cachedUid !== null) {
+    return { ok: true, status: 200, data: { result: cachedUid }, text: '' };
+  }
+  const response = await postJson(`${odooBase(env)}/jsonrpc`, { 'Content-Type': 'application/json' }, {
     jsonrpc: '2.0',
     method: 'call',
     params: {
@@ -79,6 +84,10 @@ function legacyLogin(env) {
       args: [env.ODOO_DB, env.ODOO_LOGIN, env.ODOO_API_KEY],
     },
   });
+  if (response.ok && response.data && typeof response.data.result === 'number') {
+    cachedUid = response.data.result;
+  }
+  return response;
 }
 
 async function tryLegacy(env, model, method, args, kwargs) {
