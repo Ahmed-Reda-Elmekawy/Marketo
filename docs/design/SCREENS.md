@@ -1,7 +1,8 @@
 # Marketo — screen build spec
 
 Written from the 31 rendered frames (Arabic `ar_01..31.png`, English `en_01..31.png`,
-1170 × 2532 px) and from `UI_SPEC.md`, `DELTA.md` and `STRINGS.md` in the design folder.
+1170 × 2532 px) and from `UI_SPEC.md`, `DELTA.md` and `docs/design/ARABIC_STRINGS.md` in the design
+folder.
 Build order below is the order the app should be built in, not the frame order; the frame
 number is given so a screen can be found in the set. Where a frame and the spec disagree,
 the disagreement is listed under that screen's open questions rather than resolved here.
@@ -20,8 +21,8 @@ the disagreement is listed under that screen's open questions rather than resolv
   Active tab is the accent colour, inactive `#94A3B8`.
 - Type: Cairo. H1 30/900 · H2 22/800 · H3 18/700 · Body 15/500 · Small 13/600 · Caption 11/600.
 - Colour roles: ink `#0F172A`, accent `#FF6B35`, background `#F8FAFC`, border `#E2E8F0`,
-  muted `#64748B`, success `#16A34A`, error `#DC2626`. Dark values exist in `UI_SPEC.md` §17
-  but dark mode is not built; every screen ships light-only today.
+  muted `#64748B`, success `#16A34A`, error `#DC2626`. Dark values live in `DARK_TOKENS.md`,
+  the single source for them, but dark mode is not built; every screen ships light-only today.
 - Prices always come from one function: `base = cost + 80`, `list = ceil5(base × 1.25)`,
   `final = ceil5(list × 0.9)`. The badge reads `10%`, always LTR, never `%10`, and the struck
   price is shown beside the final price wherever the badge appears.
@@ -554,7 +555,8 @@ icons; search field and its filter icon; banner pill; category chips (filter the
 stepper); tab bar.
 
 **Data.** Product feed (name, SKU, thumbnail, category, cost) from the catalogue; price from the
-pricing rule; rating and review count are design data with no catalogue source (`UI_SPEC.md` §18).
+pricing rule; rating and review count are design data, and the catalogue has no source for them
+(it carries name, category, photo and cost only).
 Address line: the shopper's default address or a prompt to set one. Cart badge count. Catalogue
 rows are in `products.py` and `marketo_catalog_full-*.json`; the live feed endpoint is not in this
 repo (open question).
@@ -636,9 +638,9 @@ swatches, the first ringed in accent. Merchandising card 12 pt padding with two 
 four category chips, five size boxes, six swatches, two toggles, the apply button.
 
 **Data.** Filter facets and values, plus the result count on the button. Facets come from the
-catalogue's category data; size and colour have no catalogue source (`UI_SPEC.md` §18) and are
-design facets until the catalogue carries them. The count comes from the listing query, which is
-not in this repo.
+catalogue's category data; size and colour have no catalogue source (the catalogue carries name,
+category, photo and cost only), so they are design facets until it does. The count comes from the
+listing query, which is not in this repo.
 
 **States.** Default (three filters applied, as drawn). None applied: the applied block collapses
 and the header count disappears. Count loading: the button shows a spinner and keeps its width.
@@ -683,8 +685,8 @@ chips, quantity stepper, «أضف إلى السلة».
 
 **Data.** Name, SKU, category, photo(s), description, bullets, colours, attributes, stock, price
 from the rule, rating from the design hash. The catalogue has name, category, photo and cost;
-colours, attributes and bullets have no catalogue source and appear only when present
-(`UI_SPEC.md` §18).
+colours, attributes and bullets have no catalogue source (the catalogue carries name, category,
+photo and cost only) and appear only when present.
 
 **States.** Default (drawn: a product with colours, chips and bullets). Loading: gallery skeleton
 then text skeleton lines. Error: `ErrorState` over the sheet with retry. Out of stock: the sticky
@@ -744,10 +746,8 @@ above the summary stating the new price.
 formatter; the number is LTR inside an RTL sentence. The ETA line is the longest string in the
 sticky area and is one line in both languages at 11.5 pt.
 
-**Open questions.** (a) `UI_SPEC.md` §4 says express delivery is a checkout-only option at
-+25 EGP, but neither the cart nor the built checkout offers a choice. Confirm whether express
-exists. (b) The strip is drawn full at a 1,615 subtotal; define the partial state for a smaller
-cart: copy, bar fill and the amount left.
+**Open questions.** The strip is drawn full at a 1,615 subtotal; define the partial state for a
+smaller cart: copy, bar fill and the amount left.
 
 **Strings.** `cart.01`–`cart.17`, and `cart-empty.01`–`cart-empty.08` for the empty state.
 
@@ -790,10 +790,10 @@ on delivery: no fee added, button label unchanged.
 **Arabic and English notes.** The card mask and expiry are LTR. The step indicator mirrors its
 order in English while the digits stay LTR. The address is the longest text and clamps to two lines.
 
-**Open questions.** (a) The delivery row states «25 جنيه، مجاني فوق 1,000 جنيه» and then «مجاني» in
-green — the paid rule and the free rule in one row; simplify to one. (b) Express delivery (+25) is
-described in `UI_SPEC.md` §4 but is not on the frame. (c) Whether a guest can check out without an
-account is not shown; no sign-in gate appears anywhere in cart or checkout.
+**Open questions.** The delivery row states «25 جنيه، مجاني فوق 1,000 جنيه» and then «مجاني» in
+green; the settled rule is 25 EGP and free above 1,000 EGP in one line, so the frame shows one rule,
+never a fee line and a free line at once. Whether a guest can check out without an account is not
+shown; no sign-in gate appears anywhere in cart or checkout.
 
 **Strings.** `checkout.01`–`checkout.21`.
 
@@ -1033,7 +1033,8 @@ and the error state. Both exist as components in the design system.
 
 ## Where the frames and the written spec disagree
 
-Listed once here because each affects more than one screen. These are open questions, not decisions:
+Listed once here because each affects more than one screen. Where `main` has settled the rule, the
+rule is written below; the rest are open questions, not decisions:
 
 1. **Frame numbering.** `UI_SPEC.md` §5 still lists the first 26-frame batch (3-slide onboarding, a
    phone-only login without the verification screens, different numbering); §15 lists the current 31.
@@ -1042,27 +1043,25 @@ Listed once here because each affects more than one screen. These are open quest
    is 56 pt. Pick one and apply it everywhere.
 3. **Sheet radius.** `DELTA.md` §1 says 24 pt; the profile-photo sheet and the onboarding art panels
    are built at 22 pt.
-4. **Delivery money.** Onboarding and cart say delivery is free above 1,000 EGP; the product page
-   states a 25 EGP fee with the same threshold; checkout shows both the fee sentence and «مجاني» in
-   one row. One rule has to win, in one component.
-5. **Express delivery.** `UI_SPEC.md` §4 describes an optional +25 EGP express choice at checkout; no
-   frame shows it.
-6. **Verification codes.** Sign-in uses 4 digits; email and phone verification use 6. Confirm the rule
+4. **Delivery money.** Settled: standard delivery is 25 EGP and free above 1,000 EGP, stated in one
+   line on the screen. The product page's fee sentence and the «مجاني» beside it on checkout are that
+   same rule, so a screen shows one line and never a fee line and a free line at the same time.
+5. **Verification codes.** Sign-in uses 4 digits; email and phone verification use 6. Confirm the rule
    per channel.
-7. **Password.** Passwords exist only in the reset flow; there is no password sign-in, yet the
+6. **Password.** Passwords exist only in the reset flow; there is no password sign-in, yet the
    password-changed screen tells the shopper to sign in with the new password.
-8. **Error copy.** The `ErrorState` component's line is Egyptian colloquial («اتأكد من اتصالك
+7. **Error copy.** The `ErrorState` component's line is Egyptian colloquial («اتأكد من اتصالك
    بالإنترنت وأعد المحاولة.»), which breaks the Fusha rule in `UI_SPEC.md` §12 and needs a rewrite
    before the component ships.
-9. **Dark mode.** `UI_SPEC.md` §17 has the palette, no screen is built in dark, and §11 says no screen
-   may ship light-only — the two statements cannot both stand.
-10. **Figma status.** The Figma file holds the seven-screen import from 10:11 today and none of the
+8. **Dark mode.** `DARK_TOKENS.md` is the single source for the palette, no screen is built in dark,
+   and `UI_SPEC.md` §11 says no screen may ship light-only — the two statements cannot both stand.
+9. **Figma status.** The Figma file holds the seven-screen import from 10:11 today and none of the
     corrections since. This document describes the PNG set, not that file.
 
 ## String keys
 
-Every screen's strings are in `STRINGS.md`, keyed by screen slug and numbered in reading order; the
-key range for each screen is given under that screen above. The table holds Arabic and English side
-by side, with a `promise` flag on the commercial promises (the 10% offer, free shipping above 1,000,
-14-day returns) that must stay visible on the screen that makes them. Numerals are Latin throughout,
-in both languages.
+Every screen's strings are in `docs/design/ARABIC_STRINGS.md`, keyed by screen slug and numbered in
+reading order; the key range for each screen is given under that screen above. The table holds
+Arabic and English side by side, with a `promise` flag on the commercial promises that must stay
+visible on the screen that makes them: the 10% offer, free shipping above 1,000 EGP, a 14-day return
+window, and cash on delivery. Numerals are Latin throughout, in both languages.
