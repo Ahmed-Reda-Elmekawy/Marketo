@@ -14,6 +14,15 @@ catalog so it runs with no backend and no internet.
 
 ## Run it
 
+Generate the platform folders once (the repository ships the Dart code and
+config only):
+
+```bash
+flutter create --platforms=android,ios,web --org com.elmekawy .
+```
+
+Then:
+
 ```bash
 flutter pub get
 flutter run -d chrome        # fastest
@@ -74,7 +83,13 @@ docs/ARCHITECTURE.md       layers, decisions and stage status
 **المتطلبات:** Flutter نسخة 3.24 أو أحدث (stable)، ومتصفح Chrome أو محاكي
 أندرويد.
 
-**خطوات التشغيل:**
+**خطوات التشغيل:** أول مرة بس، توليد ملفات المنصات:
+
+```bash
+flutter create --platforms=android,ios,web --org com.elmekawy .
+```
+
+بعد كده:
 
 ```bash
 flutter pub get
