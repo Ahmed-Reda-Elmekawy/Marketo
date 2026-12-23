@@ -1,14 +1,14 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/routing/app_routes.dart';
 import '../core/theme/app_colors.dart';
 import '../features/cart/presentation/cubit/cart_cubit.dart';
-import '../features/cart/presentation/cubit/cart_state.dart';
 import '../l10n/app_localizations.dart';
 
-/// Bottom navigation shell around the four main tabs.
+/// Bottom navigation shell around the four main tabs: Home, Categories, Cart
+/// and My account, with the cart badge and the active marker.
 class AppShell extends StatelessWidget {
   const AppShell({required this.location, required this.child, super.key});
 
@@ -38,48 +38,145 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final List<String> labels = <String>[
+      l10n.t('home.20'),
+      l10n.t('home.21'),
+      l10n.t('home.22'),
+      l10n.t('home.23'),
+    ];
+    final List<IconData> icons = <IconData>[
+      Icons.home_outlined,
+      Icons.grid_view_outlined,
+      Icons.shopping_cart_outlined,
+      Icons.person_outline_rounded,
+    ];
+    final List<IconData> activeIcons = <IconData>[
+      Icons.home_rounded,
+      Icons.grid_view_rounded,
+      Icons.shopping_cart_rounded,
+      Icons.person_rounded,
+    ];
 
     return Scaffold(
       body: child,
-      bottomNavigationBar: Container(
+      bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           color: AppColors.card,
           border: Border(top: BorderSide(color: AppColors.border)),
         ),
-        child: NavigationBar(
-          selectedIndex: _index,
-          backgroundColor: AppColors.card,
-          indicatorColor: AppColors.soft,
-          onDestinationSelected: (int index) => context.go(_paths[index]),
-          destinations: <Widget>[
-            NavigationDestination(
-              icon: const Icon(Icons.home_outlined),
-              selectedIcon: const Icon(Icons.home),
-              label: l10n.home,
+        child: SafeArea(
+          top: false,
+          child: SizedBox(
+            height: 58,
+            child: Row(
+              children: <Widget>[
+                for (int i = 0; i < 4; i++)
+                  Expanded(
+                    child: _TabButton(
+                      label: labels[i],
+                      icon: i == _index ? activeIcons[i] : icons[i],
+                      active: i == _index,
+                      badgeCount: i == 2
+                          ? context.select<CartCubit, int>(
+                              (CartCubit cubit) =>
+                                  cubit.state.isEmpty
+                                      ? 0
+                                      : cubit.state.itemCount,
+                            )
+                          : 0,
+                      onTap: () => context.go(_paths[i]),
+                    ),
+                  ),
+              ],
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.grid_view_outlined),
-              selectedIcon: const Icon(Icons.grid_view),
-              label: l10n.categories,
-            ),
-            NavigationDestination(
-              icon: BlocBuilder<CartCubit, CartState>(
-                builder: (BuildContext context, CartState cart) {
-                  return Badge(
-                    isLabelVisible: !cart.isEmpty,
-                    backgroundColor: AppColors.accent,
-                    label: Text('${cart.itemCount}'),
-                    child: const Icon(Icons.shopping_bag_outlined),
-                  );
-                },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TabButton extends StatelessWidget {
+  const _TabButton({
+    required this.label,
+    required this.icon,
+    required this.active,
+    required this.badgeCount,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool active;
+  final int badgeCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final Color color = active ? AppColors.accent : AppColors.muted;
+    Widget iconWidget = Icon(icon, size: 23, color: color);
+    if (badgeCount > 0) {
+      iconWidget = Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          iconWidget,
+          PositionedDirectional(
+            top: -5,
+            end: -9,
+            child: Container(
+              constraints: const BoxConstraints(minWidth: 17),
+              height: 17,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: AppColors.accent,
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(color: Colors.white, width: 1.5),
               ),
-              selectedIcon: const Icon(Icons.shopping_bag),
-              label: l10n.cart,
+              child: Text(
+                '$badgeCount',
+                textDirection: TextDirection.ltr,
+                style: const TextStyle(
+                  fontSize: 9,
+                  fontWeight: FontWeight.w800,
+                  color: Colors.white,
+                  height: 1,
+                ),
+              ),
             ),
-            NavigationDestination(
-              icon: const Icon(Icons.person_outline),
-              selectedIcon: const Icon(Icons.person),
-              label: l10n.account,
+          ),
+        ],
+      );
+    }
+    return Semantics(
+      selected: active,
+      button: true,
+      label: label,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            iconWidget,
+            const SizedBox(height: 4),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 10.5,
+                fontWeight: active ? FontWeight.w700 : FontWeight.w600,
+                color: color,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Container(
+              width: 4,
+              height: 4,
+              decoration: BoxDecoration(
+                color: active ? AppColors.accent : Colors.transparent,
+                shape: BoxShape.circle,
+              ),
             ),
           ],
         ),

@@ -1,96 +1,289 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/app_header.dart';
+import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../account/domain/entities/order_record.dart';
+import '../../../account/presentation/cubit/account_cubit.dart';
 
-/// Confirmation screen with the order reference.
+/// Success (frame 23): confirms the placed order with its number, ETA and
+/// money summary. Cash on delivery is the only payment method.
 class SuccessPage extends StatelessWidget {
-  const SuccessPage({required this.orderNumber, super.key});
+  const SuccessPage({this.order, this.orderNumber = '', super.key});
 
+  final OrderRecord? order;
   final String orderNumber;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final OrderRecord? record = order ??
+        (orderNumber.isEmpty
+            ? null
+            : context.read<AccountCubit>().orderById(orderNumber));
 
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: <Widget>[
-              Container(
-                width: 96,
-                height: 96,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFE8F7EE),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.check_rounded,
-                  size: 52,
-                  color: AppColors.success,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Text(
-                l10n.orderSuccessTitle,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(
-                l10n.orderSuccessBody,
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.muted, height: 1.6),
-              ),
-              const SizedBox(height: AppSpacing.lg),
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.lg,
-                    vertical: AppSpacing.md,
-                  ),
-                  child: Column(
-                    children: <Widget>[
-                      Text(
-                        l10n.orderNumber,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.muted,
-                        ),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop) {
+          context.go(AppRoutes.catalog);
+        }
+      },
+      child: Scaffold(
+        body: SafeArea(
+          child: record == null
+              ? EmptyState(
+                  icon: Icons.receipt_long_outlined,
+                  title: l10n.t('success.title'),
+                  message: l10n.t('success.body'),
+                  actionLabel: l10n.t('success.continue'),
+                  onAction: () => context.go(AppRoutes.catalog),
+                )
+              : Column(
+                  children: <Widget>[
+                    Expanded(
+                      child: ListView(
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
+                        children: <Widget>[
+                          Center(
+                            child: Container(
+                              width: 88,
+                              height: 88,
+                              decoration: const BoxDecoration(
+                                color: AppColors.successTint,
+                                shape: BoxShape.circle,
+                              ),
+                              alignment: Alignment.center,
+                              child: Container(
+                                width: 60,
+                                height: 60,
+                                decoration: const BoxDecoration(
+                                  color: AppColors.success,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: const Icon(
+                                  Icons.check_rounded,
+                                  size: 30,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            l10n.t('success.title'),
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 21,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            '${l10n.t('success.body')} ${l10n.t('success.thanks')}',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.muted,
+                              height: 1.7,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppColors.soft,
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: <Widget>[
+                                Text(
+                                  l10n.t('success.orderNo'),
+                                  style: const TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: AppColors.muted,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(
+                                    '#${record.orderNumber}',
+                                    textDirection: TextDirection.ltr,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w800,
+                                      color: AppColors.ink,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          AppCard(
+                            child: Row(
+                              children: <Widget>[
+                                Container(
+                                  width: 36,
+                                  height: 36,
+                                  decoration: BoxDecoration(
+                                    color: AppColors.accentTint,
+                                    borderRadius: BorderRadius.circular(10),
+                                  ),
+                                  child: const Icon(
+                                    Icons.local_shipping_outlined,
+                                    size: 19,
+                                    color: AppColors.accent,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        l10n.t('success.eta'),
+                                        style: const TextStyle(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.muted,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        l10n.t('success.etaValue'),
+                                        style: const TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.ink,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          AppCard(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              children: <Widget>[
+                                _SummaryRow(
+                                  label: l10n.t('success.products'),
+                                  value: l10n.itemsCount(record.itemCount),
+                                ),
+                                const SizedBox(height: 10),
+                                _SummaryRow(
+                                  label: l10n.t('success.payment'),
+                                  value: l10n.t('checkout.cod'),
+                                ),
+                                const SizedBox(height: 10),
+                                _SummaryRow(
+                                  label: l10n.t('success.discount'),
+                                  value: l10n.t('checkout.none'),
+                                ),
+                                const SizedBox(height: 10),
+                                _SummaryRow(
+                                  label: l10n.t('success.shipping'),
+                                  value: record.shipping == 0
+                                      ? l10n.t('checkout.09')
+                                      : l10n.money(record.shipping),
+                                ),
+                                const SizedBox(height: 12),
+                                const Divider(
+                                  height: 1,
+                                  color: AppColors.border,
+                                ),
+                                const SizedBox(height: 12),
+                                _SummaryRow(
+                                  label: l10n.t('success.totalDue'),
+                                  bold: true,
+                                  value: l10n.money(record.total),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        orderNumber,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1,
-                        ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          PrimaryButton(
+                            label: l10n.t('success.track'),
+                            icon: Icons.local_shipping_outlined,
+                            onPressed: () => context.push(
+                              AppRoutes.orderTrackingPath(record.id),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          SecondaryButton(
+                            label: l10n.t('success.continue'),
+                            onPressed: () => context.go(AppRoutes.catalog),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: AppSpacing.xl),
-              PrimaryButton(
-                label: l10n.backToCatalog,
-                icon: Icons.storefront_outlined,
-                onPressed: () => context.go(AppRoutes.catalog),
-              ),
-            ],
-          ),
         ),
       ),
+    );
+  }
+}
+
+class _SummaryRow extends StatelessWidget {
+  const _SummaryRow({
+    required this.label,
+    required this.value,
+    this.bold = false,
+  });
+
+  final String label;
+  final String value;
+  final bool bold;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: bold ? 13.5 : 12.5,
+              fontWeight: bold ? FontWeight.w800 : FontWeight.w600,
+              color: bold ? AppColors.ink : AppColors.muted,
+            ),
+          ),
+        ),
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: bold ? 15 : 12.5,
+            fontWeight: bold ? FontWeight.w800 : FontWeight.w700,
+            color: AppColors.ink,
+          ),
+        ),
+      ],
     );
   }
 }

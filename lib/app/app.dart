@@ -9,6 +9,7 @@ import '../core/config/app_config.dart';
 import '../core/network/api_client.dart';
 import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
+import '../features/account/presentation/cubit/account_cubit.dart';
 import '../features/cart/presentation/cubit/cart_cubit.dart';
 import '../features/catalog/data/datasources/api_catalog_data_source.dart';
 import '../features/catalog/data/datasources/bundled_catalog_data_source.dart';
@@ -19,6 +20,7 @@ import '../features/catalog/presentation/cubit/catalog_cubit.dart';
 import '../features/checkout/data/api_order_data_source.dart';
 import '../features/checkout/data/order_repository_impl.dart';
 import '../features/checkout/domain/order_repository.dart';
+import '../features/favourites/presentation/cubit/favourites_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/locale_cubit.dart';
 
@@ -60,6 +62,8 @@ class MarketoApp extends StatelessWidget {
             create: (_) => CatalogCubit(catalog)..loadCatalog(),
           ),
           BlocProvider<CartCubit>(create: (_) => CartCubit()),
+          BlocProvider<FavouritesCubit>(create: (_) => FavouritesCubit()),
+          BlocProvider<AccountCubit>(create: (_) => AccountCubit()),
         ],
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (BuildContext context, Locale locale) {

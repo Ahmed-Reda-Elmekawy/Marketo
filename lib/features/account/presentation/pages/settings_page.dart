@@ -1,0 +1,327 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/routing/app_routes.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/widgets/app_header.dart';
+import '../../../../core/widgets/app_sheet.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../../../../l10n/app_localizations.dart';
+import '../../../../l10n/language_sheet.dart';
+import '../cubit/account_cubit.dart';
+import '../cubit/account_state.dart';
+
+/// Settings (screen 31): notification toggles (saved on device), language
+/// row opening the language sheet, and about rows. No dark-mode switch.
+class SettingsPage extends StatelessWidget {
+  const SettingsPage({super.key});
+
+  void _showDocument(BuildContext context, AppLocalizations l10n, String title) {
+    showAppSheet<void>(
+      context: context,
+      builder: (BuildContext sheetContext) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            SheetTitle(title: title),
+            const SizedBox(height: 6),
+            Text(
+              l10n.t('settings.unavailable'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.muted,
+                height: 1.7,
+              ),
+            ),
+            const SizedBox(height: 18),
+            SecondaryButton(
+              label: l10n.t('common.close'),
+              onPressed: () => Navigator.of(sheetContext).pop(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    final String language = l10n.languageCode;
+
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: <Widget>[
+            MarketoAppBar(
+              showBack: true,
+              onBack: () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go(AppRoutes.account);
+                }
+              },
+              title: l10n.t('settings.title'),
+            ),
+            Expanded(
+              child: BlocBuilder<AccountCubit, AccountState>(
+                builder: (BuildContext context, AccountState state) {
+                  final AccountCubit cubit = context.read<AccountCubit>();
+                  return ListView(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                    children: <Widget>[
+                      _SectionLabel(l10n.t('settings.notifications')),
+                      AppCard(
+                        radius: 16,
+                        padding: EdgeInsets.zero,
+                        child: Column(
+                          children: <Widget>[
+                            _ToggleRow(
+                              label: l10n.t('settings.orderUpdates'),
+                              value: state.notifyOrders,
+                              onChanged: cubit.setNotifyOrders,
+                            ),
+                            const Divider(
+                              height: 1,
+                              indent: 14,
+                              endIndent: 14,
+                              color: AppColors.border,
+                            ),
+                            _ToggleRow(
+                              label: l10n.t('settings.offers'),
+                              value: state.notifyOffers,
+                              onChanged: cubit.setNotifyOffers,
+                              showDivider: false,
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text(
+                          l10n.t('settings.notificationsOff'),
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.subtle,
+                            height: 1.5,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _SectionLabel(l10n.t('settings.language')),
+                      AppCard(
+                        radius: 16,
+                        padding: EdgeInsets.zero,
+                        child: _LinkRow(
+                          label: l10n.t('settings.language'),
+                          value: language == 'ar' ? 'العربية' : 'English',
+                          onTap: () => showLanguageSheet(context),
+                          showDivider: false,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _SectionLabel(l10n.t('settings.about')),
+                      AppCard(
+                        radius: 16,
+                        padding: EdgeInsets.zero,
+                        child: Column(
+                          children: <Widget>[
+                            _LinkRow(
+                              label: l10n.t('settings.version'),
+                              value: '0.1.0',
+                              ltrValue: true,
+                              onTap: null,
+                            ),
+                            _LinkRow(
+                              label: l10n.t('settings.terms'),
+                              onTap: () => _showDocument(
+                                context,
+                                l10n,
+                                l10n.t('settings.terms'),
+                              ),
+                            ),
+                            _LinkRow(
+                              label: l10n.t('settings.privacy'),
+                              onTap: () => _showDocument(
+                                context,
+                                l10n,
+                                l10n.t('settings.privacy'),
+                              ),
+                              showDivider: false,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+          color: AppColors.muted,
+        ),
+      ),
+    );
+  }
+}
+
+class _ToggleRow extends StatelessWidget {
+  const _ToggleRow({
+    required this.label,
+    required this.value,
+    required this.onChanged,
+    this.showDivider = true,
+  });
+
+  final String label;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        SizedBox(
+          height: 56,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    label,
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.ink,
+                    ),
+                  ),
+                ),
+                Switch(
+                  value: value,
+                  onChanged: onChanged,
+                  activeThumbColor: Colors.white,
+                  activeTrackColor: AppColors.accent,
+                  inactiveThumbColor: Colors.white,
+                  inactiveTrackColor: const Color(0xFFCBD5E1),
+                  trackOutlineColor:
+                      const WidgetStatePropertyAll<Color>(Colors.transparent),
+                ),
+              ],
+            ),
+          ),
+        ),
+        if (showDivider)
+          const Divider(
+            height: 1,
+            indent: 14,
+            endIndent: 14,
+            color: AppColors.border,
+          ),
+      ],
+    );
+  }
+}
+
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({
+    required this.label,
+    this.value,
+    this.onTap,
+    this.ltrValue = false,
+    this.showDivider = true,
+  });
+
+  final String label;
+  final String? value;
+  final VoidCallback? onTap;
+  final bool ltrValue;
+  final bool showDivider;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: <Widget>[
+        InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            height: 56,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      label,
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                  ),
+                  if (value != null) ...<Widget>[
+                    Text(
+                      value!,
+                      textDirection:
+                          ltrValue ? TextDirection.ltr : null,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.muted,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                  ],
+                  if (onTap != null)
+                    Icon(
+                      Directionality.of(context) == TextDirection.rtl
+                          ? Icons.chevron_left_rounded
+                          : Icons.chevron_right_rounded,
+                      size: 18,
+                      color: AppColors.subtle,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        if (showDivider)
+          const Divider(
+            height: 1,
+            indent: 14,
+            endIndent: 14,
+            color: AppColors.border,
+          ),
+      ],
+    );
+  }
+}

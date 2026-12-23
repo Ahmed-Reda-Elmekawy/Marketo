@@ -4,8 +4,8 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import 'primary_button.dart';
 
-/// Designed empty state: icon in a soft circle, a title, a line of help and
-/// one optional action.
+/// Designed empty state: 104 pt icon circle on the accent tint, a 19/800
+/// headline, one line of help and an optional 56 pt action.
 class EmptyState extends StatelessWidget {
   const EmptyState({
     required this.icon,
@@ -13,6 +13,8 @@ class EmptyState extends StatelessWidget {
     required this.message,
     this.actionLabel,
     this.onAction,
+    this.tinted = true,
+    this.footnote,
     super.key,
   });
 
@@ -21,39 +23,77 @@ class EmptyState extends StatelessWidget {
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final bool tinted;
+  final String? footnote;
 
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.xl,
+          vertical: AppSpacing.xl,
+        ),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Container(
-              width: 88,
-              height: 88,
-              decoration: const BoxDecoration(
-                color: AppColors.soft,
+              width: 104,
+              height: 104,
+              decoration: BoxDecoration(
+                color: tinted ? AppColors.accentTint : AppColors.soft,
                 shape: BoxShape.circle,
               ),
-              child: Icon(icon, size: 38, color: AppColors.muted),
+              child: Icon(
+                icon,
+                size: 42,
+                color: tinted ? AppColors.accent : AppColors.muted,
+              ),
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.xl),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              style: const TextStyle(
+                fontSize: 19,
+                fontWeight: FontWeight.w800,
+                color: AppColors.ink,
+                height: 1.4,
+              ),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.muted, height: 1.5),
+              style: const TextStyle(
+                color: AppColors.muted,
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                height: 1.8,
+              ),
             ),
             if (actionLabel != null && onAction != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.lg),
-              PrimaryButton(label: actionLabel!, onPressed: onAction),
+              const SizedBox(height: AppSpacing.xl),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 260),
+                child: PrimaryButton(
+                  label: actionLabel!,
+                  accent: true,
+                  onPressed: onAction,
+                ),
+              ),
+            ],
+            if (footnote != null) ...<Widget>[
+              const SizedBox(height: AppSpacing.md),
+              Text(
+                footnote!,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: AppColors.muted,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ],
           ],
         ),

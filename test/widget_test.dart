@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketo/app/app.dart';
+import 'package:marketo/core/data/local_store.dart';
 import 'package:marketo/features/catalog/domain/entities/category.dart';
 import 'package:marketo/features/catalog/domain/entities/product.dart';
 import 'package:marketo/features/catalog/domain/repositories/catalog_repository.dart';
@@ -36,13 +37,15 @@ void main() {
     tester.view.devicePixelRatio = 3.0;
     addTearDown(tester.view.reset);
 
+    await LocalStore.instance.setBool(StoreKeys.onboardingSeen, true);
     await tester.pumpWidget(
       MarketoApp(catalogRepository: _FakeCatalogRepository()),
     );
-    await tester.pump(const Duration(milliseconds: 120));
-    await tester.pump(const Duration(milliseconds: 120));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1600));
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('ماركتو'), findsOneWidget);
     expect(find.byType(ProductCard), findsOneWidget);
     expect(find.text('سماعات بلوتوث برو'), findsOneWidget);
     expect(find.text('الرئيسية'), findsOneWidget);

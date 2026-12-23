@@ -1,87 +1,240 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/price_tag.dart';
-import 'product_image.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/widgets/quantity_stepper.dart';
+import '../../../cart/presentation/cubit/cart_cubit.dart';
+import '../../../cart/presentation/cubit/cart_state.dart';
+import '../../../favourites/presentation/cubit/favourites_cubit.dart';
 import '../../domain/entities/product.dart';
+import 'product_image.dart';
 
-/// Product tile: square image, name, price and rating.
+/// Product tile: square grey image plate with heart and 10% badge, two-line
+/// name, compact rating row, price row with struck price and the add control
+/// that turns into a stepper once the item is in the cart.
 class ProductCard extends StatelessWidget {
-  const ProductCard({required this.product, required this.onTap, super.key});
+  const ProductCard({
+    required this.product,
+    required this.onTap,
+    this.width,
+    super.key,
+  });
 
   final Product product;
   final VoidCallback onTap;
+  final double? width;
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final String language = Localizations.localeOf(context).languageCode;
+    final bool hasDiscount = product.hasDiscount;
 
-    return Card(
+    return Container(
+      width: width,
+      decoration: BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
+        border: Border.all(color: AppColors.border.withValues(alpha: 0.7)),
+        boxShadow: AppShadows.soft,
+      ),
       clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            AspectRatio(
-              aspectRatio: 1,
-              child: Hero(
-                tag: 'product-${product.id}',
-                child: ProductImage(product: product),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.sm),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    product.name(language),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 12.5,
-                      height: 1.25,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  PriceTag(
-                    price: product.price,
-                    oldPrice: product.oldPrice,
-                    size: 13,
-                  ),
-                  const SizedBox(height: 2),
-                  Row(
+      child: Material(
+        color: AppColors.card,
+        child: InkWell(
+          onTap: onTap,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              AspectRatio(
+                aspectRatio: 1,
+                child: Container(
+                  color: AppColors.plate,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: <Widget>[
-                      const Icon(Icons.star, size: 14, color: AppColors.accent),
-                      const SizedBox(width: 3),
-                      Text(
-                        '${product.rating}',
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: AppColors.muted,
+                      Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Hero(
+                          tag: 'product-${product.id}',
+                          child: ProductImage(
+                            product: product,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                       ),
-                      const Spacer(),
-                      Text(
-                        l10n.cart,
-                        style: const TextStyle(
-                          fontSize: 11,
-                          color: AppColors.muted,
+                      if (hasDiscount)
+                        const Positioned(
+                          top: 10,
+                          right: 10,
+                          child: DiscountBadge(),
+                        ),
+                      Positioned(
+                        top: 8,
+                        left: 8,
+                        child: BlocBuilder<FavouritesCubit, List<String>>(
+                          builder: (
+                            BuildContext context,
+                            List<String> favourites,
+                          ) {
+                            final bool saved = favourites.contains(product.id);
+                            return Material(
+                              color: Colors.white,
+                              shape: const CircleBorder(),
+                              elevation: 0,
+                              child: InkWell(
+                                customBorder: const CircleBorder(),
+                                onTap: () => context
+                                    .read<FavouritesCubit>()
+                                    .toggle(product.id),
+                                child: SizedBox(
+                                  width: 30,
+                                  height: 30,
+                                  child: Icon(
+                                    saved
+                                        ? Icons.favorite
+                                        : Icons.favorite_border,
+                                    size: 17,
+                                    color: saved
+                                        ? AppColors.accent
+                                        : AppColors.ink,
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
                         ),
                       ),
                     ],
                   ),
-                ],
+                ),
               ),
-            ),
-          ],
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 9, 10, 9),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      SizedBox(
+                        height: 32,
+                        child: Text(
+                          product.name(language),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12.5,
+                            height: 1.28,
+                            color: AppColors.ink,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Row(
+                        children: <Widget>[
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 13,
+                            color: AppColors.star,
+                          ),
+                          const SizedBox(width: 2),
+                          Text(
+                            product.rating.toStringAsFixed(1),
+                            textDirection: TextDirection.ltr,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                          const SizedBox(width: 3),
+                          Text(
+                            '(${product.reviews})',
+                            textDirection: TextDirection.ltr,
+                            style: const TextStyle(
+                              fontSize: 10.5,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.muted,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      Row(
+                        children: <Widget>[
+                          Expanded(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: PriceTag(
+                                price: product.price,
+                                oldPrice: product.oldPrice,
+                                size: 14,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          _CartControl(product: product),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
+    );
+  }
+}
+
+class _CartControl extends StatelessWidget {
+  const _CartControl({required this.product});
+
+  final Product product;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<CartCubit, CartState>(
+      buildWhen: (CartState previous, CartState current) {
+        int qty(CartState state) => state.items.fold<int>(
+              0,
+              (int sum, item) =>
+                  sum + (item.product.id == product.id ? item.quantity : 0),
+            );
+        return qty(previous) != qty(current);
+      },
+      builder: (BuildContext context, CartState cart) {
+        final int qty = cart.items.fold<int>(
+          0,
+          (int sum, item) =>
+              sum + (item.product.id == product.id ? item.quantity : 0),
+        );
+        if (qty == 0) {
+          return Material(
+            color: AppColors.accentTint,
+            borderRadius: BorderRadius.circular(10),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => context.read<CartCubit>().add(product),
+              child: const SizedBox(
+                width: 34,
+                height: 34,
+                child: Icon(Icons.add, size: 20, color: AppColors.accent),
+              ),
+            ),
+          );
+        }
+        return QuantityStepper(
+          compact: true,
+          value: qty,
+          onIncrement: () => context.read<CartCubit>().add(product),
+          onDecrement: () => context.read<CartCubit>().decrement(product.id),
+        );
+      },
     );
   }
 }

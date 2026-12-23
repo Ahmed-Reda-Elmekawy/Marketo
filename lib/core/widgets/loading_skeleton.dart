@@ -51,31 +51,85 @@ class _SkeletonBoxState extends State<SkeletonBox>
 
 /// Placeholder grid shown while the catalog loads.
 class ProductGridSkeleton extends StatelessWidget {
-  const ProductGridSkeleton({super.key});
+  const ProductGridSkeleton({this.itemCount = 6, super.key});
+
+  final int itemCount;
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.xl,
+        AppSpacing.sm,
+        AppSpacing.xl,
+        AppSpacing.lg,
+      ),
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,
-        childAspectRatio: 0.72,
+        childAspectRatio: 0.60,
       ),
-      itemCount: 6,
+      itemCount: itemCount,
       itemBuilder: (BuildContext context, int index) {
-        return const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Expanded(child: SkeletonBox(height: double.infinity)),
-            SizedBox(height: AppSpacing.sm),
-            SkeletonBox(height: 12, width: 120),
-            SizedBox(height: AppSpacing.xs),
-            SkeletonBox(height: 12, width: 70),
-          ],
+        return Container(
+          decoration: BoxDecoration(
+            color: AppColors.card,
+            borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
+            border: Border.all(color: AppColors.border),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              AspectRatio(aspectRatio: 1, child: SkeletonBox(radius: 0)),
+              Padding(
+                padding: EdgeInsets.all(10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    SkeletonBox(height: 12, radius: 4),
+                    SizedBox(height: 6),
+                    SkeletonBox(height: 12, width: 90, radius: 4),
+                    SizedBox(height: 14),
+                    SkeletonBox(height: 10, width: 70, radius: 4),
+                    SizedBox(height: 12),
+                    SkeletonBox(height: 16, width: 120, radius: 6),
+                  ],
+                ),
+              ),
+            ],
+          ),
         );
       },
+    );
+  }
+}
+
+/// Skeleton row list used by orders, addresses and notifications.
+class SkeletonList extends StatelessWidget {
+  const SkeletonList({
+    this.itemCount = 3,
+    this.height = 132,
+    this.padding = const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+    super.key,
+  });
+
+  final int itemCount;
+  final double height;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.separated(
+      padding: padding,
+      itemCount: itemCount,
+      separatorBuilder: (BuildContext context, int index) =>
+          const SizedBox(height: AppSpacing.md),
+      itemBuilder: (BuildContext context, int index) => SkeletonBox(
+        height: height,
+        radius: AppSpacing.radiusCard,
+      ),
     );
   }
 }

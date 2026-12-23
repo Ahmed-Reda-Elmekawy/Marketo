@@ -1,10 +1,12 @@
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/network/api_client.dart';
+import '../../../../core/utils/pricing.dart';
+import '../../../../core/utils/product_meta.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import 'catalog_remote_data_source.dart';
 
-/// Reads the catalog from the Marketo API worker.
+/// Reads the catalogue from the Marketo API worker.
 class ApiCatalogDataSource implements CatalogRemoteDataSource {
   const ApiCatalogDataSource({required this.client});
 
@@ -41,18 +43,26 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
   }
 
   Product _toProduct(Map<String, dynamic> row) {
-    final Object? price = row['price'];
+    final Object? rawPrice = row['price'];
+    final double cost = rawPrice is num ? rawPrice.toDouble() : 0;
+    final PricePair price = Pricing.fromCost(cost);
+    final String id = '${row['id']}';
     final String name = '${row['name'] ?? ''}'.trim();
     final Object? category = row['category'];
     return Product(
-      id: '${row['id']}',
+      id: id,
       categoryId: category == null ? '' : '$category',
       nameEn: name,
       nameAr: name,
       descriptionEn: '${row['description'] ?? ''}'.trim(),
       descriptionAr: '${row['description'] ?? ''}'.trim(),
-      price: price is num ? price.toDouble() : 0,
+      price: price.finalPrice,
+      oldPrice: price.list,
+      cost: cost,
+      sku: '${row['sku'] ?? ''}'.trim(),
       imageUrl: '${row['image_url'] ?? ''}',
+      rating: ratingFor(id),
+      reviews: reviewCountFor(id),
     );
   }
 }

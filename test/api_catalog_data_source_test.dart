@@ -36,7 +36,8 @@ void main() {
 
       expect(products.length, 1);
       expect(products.first.id, '12');
-      expect(products.first.price, 1299);
+      expect(products.first.price, 1555);
+      expect(products.first.oldPrice, 1725);
       expect(products.first.categoryId, '3');
       expect(products.first.imageUrl, contains('/web/image/product.template/12/'));
     });

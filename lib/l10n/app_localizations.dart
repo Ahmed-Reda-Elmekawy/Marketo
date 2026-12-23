@@ -1,9 +1,15 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:ui' show Locale;
+
+import 'package:flutter/widgets.dart'
+    show BuildContext, Localizations, LocalizationsDelegate;
+
+import 'app_strings.g.dart';
 
 /// Hand-written localisation layer for Arabic and English.
 ///
-/// Kept dependency-free on purpose: the strings live in this file, so the
-/// app has no code-generation step and runs the same offline.
+/// The string table is generated from the design copy, so every screen pulls
+/// its text from one place and both languages stay in step. No code generation
+/// runs at build time, so the app stays offline-friendly.
 class AppLocalizations {
   const AppLocalizations(this.locale);
 
@@ -21,188 +27,219 @@ class AppLocalizations {
     final AppLocalizations? instance =
         Localizations.of<AppLocalizations>(context, AppLocalizations);
     assert(instance != null, 'AppLocalizations is not registered');
-    return instance ?? const AppLocalizations(Locale('en'));
+    return instance ?? const AppLocalizations(Locale('ar'));
   }
 
   bool get isArabic => locale.languageCode == 'ar';
 
-  String text(String key) {
-    final Map<String, String> table =
-        _values[locale.languageCode] ?? _values['en']!;
-    return table[key] ?? _values['en']![key] ?? key;
+  String get languageCode => locale.languageCode;
+
+  /// Looks up [key] and replaces every `{name}` placeholder with [args].
+  String t(String key, {Map<String, String> args = const <String, String>{}}) {
+    final String raw = (isArabic ? kStringsAr[key] : kStringsEn[key]) ??
+        kStringsEn[key] ??
+        key;
+    if (args.isEmpty) {
+      return raw;
+    }
+    String value = raw;
+    for (final MapEntry<String, String> entry in args.entries) {
+      value = value.replaceAll('{${entry.key}}', entry.value);
+    }
+    return value;
   }
 
-  // Common strings used by more than one screen.
-  String get appTitle => text('appTitle');
-  String get catalog => text('catalog');
-  String get cart => text('cart');
-  String get checkout => text('checkout');
-  String get search => text('search');
-  String get all => text('all');
-  String get addToCart => text('addToCart');
-  String get goToCart => text('goToCart');
-  String get emptyCart => text('emptyCart');
-  String get emptyCartBody => text('emptyCartBody');
-  String get continueShopping => text('continueShopping');
-  String get subtotal => text('subtotal');
-  String get shipping => text('shipping');
-  String get total => text('total');
-  String get quantity => text('quantity');
-  String get remove => text('remove');
-  String get placeOrder => text('placeOrder');
-  String get fullName => text('fullName');
-  String get phone => text('phone');
-  String get address => text('address');
-  String get orderPlaced => text('orderPlaced');
-  String get orderPlacedBody => text('orderPlacedBody');
-  String get backToCatalog => text('backToCatalog');
-  String get demoNotice => text('demoNotice');
-  String get description => text('description');
-  String get relatedProducts => text('relatedProducts');
-  String get language => text('language');
-  String get fieldRequired => text('fieldRequired');
-  String get errorGeneric => text('errorGeneric');
-  String get retry => text('retry');
-  String get free => text('free');
-  String get rating => text('rating');
-  String get currency => text('currency');
-  String get home => text('home');
-  String get categories => text('categories');
-  String get account => text('account');
-  String get searchEmpty => text('searchEmpty');
-  String get searchEmptyBody => text('searchEmptyBody');
-  String get orderNumber => text('orderNumber');
-  String get orderSuccessTitle => text('orderSuccessTitle');
-  String get orderSuccessBody => text('orderSuccessBody');
-  String get orderSummary => text('orderSummary');
-  String get contactDetails => text('contactDetails');
-  String get deliveryDetails => text('deliveryDetails');
-  String get invalidPhone => text('invalidPhone');
-  String get addedToCart => text('addedToCart');
-  String get comingSoon => text('comingSoon');
-  String get comingSoonBody => text('comingSoonBody');
-  String get freeShippingNote => text('freeShippingNote');
-  String get clearCart => text('clearCart');
-  String get loading => text('loading');
-  String get noProductsTitle => text('noProductsTitle');
-  String get noProductsBody => text('noProductsBody');
+  /// The currency word: جنيه in Arabic, EGP in English.
+  String get currencyWord => t('common.egp');
 
-  static const Map<String, Map<String, String>> _values =
-      <String, Map<String, String>>{
-    'en': <String, String>{
-      'appTitle': 'Marketo',
-      'catalog': 'Catalog',
-      'cart': 'Cart',
-      'checkout': 'Checkout',
-      'search': 'Search products',
-      'all': 'All',
-      'addToCart': 'Add to cart',
-      'goToCart': 'Go to cart',
-      'emptyCart': 'Your cart is empty',
-      'emptyCartBody': 'Browse the catalog and add something you like.',
-      'continueShopping': 'Continue shopping',
-      'subtotal': 'Subtotal',
-      'shipping': 'Shipping',
-      'total': 'Total',
-      'quantity': 'Quantity',
-      'remove': 'Remove',
-      'placeOrder': 'Place order',
-      'fullName': 'Full name',
-      'phone': 'Phone number',
-      'address': 'Delivery address',
-      'orderPlaced': 'Order received',
-      'orderPlacedBody':
-          'We saved your order. A team member will call you to confirm the '
-              'delivery details.',
-      'backToCatalog': 'Back to catalog',
-      'demoNotice': 'Demo catalog - sample products, no live connection',
-      'description': 'Description',
-      'relatedProducts': 'You may also like',
-      'language': 'Language',
-      'fieldRequired': 'This field is required',
-      'loading': 'Loading...',
-      'errorGeneric': 'Something went wrong. Please try again.',
-      'retry': 'Retry',
-      'free': 'Free',
-      'rating': 'Rating',
-      'currency': 'EGP',
-      'home': 'Home',
-      'categories': 'Categories',
-      'account': 'Account',
-      'searchEmpty': 'Nothing matched your search',
-      'searchEmptyBody': 'Try another word, or clear the search to see the whole catalog.',
-      'orderNumber': 'Order number',
-      'orderSuccessTitle': 'Order confirmed',
-      'orderSuccessBody': 'We saved your order and will call you to confirm the delivery.',
-      'orderSummary': 'Order summary',
-      'contactDetails': 'Contact details',
-      'deliveryDetails': 'Delivery address',
-      'invalidPhone': 'Enter a valid phone number',
-      'addedToCart': 'Added to cart',
-      'comingSoon': 'Coming soon',
-      'comingSoonBody': 'Sign in, saved addresses and order tracking arrive in the next stage.',
-      'freeShippingNote': 'Free delivery on orders over 1,500 EGP',
-      'clearCart': 'Clear cart',
-      'noProductsTitle': 'No products found',
-      'noProductsBody': 'Try another category or search term.',
-    },
-    'ar': <String, String>{
-      'appTitle': 'ماركتو',
-      'catalog': 'الكتالوج',
-      'cart': 'السلة',
-      'checkout': 'إتمام الأوردر',
-      'search': 'ابحث عن منتج',
-      'all': 'الكل',
-      'addToCart': 'أضف للسلة',
-      'goToCart': 'اذهب للسلة',
-      'emptyCart': 'السلة فاضية',
-      'emptyCartBody': 'اتفرج على الكتالوج وضيف اللي يعجبك.',
-      'continueShopping': 'كمل تسوق',
-      'subtotal': 'الإجمالي الفرعي',
-      'shipping': 'الشحن',
-      'total': 'الإجمالي',
-      'quantity': 'الكمية',
-      'remove': 'حذف',
-      'placeOrder': 'تأكيد الأوردر',
-      'fullName': 'الاسم بالكامل',
-      'phone': 'رقم الموبايل',
-      'address': 'عنوان التوصيل',
-      'orderPlaced': 'تم استلام الأوردر',
-      'orderPlacedBody':
-          'سجلنا الأوردر. حد من الفريق هيتواصل معاك لتأكيد تفاصيل التوصيل.',
-      'backToCatalog': 'رجوع للكتالوج',
-      'demoNotice': 'كتالوج تجريبي - منتجات نموذجية بدون اتصال مباشر',
-      'description': 'الوصف',
-      'relatedProducts': 'ممكن يعجبك كمان',
-      'language': 'اللغة',
-      'fieldRequired': 'الحقل ده مطلوب',
-      'loading': 'جاري التحميل...',
-      'errorGeneric': 'حصلت مشكلة. جرب تاني.',
-      'retry': 'إعادة المحاولة',
-      'free': 'مجاني',
-      'rating': 'التقييم',
-      'currency': 'ج.م',
-      'home': 'الرئيسية',
-      'categories': 'الأقسام',
-      'account': 'حسابي',
-      'searchEmpty': 'مفيش نتائج للبحث',
-      'searchEmptyBody': 'جرب كلمة تانية، أو امسح البحث وشوف الكتالوج كله.',
-      'orderNumber': 'رقم الأوردر',
-      'orderSuccessTitle': 'تم تأكيد الأوردر',
-      'orderSuccessBody': 'سجلنا أوردرك وهنكلمك لتأكيد التوصيل.',
-      'orderSummary': 'ملخص الأوردر',
-      'contactDetails': 'بيانات التواصل',
-      'deliveryDetails': 'عنوان التوصيل',
-      'invalidPhone': 'اكتب رقم موبايل صحيح',
-      'addedToCart': 'تمت الإضافة للسلة',
-      'comingSoon': 'قريبًا',
-      'comingSoonBody': 'تسجيل الدخول والعناوين المحفوظة وتتبع الأوردر في المرحلة الجاية.',
-      'freeShippingNote': 'توصيل مجاني للأوردرات فوق 1500 جنيه',
-      'clearCart': 'تفريغ السلة',
-      'noProductsTitle': 'مفيش منتجات مطابقة',
-      'noProductsBody': 'جرّب قسم تاني أو كلمة بحث مختلفة.',
-    },
-  };
+  /// Formats an amount with Latin digits and thousands separators, no
+  /// currency word. Latin numerals are used in both languages.
+  String amount(num value) {
+    final bool whole = value == value.roundToDouble();
+    final String digits = whole
+        ? value.round().toString()
+        : value.toStringAsFixed(2);
+    final List<String> parts = digits.split('.');
+    final String integer = _group(parts.first);
+    return parts.length > 1 ? '$integer.${parts[1]}' : integer;
+  }
+
+  /// Formats money as «1,615 جنيه» in Arabic and «1,615 EGP» in English.
+  String money(num value) => '${amount(value)} $currencyWord';
+
+  String _group(String digits) {
+    final StringBuffer buffer = StringBuffer();
+    for (int i = 0; i < digits.length; i++) {
+      final int fromEnd = digits.length - i;
+      buffer.write(digits[i]);
+      if (fromEnd > 1 && fromEnd % 3 == 1) {
+        buffer.write(',');
+      }
+    }
+    return buffer.toString();
+  }
+
+  /// Count label with correct Arabic and English plural forms.
+  ///
+  /// [one] and [many] are format strings containing `{n}`.
+  String count(int n, String one, String many) {
+    if (n == 0 && isArabic) {
+      return t('common.noItems');
+    }
+    if (n == 1) {
+      return one.replaceAll('{n}', '1');
+    }
+    if (isArabic && n >= 2 && n <= 10) {
+      return many.replaceAll('{n}', amount(n));
+    }
+    return many.replaceAll('{n}', amount(n));
+  }
+
+  String itemsCount(int n) {
+    if (isArabic) {
+      if (n == 1) {
+        return 'منتج واحد';
+      }
+      if (n == 0) {
+        return 'لا توجد منتجات';
+      }
+      if (n >= 2 && n <= 10) {
+        return '${amount(n)} منتجات';
+      }
+      return '${amount(n)} منتجًا';
+    }
+    return n == 1 ? '1 item' : '${amount(n)} items';
+  }
+
+  String productsCount(int n) {
+    if (isArabic) {
+      if (n == 1) {
+        return 'منتج واحد';
+      }
+      if (n == 0) {
+        return 'لا توجد منتجات';
+      }
+      if (n >= 2 && n <= 10) {
+        return '${amount(n)} منتجات';
+      }
+      return '${amount(n)} منتجًا';
+    }
+    return n == 1 ? '1 product' : '${amount(n)} products';
+  }
+
+  String categoriesCount(int n) {
+    if (isArabic) {
+      if (n == 1) {
+        return 'قسم واحد';
+      }
+      if (n >= 2 && n <= 10) {
+        return '${amount(n)} أقسام';
+      }
+      return '${amount(n)} قسمًا';
+    }
+    return n == 1 ? '1 category' : '${amount(n)} categories';
+  }
+
+  String ordersCount(int n) {
+    if (isArabic) {
+      if (n == 1) {
+        return 'طلب واحد';
+      }
+      if (n >= 2 && n <= 10) {
+        return '${amount(n)} طلبات';
+      }
+      return '${amount(n)} طلبًا';
+    }
+    return n == 1 ? '1 order' : '${amount(n)} orders';
+  }
+
+  String addressesCount(int n) {
+    if (isArabic) {
+      if (n == 1) {
+        return 'عنوان واحد';
+      }
+      if (n >= 2 && n <= 10) {
+        return '${amount(n)} عناوين';
+      }
+      return '${amount(n)} عنوانًا';
+    }
+    return n == 1 ? '1 address' : '${amount(n)} addresses';
+  }
+
+  String favouritesCount(int n) {
+    if (isArabic) {
+      if (n == 1) {
+        return 'منتج واحد';
+      }
+      if (n >= 2 && n <= 10) {
+        return '${amount(n)} مفضلة';
+      }
+      return '${amount(n)} مفضلًا';
+    }
+    return n == 1 ? '1 favourite' : '${amount(n)} favourites';
+  }
+
+  String reviewsCount(int n) {
+    if (isArabic) {
+      if (n >= 3 && n <= 10) {
+        return '· ${amount(n)} تقييمات';
+      }
+      return '· ${amount(n)} تقييم';
+    }
+    return n == 1 ? '· 1 review' : '· ${amount(n)} reviews';
+  }
+
+  String date(DateTime value) {
+    final String month = value.month.toString().padLeft(2, '0');
+    final String day = value.day.toString().padLeft(2, '0');
+    return '${value.year}/$month/$day';
+  }
+
+  String relativeTime(DateTime value) {
+    final Duration diff = DateTime.now().difference(value);
+    if (diff.inMinutes < 1) {
+      return t('notifications.05');
+    }
+    if (diff.inHours < 1) {
+      final int n = diff.inMinutes;
+      if (isArabic) {
+        if (n == 1) {
+          return 'قبل دقيقة';
+        }
+        if (n >= 2 && n <= 10) {
+          return 'قبل $n دقائق';
+        }
+        return 'قبل $n دقيقة';
+      }
+      return '$n minutes ago';
+    }
+    if (diff.inDays < 1) {
+      final int n = diff.inHours;
+      if (isArabic) {
+        if (n == 1) {
+          return 'قبل ساعة';
+        }
+        if (n >= 2 && n <= 10) {
+          return 'قبل $n ساعات';
+        }
+        return 'قبل $n ساعة';
+      }
+      return '$n hours ago';
+    }
+    if (diff.inDays == 1) {
+      return t('notifications.08');
+    }
+    return date(value);
+  }
+
+  // Some frequently used labels as getters.
+  String get all => t('common.all');
+  String get currency => currencyWord;
+  String get free => t('common.free');
+  String get retry => t('common.retry');
+  String get errorGeneric => t('common.errorBody');
+  String get fieldRequired => t('validation.required');
+  String get loading => t('common.loading');
 }
 
 class _AppLocalizationsDelegate

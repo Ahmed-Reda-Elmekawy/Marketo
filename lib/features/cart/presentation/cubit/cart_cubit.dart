@@ -4,7 +4,8 @@ import '../../../catalog/domain/entities/product.dart';
 import '../../domain/entities/cart_item.dart';
 import 'cart_state.dart';
 
-/// Cart state for the shopping session. Items live in memory only.
+/// Cart state for the shopping session, persisted in memory while the app
+/// runs. Shipping is 25 EGP and free above 1,000 EGP.
 class CartCubit extends Cubit<CartState> {
   CartCubit() : super(const CartState());
 
@@ -16,8 +17,9 @@ class CartCubit extends Cubit<CartState> {
     if (index == -1) {
       items.add(CartItem(product: product, quantity: quantity));
     } else {
-      items[index] =
-          items[index].copyWith(quantity: items[index].quantity + quantity);
+      items[index] = items[index].copyWith(
+        quantity: items[index].quantity + quantity,
+      );
     }
     emit(CartState(items: items));
   }

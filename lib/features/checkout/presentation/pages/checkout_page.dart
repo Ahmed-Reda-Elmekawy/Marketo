@@ -1,22 +1,28 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart' hide Banner;
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/utils/formatters.dart';
-import '../../../../core/widgets/language_toggle_button.dart';
+import '../../../../core/widgets/app_fields.dart';
+import '../../../../core/widgets/app_header.dart';
+import '../../../../core/widgets/banner.dart';
+import '../../../../core/widgets/price_tag.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../account/domain/entities/address.dart';
+import '../../../account/domain/entities/order_record.dart';
+import '../../../account/presentation/cubit/account_cubit.dart';
+import '../../../account/presentation/cubit/account_state.dart';
+import '../../../cart/domain/entities/cart_item.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../../cart/presentation/cubit/cart_state.dart';
 import '../../domain/order_repository.dart';
 
-/// Checkout form: contact details, delivery address, order summary and the
-/// confirmation action that submits the order.
+/// Checkout (frame 22): address, contact details, standard delivery, cash on
+/// delivery only, summary and the confirm bar that creates the order.
 class CheckoutPage extends StatefulWidget {
   const CheckoutPage({super.key});
 
@@ -25,228 +31,670 @@ class CheckoutPage extends StatefulWidget {
 }
 
 class _CheckoutPageState extends State<CheckoutPage> {
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _phoneController = TextEditingController();
-  final TextEditingController _cityController = TextEditingController();
-  final TextEditingController _addressController = TextEditingController();
+  final TextEditingController _name = TextEditingController();
+  final TextEditingController _phone = TextEditingController();
+  bool _placed = false;
   bool _submitting = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final AccountState account = context.read<AccountCubit>().state;
+    _name.text = account.profile?.name ?? '';
+    final Address? address = account.selectedAddress;
+    _phone.text = (address != null && address.phone.isNotEmpty)
+        ? address.phone
+        : (account.profile?.phone ?? '');
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_placed) {
+      _placed = true;
+    }
+  }
 
   @override
   void dispose() {
-    _nameController.dispose();
-    _phoneController.dispose();
-    _cityController.dispose();
-    _addressController.dispose();
+    _name.dispose();
+    _phone.dispose();
     super.dispose();
+  }
+
+  Future<void> _placeOrder(AppLocalizations l10n) async {
+    if (_submitting) {
+      return;
+    }
+    final CartState cart = context.read<CartCubit>().state;
+    final AccountState account = context.read<AccountCubit>().state;
+    final Address? address = account.selectedAddress;
+    final String name = _name.text.trim();
+    final String phone = AccountCubit.normalizePhone(_phone.text);
+    if (cart.isEmpty) {
+      setState(() => _error = l10n.t('checkout.emptyCart'));
+      return;
+    }
+    if (address == null) {
+      setState(() => _error = l10n.t('checkout.noAddress'));
+      return;
+    }
+    if (name.isEmpty) {
+      setState(() => _error = l10n.t('validation.name'));
+      return;
+    }
+    if (!RegExp(r'^01[0-9]{9}$').hasMatch(phone)) {
+      setState(() => _error = l10n.t('validation.phone'));
+      return;
+    }
+
+    final String language = l10n.languageCode;
+    final String addressText =
+        '${address.lineOne(language)}، ${address.lineTwo(language)}';
+    final String city = address.city(language);
+    setState(() {
+      _submitting = true;
+      _error = null;
+    });
+    try {
+      final String orderNumber =
+          await context.read<OrderRepository>().submitOrder(
+                customerName: name,
+                phone: phone,
+                address: addressText,
+                city: city,
+                items: cart.items,
+                paymentMethod: 'cod',
+              );
+      if (!mounted) {
+        return;
+      }
+      final OrderRecord order = OrderRecord(
+        id: orderNumber,
+        orderNumber: orderNumber,
+        createdAt: DateTime.now(),
+        lines: cart.items
+            .map(
+              (CartItem item) => OrderLine(
+                productId: item.product.id,
+                nameAr: item.product.nameAr,
+                nameEn: item.product.nameEn,
+                imageUrl: item.product.imageUrl.isNotEmpty
+                    ? item.product.imageUrl
+                    : item.product.imageAsset,
+                quantity: item.quantity,
+                unitPrice: item.product.price,
+              ),
+            )
+            .toList(growable: false),
+        subtotal: cart.subtotal,
+        shipping: cart.shipping,
+        total: cart.total,
+        addressText: addressText,
+        addressCity: city,
+        customerName: name,
+        phone: phone,
+      );
+      await context.read<AccountCubit>().saveOrder(order);
+      if (!mounted) {
+        return;
+      }
+      context.read<CartCubit>().clear();
+      context.pushReplacement(AppRoutes.success, extra: order);
+    } on Failure {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _error = l10n.t('checkout.failed');
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _submitting = false;
+          _error = l10n.t('checkout.failed');
+        });
+      }
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final String language = Localizations.localeOf(context).languageCode;
-    final CartState cart = context.watch<CartCubit>().state;
+    final String language = l10n.languageCode;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.checkout),
-        actions: const <Widget>[
-          LanguageToggleButton(),
-          SizedBox(width: AppSpacing.sm),
-        ],
-      ),
-      body: Form(
-        key: _formKey,
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.md),
+      body: SafeArea(
+        bottom: false,
+        child: Column(
           children: <Widget>[
-            _sectionTitle(l10n.contactDetails),
-            TextFormField(
-              controller: _nameController,
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: l10n.fullName),
-              validator: (String? value) =>
-                  (value == null || value.trim().isEmpty)
-                      ? l10n.fieldRequired
-                      : null,
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
+              child: Row(
+                children: <Widget>[
+                  CircleIconButton(
+                    size: 36,
+                    iconSize: 18,
+                    icon: Directionality.of(context) == TextDirection.rtl
+                        ? Icons.chevron_right
+                        : Icons.chevron_left,
+                    onPressed: () {
+                      if (context.canPop()) {
+                        context.pop();
+                      } else {
+                        context.go(AppRoutes.cart);
+                      }
+                    },
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      l10n.t('checkout.title'),
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.ink,
+                      ),
+                    ),
+                  ),
+                  const _StepIndicator(),
+                ],
+              ),
             ),
-            const SizedBox(height: AppSpacing.md),
-            TextFormField(
-              controller: _phoneController,
-              keyboardType: TextInputType.phone,
-              inputFormatters: <TextInputFormatter>[
-                FilteringTextInputFormatter.digitsOnly,
-              ],
-              textInputAction: TextInputAction.next,
-              decoration: InputDecoration(labelText: l10n.phone),
-              validator: (String? value) {
-                final String phone = (value ?? '').trim();
-                if (phone.isEmpty) {
-                  return l10n.fieldRequired;
-                }
-                if (phone.length < 10) {
-                  return l10n.invalidPhone;
-                }
-                return null;
-              },
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            _sectionTitle(l10n.deliveryDetails),
-            TextFormField(
-              controller: _cityController,
-              textInputAction: TextInputAction.next,
-              decoration: const InputDecoration(labelText: 'المدينة / City'),
-              validator: (String? value) =>
-                  (value == null || value.trim().isEmpty)
-                      ? l10n.fieldRequired
-                      : null,
-            ),
-            const SizedBox(height: AppSpacing.md),
-            TextFormField(
-              controller: _addressController,
-              maxLines: 3,
-              decoration: InputDecoration(labelText: l10n.address),
-              validator: (String? value) =>
-                  (value == null || value.trim().isEmpty)
-                      ? l10n.fieldRequired
-                      : null,
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            _sectionTitle(l10n.orderSummary),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: Column(
-                  children: <Widget>[
-                    for (final item in cart.items)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                        child: Row(
-                          children: <Widget>[
-                            Expanded(
-                              child: Text(
-                                '${item.quantity} x '
-                                '${item.product.name(language)}',
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontSize: 13),
+            Expanded(
+              child: BlocBuilder<CartCubit, CartState>(
+                builder: (BuildContext context, CartState cart) {
+                  return BlocBuilder<AccountCubit, AccountState>(
+                    builder: (BuildContext context, AccountState account) {
+                      final Address? address = account.selectedAddress;
+                      final bool free = cart.shipping == 0;
+                      return ListView(
+                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                        children: <Widget>[
+                          Text(
+                            l10n.t('checkout.address'),
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          if (address == null)
+                            AppCard(
+                              onTap: () => context.push(AppRoutes.newAddress),
+                              child: Row(
+                                children: <Widget>[
+                                  const _Tile(
+                                    icon: Icons.location_on_outlined,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      l10n.t('checkout.addAddress'),
+                                      style: const TextStyle(
+                                        fontSize: 12.5,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.accent,
+                                      ),
+                                    ),
+                                  ),
+                                  const Icon(
+                                    Icons.add_circle_outline_rounded,
+                                    size: 18,
+                                    color: AppColors.accent,
+                                  ),
+                                ],
+                              ),
+                            )
+                          else
+                            AppCard(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: <Widget>[
+                                  const _Tile(
+                                    icon: Icons.location_on_outlined,
+                                  ),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: <Widget>[
+                                        Text(
+                                          l10n.t(address.labelKey),
+                                          style: const TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.ink,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 3),
+                                        Text(
+                                          '${address.lineOne(language)}، ${address.lineTwo(language)}',
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.muted,
+                                            height: 1.6,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  InkWell(
+                                    onTap: () =>
+                                        context.push(AppRoutes.addressesSelect),
+                                    borderRadius: BorderRadius.circular(8),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 4,
+                                        vertical: 4,
+                                      ),
+                                      child: Text(
+                                        l10n.t('checkout.05'),
+                                        style: const TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.accent,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(width: AppSpacing.sm),
-                            Text(
-                              formatPrice(item.lineTotal, currency: l10n.currency),
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w600),
+                          const SizedBox(height: 16),
+                          Text(
+                            l10n.t('checkout.contact'),
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink,
                             ),
-                          ],
-                        ),
+                          ),
+                          const SizedBox(height: 8),
+                          AppTextField(
+                            controller: _name,
+                            label: l10n.t('checkout.name'),
+                            textInputAction: TextInputAction.next,
+                            onChanged: (_) => setState(() => _error = null),
+                          ),
+                          const SizedBox(height: 10),
+                          AppTextField(
+                            controller: _phone,
+                            label: l10n.t('checkout.phone'),
+                            ltr: true,
+                            prefixText: '+20 ',
+                            keyboardType: TextInputType.phone,
+                            formatters: <TextInputFormatter>[
+                              FilteringTextInputFormatter.digitsOnly,
+                              LengthLimitingTextInputFormatter(10),
+                            ],
+                            onChanged: (_) => setState(() => _error = null),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            l10n.t('checkout.deliveryMethod'),
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          AppCard(
+                            child: Row(
+                              children: <Widget>[
+                                const _Tile(
+                                  icon: Icons.local_shipping_outlined,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        l10n.t('checkout.standard'),
+                                        style: const TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.ink,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 2),
+                                      Text(
+                                        l10n.t('checkout.standardLine'),
+                                        style: const TextStyle(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.muted,
+                                          height: 1.5,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                free
+                                    ? Text(
+                                        l10n.t('checkout.09'),
+                                        style: const TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppColors.success,
+                                        ),
+                                      )
+                                    : MoneyText(
+                                        value: cart.shipping,
+                                        size: 12,
+                                        weight: FontWeight.w800,
+                                      ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            l10n.t('checkout.payment'),
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.ink,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Container(
+                            padding: const EdgeInsets.all(12),
+                            decoration: BoxDecoration(
+                              color: AppColors.card,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: AppColors.accent,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: Row(
+                              children: <Widget>[
+                                Container(
+                                  width: 18,
+                                  height: 18,
+                                  decoration: const BoxDecoration(
+                                    color: AppColors.accent,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.check_rounded,
+                                    size: 13,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                const Icon(
+                                  Icons.payments_outlined,
+                                  size: 18,
+                                  color: AppColors.ink,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: <Widget>[
+                                      Text(
+                                        l10n.t('checkout.cod'),
+                                        style: const TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.ink,
+                                        ),
+                                      ),
+                                      Text(
+                                        l10n.t('checkout.payCourier'),
+                                        style: const TextStyle(
+                                          fontSize: 10.5,
+                                          fontWeight: FontWeight.w600,
+                                          color: AppColors.muted,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          AppCard(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              children: <Widget>[
+                                _RowLine(
+                                  label: l10n.t('checkout.subtotal'),
+                                  child: MoneyText(
+                                    value: cart.subtotal,
+                                    size: 12.5,
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                _RowLine(
+                                  label: l10n.t('checkout.coupon'),
+                                  child: Text(
+                                    l10n.t('checkout.none'),
+                                    style: const TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.muted,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                _RowLine(
+                                  label: l10n.t('checkout.shipping'),
+                                  child: free
+                                      ? Text(
+                                          l10n.t('checkout.09'),
+                                          style: const TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColors.success,
+                                          ),
+                                        )
+                                      : MoneyText(
+                                          value: cart.shipping,
+                                          size: 12.5,
+                                        ),
+                                ),
+                                const SizedBox(height: 12),
+                                const Divider(
+                                  height: 1,
+                                  color: AppColors.border,
+                                ),
+                                const SizedBox(height: 12),
+                                _RowLine(
+                                  label: l10n.t('checkout.total'),
+                                  labelStyle: const TextStyle(
+                                    fontSize: 13.5,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.ink,
+                                  ),
+                                  child: MoneyText(
+                                    value: cart.total,
+                                    size: 15.5,
+                                    weight: FontWeight.w800,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: BlocBuilder<CartCubit, CartState>(
+        builder: (BuildContext context, CartState cart) {
+          final bool hasAddress = context
+                  .watch<AccountCubit>()
+                  .state
+                  .selectedAddress !=
+              null;
+          return Container(
+            decoration: const BoxDecoration(
+              color: AppColors.background,
+              border: Border(top: BorderSide(color: AppColors.border)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    if (_error != null) ...<Widget>[
+                      Banner(message: _error!, tone: BannerTone.error),
+                      const SizedBox(height: 10),
+                    ],
+                    PrimaryButton(
+                      label: l10n.t(
+                        'checkout.confirm',
+                        args: <String, String>{
+                          'total': l10n.money(cart.total),
+                        },
                       ),
-                    const Divider(),
-                    _totalRow(
-                      l10n.subtotal,
-                      formatPrice(cart.subtotal, currency: l10n.currency),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    _totalRow(
-                      l10n.shipping,
-                      cart.shipping == 0
-                          ? l10n.free
-                          : formatPrice(cart.shipping, currency: l10n.currency),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    _totalRow(
-                      l10n.total,
-                      formatPrice(cart.total, currency: l10n.currency),
-                      bold: true,
+                      loading: _submitting,
+                      onPressed:
+                          cart.isEmpty || !hasAddress ? null : () => _placeOrder(l10n),
                     ),
                   ],
                 ),
               ),
             ),
-            const SizedBox(height: AppSpacing.md),
-            Text(
-              l10n.freeShippingNote,
-              style: const TextStyle(fontSize: 12, color: AppColors.muted),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            PrimaryButton(
-              label: l10n.placeOrder,
-              icon: Icons.check_circle_outline,
-              accent: true,
-              onPressed: _submitting ? null : () => _submit(context, cart),
-            ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
+}
 
-  Widget _sectionTitle(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-      child: Text(
-        text,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-      ),
-    );
-  }
+class _StepIndicator extends StatelessWidget {
+  const _StepIndicator();
 
-  Widget _totalRow(String label, String value, {bool bold = false}) {
-    final FontWeight weight = bold ? FontWeight.w700 : FontWeight.w500;
+  @override
+  Widget build(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Text(label, style: TextStyle(fontWeight: weight)),
-        Text(
-          value,
-          style: TextStyle(
-            fontWeight: weight,
-            color: bold ? AppColors.accent : AppColors.ink,
+        Container(
+          width: 18,
+          height: 18,
+          decoration: const BoxDecoration(
+            color: AppColors.successTint,
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(
+            Icons.check_rounded,
+            size: 12,
+            color: AppColors.success,
+          ),
+        ),
+        Container(width: 24, height: 2, color: AppColors.accent),
+        Container(
+          width: 18,
+          height: 18,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            color: AppColors.accent,
+            shape: BoxShape.circle,
+          ),
+          child: const Text(
+            '2',
+            textDirection: TextDirection.ltr,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              color: Colors.white,
+            ),
+          ),
+        ),
+        Container(width: 24, height: 2, color: AppColors.border),
+        Container(
+          width: 18,
+          height: 18,
+          alignment: Alignment.center,
+          decoration: const BoxDecoration(
+            color: AppColors.soft,
+            shape: BoxShape.circle,
+          ),
+          child: const Text(
+            '3',
+            textDirection: TextDirection.ltr,
+            style: TextStyle(
+              fontSize: 10,
+              fontWeight: FontWeight.w800,
+              color: AppColors.muted,
+            ),
           ),
         ),
       ],
     );
   }
+}
 
-  Future<void> _submit(BuildContext context, CartState cart) async {
-    final FormState? form = _formKey.currentState;
-    if (form == null || !form.validate()) {
-      return;
-    }
-    if (cart.isEmpty) {
-      context.go(AppRoutes.catalog);
-      return;
-    }
+class _Tile extends StatelessWidget {
+  const _Tile({required this.icon});
 
-    final CartCubit cartCubit = context.read<CartCubit>();
-    final GoRouter router = GoRouter.of(context);
-    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
-    final OrderRepository orderRepository = context.read<OrderRepository>();
+  final IconData icon;
 
-    setState(() => _submitting = true);
-    try {
-      final String orderName = await orderRepository.submitOrder(
-            customerName: _nameController.text.trim(),
-            phone: _phoneController.text.trim(),
-            address: _addressController.text.trim(),
-            city: _cityController.text.trim(),
-            items: cart.items,
-          );
-      if (!mounted) {
-        return;
-      }
-      cartCubit.clear();
-      router.go(AppRoutes.success, extra: orderName);
-    } on Failure catch (failure) {
-      if (!mounted) {
-        return;
-      }
-      messenger.showSnackBar(
-        SnackBar(content: Text(failure.message)),
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _submitting = false);
-      }
-    }
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 34,
+      height: 34,
+      decoration: BoxDecoration(
+        color: AppColors.accentTint,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Icon(icon, size: 18, color: AppColors.accent),
+    );
+  }
+}
+
+class _RowLine extends StatelessWidget {
+  const _RowLine({
+    required this.label,
+    required this.child,
+    this.labelStyle,
+  });
+
+  final String label;
+  final Widget child;
+  final TextStyle? labelStyle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: <Widget>[
+        Expanded(
+          child: Text(
+            label,
+            style: labelStyle ??
+                const TextStyle(
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.muted,
+                ),
+          ),
+        ),
+        child,
+      ],
+    );
   }
 }

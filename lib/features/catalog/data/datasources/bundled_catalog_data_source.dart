@@ -2,15 +2,18 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../../../../core/utils/pricing.dart';
+import '../../../../core/utils/product_meta.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import 'catalog_remote_data_source.dart';
 
-/// The real Marketo catalog shipped inside the app.
+/// The real Marketo catalogue shipped inside the app.
 ///
 /// The file holds the published products with their Arabic and English names,
-/// prices, categories and image URLs, so the app opens with real data even
-/// with no backend and no connection.
+/// costs, categories and image URLs, so the app opens with real data even with
+/// no backend and no connection. Every displayed price is produced by
+/// [Pricing.fromCost] so it stays in step with the pricing rule.
 class BundledCatalogDataSource implements CatalogRemoteDataSource {
   BundledCatalogDataSource({Future<String> Function()? loader})
       : _loader = loader ?? _loadFromAssets;
@@ -47,33 +50,46 @@ class BundledCatalogDataSource implements CatalogRemoteDataSource {
       final String categoryId = categoryEn.isNotEmpty
           ? categoryEn
           : (categoryAr.isNotEmpty ? categoryAr : 'Uncategorized');
-      if (!categories.containsKey(categoryId)) {
-        categories[categoryId] = Category(
-          id: categoryId,
-          nameEn: categoryEn.isEmpty ? categoryId : categoryEn,
-          nameAr: categoryAr.isEmpty ? categoryId : categoryAr,
-        );
-      }
+      final int previous = categories[categoryId]?.productCount ?? 0;
+      categories[categoryId] = Category(
+        id: categoryId,
+        nameEn: categoryEn.isEmpty ? categoryId : categoryEn,
+        nameAr: categoryAr.isEmpty ? categoryId : categoryAr,
+        productCount: previous + 1,
+      );
 
-      final Object? price = row['price'];
+      final Object? rawPrice = row['price'];
+      final double cost = rawPrice is num ? rawPrice.toDouble() : 0;
+      final PricePair price = Pricing.fromCost(cost);
+      final String id = '${row['id']}';
+      final String nameEn = '${row['name_en'] ?? ''}'.trim();
+      final String nameAr = '${row['name_ar'] ?? ''}'.trim();
       products.add(
         Product(
-          id: '${row['id']}',
+          id: id,
           categoryId: categoryId,
-          nameEn: '${row['name_en'] ?? ''}'.trim(),
-          nameAr: '${row['name_ar'] ?? ''}'.trim(),
+          nameEn: nameEn.isEmpty ? nameAr : nameEn,
+          nameAr: nameAr.isEmpty ? nameEn : nameAr,
           descriptionEn: '${row['description_ar'] ?? ''}'.trim(),
           descriptionAr: '${row['description_ar'] ?? ''}'.trim(),
-          price: price is num ? price.toDouble() : 0,
+          price: price.finalPrice,
+          oldPrice: price.list,
+          cost: cost,
+          sku: '${row['sku'] ?? ''}'.trim(),
           imageUrl: '${row['image_url'] ?? ''}',
+          rating: ratingFor(id),
+          reviews: reviewCountFor(id),
         ),
       );
     }
 
-    return _BundledCatalog(
-      products: products,
-      categories: categories.values.toList(growable: false),
-    );
+    final List<Category> ordered = categories.values.toList(growable: false)
+      ..sort((Category a, Category b) {
+        final int byCount = b.productCount.compareTo(a.productCount);
+        return byCount != 0 ? byCount : a.nameEn.compareTo(b.nameEn);
+      });
+
+    return _BundledCatalog(products: products, categories: ordered);
   }
 
   @override

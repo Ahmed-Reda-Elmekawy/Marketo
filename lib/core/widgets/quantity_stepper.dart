@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
-import '../theme/app_spacing.dart';
 
 /// Minus / value / plus control used in the cart and on the product page.
+///
+/// The control is 34 pt high with 32 pt sides; a null callback disables
+/// that side.
 class QuantityStepper extends StatelessWidget {
   const QuantityStepper({
     required this.value,
@@ -14,44 +16,58 @@ class QuantityStepper extends StatelessWidget {
   });
 
   final int value;
-  final VoidCallback onIncrement;
-  final VoidCallback onDecrement;
+  final VoidCallback? onIncrement;
+  final VoidCallback? onDecrement;
   final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    final double side = compact ? 32 : 40;
+    final double height = compact ? 34 : 38;
+    final double side = compact ? 32 : 34;
     return Container(
+      height: height,
       decoration: BoxDecoration(
-        color: AppColors.soft,
-        borderRadius: BorderRadius.circular(AppSpacing.radius),
+        color: AppColors.card,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          _stepButton(Icons.remove, onDecrement, side),
+          _stepButton(Icons.remove, onDecrement, side, height),
           SizedBox(
-            width: side,
+            width: 26,
             child: Text(
               '$value',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontWeight: FontWeight.w700),
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 13.5,
+                color: AppColors.ink,
+              ),
             ),
           ),
-          _stepButton(Icons.add, onIncrement, side),
+          _stepButton(Icons.add, onIncrement, side, height),
         ],
       ),
     );
   }
 
-  Widget _stepButton(IconData icon, VoidCallback onTap, double side) {
+  Widget _stepButton(
+    IconData icon,
+    VoidCallback? onTap,
+    double side,
+    double height,
+  ) {
+    final Color color = onTap == null ? AppColors.subtle : AppColors.ink;
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(AppSpacing.radius),
+      borderRadius: BorderRadius.circular(10),
       child: SizedBox(
         width: side,
-        height: side,
-        child: Icon(icon, size: 18, color: AppColors.ink),
+        height: height,
+        child: Icon(icon, size: 18, color: color),
       ),
     );
   }
