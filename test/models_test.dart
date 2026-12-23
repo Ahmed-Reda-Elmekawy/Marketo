@@ -36,7 +36,7 @@ void main() {
       expect(model.price, 1299);
       expect(model.categoryId, '3');
       expect(model.sku, 'SKU-1');
-      expect(model.imageUrl, contains('/web/image') == false, isTrue);
+      expect(model.imageUrl, contains('image_512'));
     });
 
     test('maps to the domain entity with the name as both languages', () {
