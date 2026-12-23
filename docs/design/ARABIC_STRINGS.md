@@ -1,6 +1,6 @@
 # Marketo — strings (applied)
 
-One row per text node in the 31 frames, both languages, keyed for the code lane. `promise` marks a commercial promise that has to be visible at a glance. Nothing is marked waiting: every string below is applied and rendered.
+One row per text node in the 31 frames, keyed for the code lane. `promise` marks a commercial promise that has to be visible at a glance. Nothing is marked waiting: every row below is applied and rendered.
 
 | Key | Screen | Arabic | English | Flag |
 | --- | --- | --- | --- | --- |
@@ -60,7 +60,7 @@ One row per text node in the 31 frames, both languages, keyed for the code lane.
 | `create-account.12` | 08 create-account | سنرسل كود تحقق إلى رقمك، ثم يصبح الحساب جاهزًا. | We will send a code to your number, then your account is ready. |  |
 | `create-account.13` | 08 create-account | أوافق على شروط الاستخدام وسياسة الخصوصية، وأقر بأن هذا الرقم رقمي. | I agree to the terms and privacy policy, and this number is mine. |  |
 | `create-account.14` | 08 create-account | إنشاء الحساب | Create account |  |
-| `verify-email.01` | 09 verify-email | تأكيد الإيميل | Verify email |  |
+| `verify-email.01` | 09 verify-email | تأكيد البريد الإلكتروني | Verify email |  |
 | `verify-email.02` | 09 verify-email | أرسلنا 6 أرقام إلى بريدك الإلكتروني. اكتبها هنا. | We sent 6 digits to your email. Enter them here. |  |
 | `verify-email.03` | 09 verify-email | غيّر البريد | Change email |  |
 | `verify-email.04` | 09 verify-email | الكود غير صحيح، أعد المحاولة. | That code is not right. Try again. |  |
@@ -68,7 +68,7 @@ One row per text node in the 31 frames, both languages, keyed for the code lane.
 | `verify-email.06` | 09 verify-email | أعد إرسال الكود | Resend code |  |
 | `verify-email.07` | 09 verify-email | تأكيد | Confirm |  |
 | `verify-email.08` | 09 verify-email | متابعة كضيف | Continue as guest |  |
-| `verify-phone.01` | 10 verify-phone | تأكيد الموبايل | Verify phone |  |
+| `verify-phone.01` | 10 verify-phone | تأكيد الهاتف | Verify phone |  |
 | `verify-phone.02` | 10 verify-phone | أرسلنا 6 أرقام في رسالة إلى رقمك. | We sent 6 digits by message to your phone. |  |
 | `verify-phone.03` | 10 verify-phone | غيّر الرقم | Change number |  |
 | `verify-phone.04` | 10 verify-phone | إعادة الإرسال بعد | Resend in |  |
@@ -364,10 +364,3 @@ One row per text node in the 31 frames, both languages, keyed for the code lane.
 - This table is the only source for screen copy. No string is written, translated or reworded from anywhere else, and a key that is missing is a question, not a guess.
 - The `promise` flag marks a commercial promise. A flagged string is not reworded, shortened or made more specific without checking that the store actually offers it. The confirmed promises are cash on delivery, a 14-day return window, free shipping over 1,000 EGP, and standard delivery in 3 to 5 business days.
 - Product names are the catalogue's, not a translation. The Arabic and the English of one product are the same catalogue name, so they cannot describe different products.
-
-### Provisional, to be removed once the corrected table and frames arrive
-
-These two notes sit outside the table on purpose. They are not part of the copy.
-
-- The frame and the table disagree on the 250 EGP product: this table carries "سماعة بلوتوث مغناطيسية" (`home.16`, `cart.03`, `favourites.06`) and the frame renders "ساعة بلوتوث مغناطيسية". The table is the source, so the frame is the defect. The frames are being re-rendered from this table, not the other way round; never copy a name from a frame.
-- `verify-email.01` "تأكيد الإيميل" and `verify-phone.01` "تأكيد الموبايل" break the copy rule in `AGENTS.md` section 8. They become "تأكيد البريد الإلكتروني" and "تأكيد الهاتف". The design lane is fixing them in this table; until the corrected table lands, the code lane does not build either label.
