@@ -56,8 +56,10 @@ Self-check before every push:
 
 - Every Arabic string in the app is Modern Standard Arabic. Egyptian colloquial is not allowed, in any string, label, button, helper line, empty state, error message or notification.
 - Loanwords written in Arabic letters are not allowed where an Arabic word exists. The order is "الطلب", never "الأوردر". Cart is "السلة". Account is "الحساب".
+- "كود" stays. It is Ahmed's word and the register shoppers expect here; do not replace it with "رمز".
+- A loanword that has a normal formal Arabic equivalent is replaced: إيميل becomes البريد الإلكتروني, موبايل becomes الهاتف, باسورد becomes كلمة المرور, فلاتر becomes عوامل التصفية.
 - The Arabic source is the source of truth; English is a mirror of it, same numbers, same EGP wording, LTR.
-- No string is invented for a screen. The bilingual table under `docs/design/` is the only source, and a missing key is a question, not a guess.
+- No string is invented for a screen. The bilingual table `docs/design/ARABIC_STRINGS.md` is the only source, and a missing key is a question, not a guess.
 - Numbers and currency follow the screen's language: "جنيه" in Arabic, "EGP" in English.
 
 ## 9. Pulling
