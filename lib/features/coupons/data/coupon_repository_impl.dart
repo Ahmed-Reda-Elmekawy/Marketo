@@ -1,4 +1,4 @@
-import '../domain/coupon.dart';
+import '../domain/entities/coupon.dart';
 import '../domain/coupon_repository.dart';
 
 /// Coupon repository backed by the codes the app knows about.

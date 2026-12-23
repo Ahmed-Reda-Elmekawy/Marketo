@@ -230,6 +230,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       return;
     }
 
+    final AppLocalizations l10n = AppLocalizations.of(context);
     final CartCubit cartCubit = context.read<CartCubit>();
     final CouponCubit couponCubit = context.read<CouponCubit>();
     final GoRouter router = GoRouter.of(context);
