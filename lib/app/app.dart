@@ -2,8 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
-import '../core/widgets/language_toggle_button.dart';
+import '../features/cart/presentation/cubit/cart_cubit.dart';
+import '../features/catalog/data/datasources/demo_catalog_data_source.dart';
+import '../features/catalog/data/repositories/catalog_repository_impl.dart';
+import '../features/catalog/presentation/cubit/catalog_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/locale_cubit.dart';
 
@@ -12,12 +16,21 @@ class MarketoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<LocaleCubit>(
-      create: (_) => LocaleCubit(),
+    final CatalogRepositoryImpl catalogRepository = CatalogRepositoryImpl(
+      demoDataSource: DemoCatalogDataSource(),
+    );
+
+    return MultiBlocProvider(
+      providers: <BlocProvider<dynamic>>[
+        BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
+        BlocProvider<CatalogCubit>(
+          create: (_) => CatalogCubit(catalogRepository)..loadCatalog(),
+        ),
+        BlocProvider<CartCubit>(create: (_) => CartCubit()),
+      ],
       child: BlocBuilder<LocaleCubit, Locale>(
         builder: (BuildContext context, Locale locale) {
-          final AppLocalizations l10n = AppLocalizations(locale);
-          return MaterialApp(
+          return MaterialApp.router(
             title: 'Marketo',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.light,
@@ -29,13 +42,7 @@ class MarketoApp extends StatelessWidget {
               GlobalWidgetsLocalizations.delegate,
               GlobalCupertinoLocalizations.delegate,
             ],
-            home: Scaffold(
-              appBar: AppBar(
-                title: Text(l10n.appTitle),
-                actions: const <Widget>[LanguageToggleButton()],
-              ),
-              body: Center(child: Text(l10n.demoNotice)),
-            ),
+            routerConfig: AppRouter.router,
           );
         },
       ),
