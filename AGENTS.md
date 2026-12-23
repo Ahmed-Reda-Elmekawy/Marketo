@@ -64,6 +64,7 @@ Self-check before every push:
 - No commercial promise appears in the app unless it is confirmed against what the store actually offers. Delivery speed, payment methods and return windows are all in that category. Inventing one is the same class of error as inventing a string.
 - The confirmed promises are these four and nothing else: cash on delivery, a 14-day return window, free shipping above 1,000 EGP, and standard delivery in 3 to 5 business days. There is no express delivery.
 - Cash on delivery is a configuration flag, not a fixed option. The app reads whether the store offers it and hides the option when the flag is off, so it can be turned off without a rebuild. No payment method is hardcoded.
+- Arabic UI wording comes from `docs/design/TERMINOLOGY_AR.md`, and nothing invented outside it goes into the app.
 
 ## 9. Pulling
 
