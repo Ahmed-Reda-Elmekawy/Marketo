@@ -120,7 +120,7 @@ Request:
 | `items` | array | yes | At least one line. |
 | `items[].product_id` | integer | yes | The `id` from `GET /products`. |
 | `items[].qty` | integer | yes | Quantity, defaulted to 1 by the worker if missing. |
-| `payment_method` | string | no | Sent today and stored nowhere yet: orders are created as drafts. |
+| `payment_method` | string | no | Sent today and stored nowhere yet: orders are created as drafts. `cod` is the only value the worker takes, and the store has not confirmed cash on delivery as a method it offers, so no screen presents it as one until it does. |
 
 Response `201`:
 

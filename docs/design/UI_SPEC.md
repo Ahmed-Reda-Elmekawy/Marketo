@@ -62,15 +62,19 @@ Price bands: 140 (cheap) · 345 (mid) · 656 + 698 (upper) · 1,842 (top).
 | Cart subtotal (250 + 485 + 880, 3 items) | 1,615 EGP |
 | Shipping (standard) | 0 EGP — free above the 1,000 EGP threshold |
 | Cart total | **1,615 EGP** |
-| Checkout total (standard delivery selected) | **1,615 EGP** |
+| Checkout total (standard delivery) | **1,615 EGP** |
 | Success: total paid | **1,615 EGP** |
-| Express delivery | optional paid choice in checkout only, +25 EGP, not applied by default |
-| Free-shipping threshold | 1,000 EGP |
+| Delivery method | one only: standard, 3 to 5 business days. 25 EGP, free above 1,000 EGP. No express, no same-day, no scheduled slot, no second option at checkout |
+| Free-shipping threshold | 1,000 EGP (not yet confirmed by the store, see below) |
 | Coupon row | sits above the shipping row on cart, checkout and success (`لا يوجد` until one is applied) |
 
-One rule: the cart never shows a shipping charge or an express option; express is a
-checkout-only choice, and while standard delivery is selected the total stays 1,615
-on all three screens.
+One rule: there is one delivery method, standard. The cart shows no shipping charge
+because the subtotal is above the threshold; checkout shows the single standard line
+and the total stays 1,615 on all three screens. No screen offers a faster delivery.
+
+**Not confirmed yet, so no screen promises it:** cash on delivery, the 14-day return
+window and the free-shipping threshold are with the store for confirmation. Until it
+answers, the app states none of them as a promise.
 
 ## 5. Screens (frames 390 × 844, in delivery order)
 
@@ -94,8 +98,8 @@ on all three screens.
 | 16 | `الفلاتر` | price range + slider 0–5,000, category, size, colour, best sellers, new arrivals, applied row, count |
 | 17 | `المنتج` | hero with the brand lockup, price pair + 10% badge, colours, chips, features, sticky bar 485 |
 | 18 | `السلة` | 3 line items, coupon row above shipping, subtotal 1,615, shipping 0, total 1,615 |
-| 19 | `إتمام الأوردر` | address, delivery (standard free / express +25), payment, coupon, totals 1,615 |
-| 20 | `النجاح` | order #MK-10245, ETA, coupon/shipping rows, 1,615 paid |
+| 19 | `إتمام الأوردر` | address, one delivery line (standard, 3 to 5 business days, free above 1,000), payment, coupon, totals 1,615 |
+| 20 | `النجاح` | order #MK-10245, delivery line (standard, 3 to 5 business days), coupon/shipping rows, 1,615 paid |
 | 21 | `المفضلة` | filter chips, 2-up grid, filled hearts, count in header |
 | 22 | `المفضلة فاضية` | empty state + «اتفرج على المنتجات» |
 | 23 | `حسابي` | photo avatar + camera badge, stats, menu rows |

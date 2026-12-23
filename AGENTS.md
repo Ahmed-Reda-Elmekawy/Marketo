@@ -61,6 +61,7 @@ Self-check before every push:
 - The Arabic source is the source of truth; English is a mirror of it, same numbers, same EGP wording, LTR.
 - No string is invented for a screen. The bilingual table `docs/design/ARABIC_STRINGS.md` is the only source, and a missing key is a question, not a guess.
 - Numbers and currency follow the screen's language: "جنيه" in Arabic, "EGP" in English.
+- No commercial promise appears in the app unless it is confirmed against what the store actually offers. Delivery speed, payment methods and return windows are all in that category. Inventing one is the same class of error as inventing a string.
 
 ## 9. Pulling
 

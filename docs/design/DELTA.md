@@ -57,7 +57,7 @@ Every frame is named `<number> <Arabic name> / <English name>` so the Flutter ag
 | 9 | Free-shipping progress strip in the cart | Talabat (sticky "Start adding EGP 40.00…") | Our rule is free shipping above 1,000 EGP, so the cart can say exactly how far the shopper is |
 | 10 | Empty cart as a headline, one line and a browse button, no illustration | Jumia (live page), Amazon (live page) | A first-order user lands here; the shortest route back to the catalogue wins |
 | 11 | Cart icon with a count badge in the header | Breadfast | Standing information in the place the thumb already is |
-| 12 | Delivery promise as a line in the cart and checkout | Breadfast ("Delivery in 60 minutes") | We already promise an ETA on the success screen; the shopper needs it before paying, not after |
+| 12 | Delivery promise as a line in the cart and checkout | Breadfast (a delivery time on the cart) | Our only promise is standard delivery in 3 to 5 business days; the shopper needs it before paying, not after |
 
 ### Rejected
 
@@ -87,7 +87,7 @@ Numbering follows UI_SPEC §15 (29 frames).
 | 18 | Categories | **Structural.** Filter chip row above the grid (adopt 7); cards rebuilt; tiles at 2 columns, 169 pt. |
 | 19 | Filters | **Structural.** Sheet header and applied row re-measured to the 56 pt button and 24 pt sheet radius; content unchanged. |
 | 20 | Product | **Structural.** Rating and count on one row (adopt 5); price with compare-at beside it confirmed; sticky bar at 56 pt; header keeps back + cart badge only. |
-| 21 | Cart | **Structural.** Free-shipping strip above the coupon row (adopt 9); ETA line (adopt 12); rows re-measured; empty variant added (see below). |
+| 21 | Cart | **Structural.** Free-shipping strip above the coupon row (adopt 9); delivery line, standard 3 to 5 business days (adopt 12); rows re-measured; empty variant added (see below). |
 | 22 | Checkout | Numbers only. No verified pattern from the six, so nothing changes on evidence we do not have. |
 | 23 | Success | Numbers only. |
 | 24 | Favourites | **Structural.** Cards rebuilt with the same component as home. |
@@ -108,7 +108,7 @@ Both add a frame each. If you would rather hold the count at 29, they go into th
 ## 4. What does not change
 
 - Brand identity, colour roles, the Cairo type scale, the RTL/LTR mirroring rules.
-- The pricing rule and the money on cart, checkout and success (1,615 EGP total, shipping 0 above 1,000).
+- The pricing rule and the money on cart, checkout and success (1,615 EGP total, shipping 0 above 1,000), with one delivery method: standard, 3 to 5 business days.
 - The auth flow, its states, and the copy rules for banners.
 - The map, address cascade and profile photo behaviour.
 - The brand mark as the no-image fallback only.
