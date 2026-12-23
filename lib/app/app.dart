@@ -40,7 +40,7 @@ class MarketoApp extends StatelessWidget {
           return MaterialApp.router(
             title: 'Marketo',
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light,
+            theme: AppTheme.light(locale),
             locale: locale,
             supportedLocales: AppLocalizations.supportedLocales,
             localizationsDelegates: const <LocalizationsDelegate<dynamic>>[

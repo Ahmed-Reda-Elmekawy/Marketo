@@ -6,13 +6,17 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../domain/entities/cart_item.dart';
 import '../cubit/cart_cubit.dart';
 import '../cubit/cart_state.dart';
 
-/// Cart screen with quantity controls and the order summary.
+/// Cart tab: items with a thumbnail, a quantity stepper, the totals and the
+/// checkout action.
 class CartPage extends StatelessWidget {
   const CartPage({super.key});
 
@@ -21,48 +25,48 @@ class CartPage extends StatelessWidget {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final String language = Localizations.localeOf(context).languageCode;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.cart)),
-      body: BlocBuilder<CartCubit, CartState>(
+    return SafeArea(
+      bottom: false,
+      child: BlocBuilder<CartCubit, CartState>(
         builder: (BuildContext context, CartState cart) {
           if (cart.isEmpty) {
-            return Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.lg),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    const Icon(Icons.shopping_bag_outlined, size: 64),
-                    const SizedBox(height: AppSpacing.md),
-                    Text(
-                      l10n.emptyCart,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      l10n.emptyCartBody,
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(color: AppColors.textSecondary),
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    FilledButton(
-                      onPressed: () => context.go(AppRoutes.catalog),
-                      child: Text(l10n.continueShopping),
-                    ),
-                  ],
-                ),
-              ),
+            return EmptyState(
+              icon: Icons.shopping_bag_outlined,
+              title: l10n.emptyCart,
+              message: l10n.emptyCartBody,
+              actionLabel: l10n.continueShopping,
+              onAction: () => context.go(AppRoutes.catalog),
             );
           }
 
           return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        l10n.cart,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () => context.read<CartCubit>().clear(),
+                      child: Text(l10n.clearCart),
+                    ),
+                  ],
+                ),
+              ),
               Expanded(
                 child: ListView.separated(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md,
+                  ),
                   itemCount: cart.items.length,
                   separatorBuilder: (BuildContext context, int index) =>
                       const SizedBox(height: AppSpacing.sm),
@@ -74,17 +78,21 @@ class CartPage extends StatelessWidget {
                         padding: const EdgeInsets.all(AppSpacing.sm),
                         child: Row(
                           children: <Widget>[
-                            Container(
-                              width: 64,
-                              height: 64,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: AppColors.primarySoft,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Text(
-                                product.emoji,
-                                style: const TextStyle(fontSize: 30),
+                            ClipRRect(
+                              borderRadius:
+                                  BorderRadius.circular(AppSpacing.radius),
+                              child: SizedBox(
+                                width: 72,
+                                height: 72,
+                                child: Container(
+                                  color: AppColors.soft,
+                                  child: product.imageAsset.isEmpty
+                                      ? Center(child: Text(product.emoji))
+                                      : Image.asset(
+                                          product.imageAsset,
+                                          fit: BoxFit.cover,
+                                        ),
+                                ),
                               ),
                             ),
                             const SizedBox(width: AppSpacing.sm),
@@ -98,37 +106,39 @@ class CartPage extends StatelessWidget {
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w600,
+                                      fontSize: 13,
                                     ),
                                   ),
-                                  const SizedBox(height: 4),
+                                  const SizedBox(height: 6),
                                   Text(
                                     formatPrice(item.lineTotal),
                                     style: const TextStyle(
-                                      color: AppColors.primary,
+                                      color: AppColors.accent,
                                       fontWeight: FontWeight.w700,
                                     ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  QuantityStepper(
+                                    compact: true,
+                                    value: item.quantity,
+                                    onIncrement: () => context
+                                        .read<CartCubit>()
+                                        .increment(product.id),
+                                    onDecrement: () => context
+                                        .read<CartCubit>()
+                                        .decrement(product.id),
                                   ),
                                 ],
                               ),
                             ),
                             IconButton(
-                              onPressed: () => context
-                                  .read<CartCubit>()
-                                  .decrement(product.id),
-                              icon: const Icon(Icons.remove_circle_outline),
-                            ),
-                            Text('${item.quantity}'),
-                            IconButton(
-                              onPressed: () => context
-                                  .read<CartCubit>()
-                                  .increment(product.id),
-                              icon: const Icon(Icons.add_circle_outline),
-                            ),
-                            IconButton(
                               tooltip: l10n.remove,
                               onPressed: () =>
                                   context.read<CartCubit>().remove(product.id),
-                              icon: const Icon(Icons.delete_outline),
+                              icon: const Icon(
+                                Icons.delete_outline,
+                                color: AppColors.muted,
+                              ),
                             ),
                           ],
                         ),
@@ -154,7 +164,7 @@ class CartPage extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: const BoxDecoration(
         color: AppColors.card,
-        border: Border(top: BorderSide(color: AppColors.divider)),
+        border: Border(top: BorderSide(color: AppColors.border)),
       ),
       child: Column(
         children: <Widget>[
@@ -167,9 +177,11 @@ class CartPage extends StatelessWidget {
           const Divider(height: AppSpacing.lg),
           _row(l10n.total, formatPrice(cart.total), bold: true),
           const SizedBox(height: AppSpacing.md),
-          FilledButton(
+          PrimaryButton(
+            label: l10n.placeOrder,
+            icon: Icons.arrow_forward,
+            accent: true,
             onPressed: () => context.push(AppRoutes.checkout),
-            child: Text(l10n.placeOrder),
           ),
         ],
       ),
@@ -182,7 +194,13 @@ class CartPage extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: <Widget>[
         Text(label, style: TextStyle(fontWeight: weight)),
-        Text(value, style: TextStyle(fontWeight: weight)),
+        Text(
+          value,
+          style: TextStyle(
+            fontWeight: weight,
+            color: bold ? AppColors.accent : AppColors.ink,
+          ),
+        ),
       ],
     );
   }

@@ -43,6 +43,17 @@ flutter build apk --debug
 # or, for a phone: flutter build apk --release
 ```
 
+## Design
+
+- One ink colour `#0F172A`, one warm accent `#FF6B35`, one light background
+  `#F8FAFC`.
+- Cairo for Arabic and Inter for English, both bundled in `assets/fonts`.
+- An 8-point spacing scale, a 12 radius and one soft shadow.
+- Product photos are bundled in `assets/products` so the demo runs offline.
+- The app icon lives in `assets/branding/app_icon.png`; after the platform
+  folders exist, generate the launcher icons with
+  `dart run flutter_launcher_icons`.
+
 ## Project structure
 
 ```

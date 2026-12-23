@@ -11,3 +11,14 @@ String formatPrice(double value, {String currency = 'EGP'}) {
   }
   return '${buffer.toString()} $currency';
 }
+
+/// Generates a readable order reference, for example MK-231223-4821.
+String generateOrderNumber([DateTime? now]) {
+  final DateTime stamp = now ?? DateTime.now();
+  final String date =
+      '${stamp.year % 100}${_two(stamp.month)}${_two(stamp.day)}';
+  final String tail = '${stamp.millisecondsSinceEpoch % 10000}'.padLeft(4, '0');
+  return 'MK-$date-$tail';
+}
+
+String _two(int value) => value.toString().padLeft(2, '0');

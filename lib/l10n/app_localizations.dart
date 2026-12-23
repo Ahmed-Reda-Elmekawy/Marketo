@@ -61,11 +61,29 @@ class AppLocalizations {
   String get relatedProducts => text('relatedProducts');
   String get language => text('language');
   String get fieldRequired => text('fieldRequired');
-  String get loading => text('loading');
   String get errorGeneric => text('errorGeneric');
   String get retry => text('retry');
   String get free => text('free');
   String get rating => text('rating');
+  String get home => text('home');
+  String get categories => text('categories');
+  String get account => text('account');
+  String get searchEmpty => text('searchEmpty');
+  String get searchEmptyBody => text('searchEmptyBody');
+  String get orderNumber => text('orderNumber');
+  String get orderSuccessTitle => text('orderSuccessTitle');
+  String get orderSuccessBody => text('orderSuccessBody');
+  String get orderSummary => text('orderSummary');
+  String get contactDetails => text('contactDetails');
+  String get deliveryDetails => text('deliveryDetails');
+  String get invalidPhone => text('invalidPhone');
+  String get addedToCart => text('addedToCart');
+  String get comingSoon => text('comingSoon');
+  String get comingSoonBody => text('comingSoonBody');
+  String get freeShippingNote => text('freeShippingNote');
+  String get clearCart => text('clearCart');
+  String get loading => text('loading');
+
 
   static const Map<String, Map<String, String>> _values =
       <String, Map<String, String>>{
@@ -105,6 +123,24 @@ class AppLocalizations {
       'retry': 'Retry',
       'free': 'Free',
       'rating': 'Rating',
+      'home': 'Home',
+      'categories': 'Categories',
+      'account': 'Account',
+      'searchEmpty': 'Nothing matched your search',
+      'searchEmptyBody': 'Try another word, or clear the search to see the whole catalog.',
+      'orderNumber': 'Order number',
+      'orderSuccessTitle': 'Order confirmed',
+      'orderSuccessBody': 'We saved your order and will call you to confirm the delivery.',
+      'orderSummary': 'Order summary',
+      'contactDetails': 'Contact details',
+      'deliveryDetails': 'Delivery address',
+      'invalidPhone': 'Enter a valid phone number',
+      'addedToCart': 'Added to cart',
+      'comingSoon': 'Coming soon',
+      'comingSoonBody': 'Sign in, saved addresses and order tracking arrive in the next stage.',
+      'freeShippingNote': 'Free delivery on orders over 1,500 EGP',
+      'clearCart': 'Clear cart',
+      'loading': 'Loading...',
     },
     'ar': <String, String>{
       'appTitle': 'ماركتو',
@@ -141,6 +177,24 @@ class AppLocalizations {
       'retry': 'إعادة المحاولة',
       'free': 'مجاني',
       'rating': 'التقييم',
+      'home': 'الرئيسية',
+      'categories': 'الأقسام',
+      'account': 'حسابي',
+      'searchEmpty': 'مفيش نتائج للبحث',
+      'searchEmptyBody': 'جرب كلمة تانية، أو امسح البحث وشوف الكتالوج كله.',
+      'orderNumber': 'رقم الأوردر',
+      'orderSuccessTitle': 'تم تأكيد الأوردر',
+      'orderSuccessBody': 'سجلنا أوردرك وهنكلمك لتأكيد التوصيل.',
+      'orderSummary': 'ملخص الأوردر',
+      'contactDetails': 'بيانات التواصل',
+      'deliveryDetails': 'عنوان التوصيل',
+      'invalidPhone': 'اكتب رقم موبايل صحيح',
+      'addedToCart': 'تمت الإضافة للسلة',
+      'comingSoon': 'قريبًا',
+      'comingSoonBody': 'تسجيل الدخول والعناوين المحفوظة وتتبع الأوردر في المرحلة الجاية.',
+      'freeShippingNote': 'توصيل مجاني للأوردرات فوق 1500 جنيه',
+      'clearCart': 'تفريغ السلة',
+      'loading': 'جاري التحميل...',
     },
   };
 }

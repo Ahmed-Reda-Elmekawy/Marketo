@@ -55,6 +55,21 @@ screen. The strings live in `AppLocalizations`, a hand-written
 nothing to build offline. Right-to-left layout follows automatically from the
 locale.
 
+## Design system
+
+Tokens live in `core/theme`: `AppColors` (ink `#0F172A`, accent `#FF6B35`,
+background `#F8FAFC`), the 8-point `AppSpacing` scale with a single 12 radius,
+`AppShadows.soft`, and `AppTheme.light(locale)` which picks Cairo for Arabic
+and Inter for English from the bundled fonts. Shared widgets in
+`core/widgets`: `PrimaryButton`, `PriceTag`, `QuantityStepper`, `EmptyState`,
+`ErrorState`, `SkeletonBox`/`ProductGridSkeleton`. The catalog adds
+`CategoryChip` and `ProductCard`.
+
+Every screen has a designed loading, empty and error state. Product images are
+bundled assets (`assets/products`) so the demo never depends on the network,
+and the product image animates between the grid and the product page with a
+`Hero`.
+
 ## Theming
 
 A single light theme in `AppTheme`: a Material 3 colour scheme seeded from the

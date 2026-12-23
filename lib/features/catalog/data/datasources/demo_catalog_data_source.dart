@@ -15,6 +15,7 @@ class DemoCatalogDataSource {
   static const List<Product> _products = <Product>[
     Product(
       id: 'p1',
+      imageAsset: 'assets/products/p1.jpg',
       categoryId: 'electronics',
       nameEn: 'Wireless Earbuds Pro',
       nameAr: 'سماعات بلوتوث برو',
@@ -31,6 +32,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p2',
+      imageAsset: 'assets/products/p2.jpg',
       categoryId: 'electronics',
       nameEn: 'Smart Watch Series 6',
       nameAr: 'ساعة ذكية سيريس 6',
@@ -46,6 +48,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p3',
+      imageAsset: 'assets/products/p3.jpg',
       categoryId: 'home',
       nameEn: 'Air Fryer 5L',
       nameAr: 'قلاية هوائية 5 لتر',
@@ -61,6 +64,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p4',
+      imageAsset: 'assets/products/p4.jpg',
       categoryId: 'home',
       nameEn: 'Cotton Bed Sheet Set',
       nameAr: 'طقم ملاءات قطن',
@@ -75,6 +79,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p5',
+      imageAsset: 'assets/products/p5.jpg',
       categoryId: 'beauty',
       nameEn: 'Vitamin C Serum',
       nameAr: 'سيروم فيتامين سي',
@@ -89,6 +94,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p6',
+      imageAsset: 'assets/products/p6.jpg',
       categoryId: 'beauty',
       nameEn: 'Hair Dryer 2200W',
       nameAr: 'سشوار شعر 2200 وات',
@@ -104,6 +110,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p7',
+      imageAsset: 'assets/products/p7.jpg',
       categoryId: 'sports',
       nameEn: 'Yoga Mat 6mm',
       nameAr: 'مات يوجا 6 مم',
@@ -117,6 +124,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p8',
+      imageAsset: 'assets/products/p8.jpg',
       categoryId: 'sports',
       nameEn: 'Adjustable Dumbbell 20kg',
       nameAr: 'دامبل قابل للتعديل 20 كجم',
@@ -132,6 +140,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p9',
+      imageAsset: 'assets/products/p9.jpg',
       categoryId: 'electronics',
       nameEn: 'Power Bank 20000mAh',
       nameAr: 'باور بانك 20000 مللي أمبير',
@@ -148,6 +157,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p10',
+      imageAsset: 'assets/products/p10.jpg',
       categoryId: 'home',
       nameEn: 'Stainless Steel Cookware Set',
       nameAr: 'طقم حلل ستانلس',
@@ -163,6 +173,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p11',
+      imageAsset: 'assets/products/p11.jpg',
       categoryId: 'beauty',
       nameEn: 'Electric Face Cleanser',
       nameAr: 'فرشاة تنظيف الوجه',
@@ -177,6 +188,7 @@ class DemoCatalogDataSource {
     ),
     Product(
       id: 'p12',
+      imageAsset: 'assets/products/p12.jpg',
       categoryId: 'sports',
       nameEn: 'Sports Water Bottle 1L',
       nameAr: 'زجاجة مياه رياضية 1 لتر',

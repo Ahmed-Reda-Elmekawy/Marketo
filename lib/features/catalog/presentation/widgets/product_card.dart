@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/price_tag.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/product.dart';
 
-/// Compact product tile used by the catalog grid.
+/// Product tile: square image, name, price and rating.
 class ProductCard extends StatelessWidget {
   const ProductCard({required this.product, required this.onTap, super.key});
 
@@ -25,14 +25,30 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Expanded(
-              child: Container(
-                width: double.infinity,
-                color: AppColors.primarySoft,
-                alignment: Alignment.center,
-                child: Text(
-                  product.emoji,
-                  style: const TextStyle(fontSize: 56),
+            AspectRatio(
+              aspectRatio: 1,
+              child: Hero(
+                tag: 'product-${product.id}',
+                child: Container(
+                  color: AppColors.soft,
+                  child: product.imageAsset.isEmpty
+                      ? Center(
+                          child: Text(
+                            product.emoji,
+                            style: const TextStyle(fontSize: 44),
+                          ),
+                        )
+                      : Image.asset(
+                          product.imageAsset,
+                          fit: BoxFit.cover,
+                          errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
+                              Center(
+                            child: Text(
+                              product.emoji,
+                              style: const TextStyle(fontSize: 44),
+                            ),
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -47,42 +63,33 @@ class ProductCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
-                      fontSize: 14,
+                      fontSize: 13,
+                      height: 1.3,
                     ),
                   ),
+                  const SizedBox(height: 6),
+                  PriceTag(price: product.price, oldPrice: product.oldPrice),
                   const SizedBox(height: 4),
                   Row(
                     children: <Widget>[
+                      const Icon(Icons.star, size: 14, color: AppColors.accent),
+                      const SizedBox(width: 3),
                       Text(
-                        formatPrice(product.price),
+                        '${product.rating}',
                         style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
+                          fontSize: 12,
+                          color: AppColors.muted,
                         ),
                       ),
-                      if (product.hasDiscount) ...<Widget>[
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            formatPrice(product.oldPrice!),
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.textSecondary,
-                              decoration: TextDecoration.lineThrough,
-                            ),
-                          ),
+                      const Spacer(),
+                      Text(
+                        l10n.cart,
+                        style: const TextStyle(
+                          fontSize: 11,
+                          color: AppColors.muted,
                         ),
-                      ],
+                      ),
                     ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    '${l10n.rating} ${product.rating}',
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: AppColors.textSecondary,
-                    ),
                   ),
                 ],
               ),

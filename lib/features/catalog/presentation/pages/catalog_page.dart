@@ -5,17 +5,19 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/error_state.dart';
+import '../../../../core/widgets/loading_skeleton.dart';
 import '../../../../core/widgets/language_toggle_button.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../cart/presentation/cubit/cart_cubit.dart';
-import '../../../cart/presentation/cubit/cart_state.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import '../cubit/catalog_cubit.dart';
 import '../cubit/catalog_state.dart';
+import '../widgets/category_chip.dart';
 import '../widgets/product_card.dart';
 
-/// Entry screen: categories, search and the product grid.
+/// Home tab: search, category row and the product grid.
 class CatalogPage extends StatefulWidget {
   const CatalogPage({super.key});
 
@@ -35,178 +37,161 @@ class _CatalogPageState extends State<CatalogPage> {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
+    final String language = Localizations.localeOf(context).languageCode;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.appTitle),
-        actions: <Widget>[
-          const LanguageToggleButton(),
-          BlocBuilder<CartCubit, CartState>(
-            builder: (BuildContext context, CartState cart) {
-              return Stack(
-                alignment: Alignment.center,
-                children: <Widget>[
-                  IconButton(
-                    tooltip: l10n.cart,
-                    onPressed: () => context.push(AppRoutes.cart),
-                    icon: const Icon(Icons.shopping_bag_outlined),
-                  ),
-                  if (!cart.isEmpty)
-                    Positioned(
-                      top: 6,
-                      right: 6,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 5,
-                          vertical: 1,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.accent,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: Text(
-                          '${cart.itemCount}',
-                          style: const TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                          ),
+    return SafeArea(
+      bottom: false,
+      child: BlocBuilder<CatalogCubit, CatalogState>(
+        builder: (BuildContext context, CatalogState state) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.sm,
+                ),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(
+                      child: Text(
+                        l10n.appTitle,
+                        style: const TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
-                ],
-              );
-            },
-          ),
-          const SizedBox(width: AppSpacing.sm),
-        ],
-      ),
-      body: BlocBuilder<CatalogCubit, CatalogState>(
-        builder: (BuildContext context, CatalogState state) {
-          if (state.status == CatalogStatus.loading) {
-            return Center(child: Text(l10n.loading));
-          }
-          if (state.status == CatalogStatus.error) {
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Text(state.errorMessage ?? l10n.errorGeneric),
-                  const SizedBox(height: AppSpacing.md),
-                  FilledButton(
-                    onPressed: () => context.read<CatalogCubit>().loadCatalog(),
-                    child: Text(l10n.retry),
-                  ),
-                ],
+                    const LanguageToggleButton(),
+                  ],
+                ),
               ),
-            );
-          }
-          return _buildContent(context, state, l10n);
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                child: TextField(
+                  controller: _searchController,
+                  onChanged: context.read<CatalogCubit>().search,
+                  decoration: InputDecoration(
+                    hintText: l10n.search,
+                    prefixIcon: const Icon(Icons.search, color: AppColors.muted),
+                    suffixIcon: state.query.isEmpty
+                        ? null
+                        : IconButton(
+                            icon: const Icon(Icons.close),
+                            onPressed: () {
+                              _searchController.clear();
+                              context.read<CatalogCubit>().search('');
+                            },
+                          ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              SizedBox(
+                height: 40,
+                child: ListView(
+                  scrollDirection: Axis.horizontal,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                  children: <Widget>[
+                    CategoryChip(
+                      label: l10n.all,
+                      icon: Icons.apps,
+                      selected: state.selectedCategoryId == null,
+                      onTap: () =>
+                          context.read<CatalogCubit>().selectCategory(null),
+                    ),
+                    for (final Category category in state.categories)
+                      CategoryChip(
+                        label: category.name(language),
+                        icon: _iconFor(category.id),
+                        selected: state.selectedCategoryId == category.id,
+                        onTap: () => context
+                            .read<CatalogCubit>()
+                            .selectCategory(category.id),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Expanded(child: _body(context, state, l10n, language)),
+            ],
+          );
         },
       ),
     );
   }
 
-  Widget _buildContent(
+  Widget _body(
     BuildContext context,
     CatalogState state,
     AppLocalizations l10n,
+    String language,
   ) {
-    final String language = Localizations.localeOf(context).languageCode;
-    final List<Product> products = state.visibleProducts;
+    if (state.status == CatalogStatus.loading) {
+      return const ProductGridSkeleton();
+    }
+    if (state.status == CatalogStatus.error) {
+      return ErrorState(
+        message: state.errorMessage ?? l10n.errorGeneric,
+        retryLabel: l10n.retry,
+        onRetry: () => context.read<CatalogCubit>().loadCatalog(),
+      );
+    }
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.md,
-            AppSpacing.sm,
-            AppSpacing.md,
-            AppSpacing.sm,
-          ),
-          child: TextField(
-            controller: _searchController,
-            onChanged: context.read<CatalogCubit>().search,
-            decoration: InputDecoration(
-              hintText: l10n.search,
-              prefixIcon: const Icon(Icons.search),
-            ),
-          ),
-        ),
-        SizedBox(
-          height: 44,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            children: <Widget>[
-              _categoryChip(context, l10n, l10n.all, null, state),
-              for (final Category category in state.categories)
-                _categoryChip(
-                  context,
-                  l10n,
-                  category.name(language),
-                  category.id,
-                  state,
-                ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.md,
-            vertical: AppSpacing.sm,
-          ),
-          child: Text(
-            l10n.demoNotice,
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ),
-        Expanded(
-          child: products.isEmpty
-              ? Center(child: Text(l10n.emptyCart))
-              : GridView.builder(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: AppSpacing.md,
-                    crossAxisSpacing: AppSpacing.md,
-                    childAspectRatio: 0.68,
-                  ),
-                  itemCount: products.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    final Product product = products[index];
-                    return ProductCard(
-                      product: product,
-                      onTap: () =>
-                          context.push(AppRoutes.productPath(product.id)),
-                    );
-                  },
-                ),
-        ),
-      ],
+    final List<Product> products = state.visibleProducts;
+    if (products.isEmpty) {
+      return EmptyState(
+        icon: Icons.search_off,
+        title: l10n.searchEmpty,
+        message: l10n.searchEmptyBody,
+        actionLabel: l10n.all,
+        onAction: () {
+          _searchController.clear();
+          context.read<CatalogCubit>().search('');
+          context.read<CatalogCubit>().selectCategory(null);
+        },
+      );
+    }
+
+    return GridView.builder(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.md,
+        0,
+        AppSpacing.md,
+        AppSpacing.lg,
+      ),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        mainAxisSpacing: AppSpacing.md,
+        crossAxisSpacing: AppSpacing.md,
+        childAspectRatio: 0.66,
+      ),
+      itemCount: products.length,
+      itemBuilder: (BuildContext context, int index) {
+        final Product product = products[index];
+        return ProductCard(
+          product: product,
+          onTap: () => context.push(AppRoutes.productPath(product.id)),
+        );
+      },
     );
   }
 
-  Widget _categoryChip(
-    BuildContext context,
-    AppLocalizations l10n,
-    String label,
-    String? categoryId,
-    CatalogState state,
-  ) {
-    final bool selected = state.selectedCategoryId == categoryId;
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-      child: ChoiceChip(
-        label: Text(label),
-        selected: selected,
-        onSelected: (_) =>
-            context.read<CatalogCubit>().selectCategory(categoryId),
-      ),
-    );
+  IconData _iconFor(String categoryId) {
+    switch (categoryId) {
+      case 'electronics':
+        return Icons.devices_other;
+      case 'home':
+        return Icons.chair_outlined;
+      case 'beauty':
+        return Icons.spa_outlined;
+      case 'sports':
+        return Icons.fitness_center;
+      default:
+        return Icons.category_outlined;
+    }
   }
 }
