@@ -20,13 +20,10 @@ class MarketoApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final CatalogRepositoryImpl catalogRepository = CatalogRepositoryImpl(
       demoDataSource: const DemoCatalogDataSource(),
-      remoteDataSource: AppConfig.hasOdoo
-          ? OdooCatalogDataSource(
-              baseUrl: AppConfig.odooBaseUrl,
-              database: AppConfig.odooDatabase,
-              login: AppConfig.odooLogin,
-              password: AppConfig.odooPassword,
-            )
+      // The demo catalog is the default. The Odoo source is behind a flag and
+      // never carries credentials.
+      remoteDataSource: AppConfig.enableOdoo
+          ? const OdooCatalogDataSource(baseUrl: AppConfig.odooBaseUrl)
           : null,
     );
 

@@ -35,7 +35,9 @@ remote failure, which is what makes the app demo-able with no connection.
 Two remote contracts are defined and not yet implemented:
 
 - `OdooCatalogDataSource` for the Marketo Odoo database (products, categories,
-  prices).
+  prices). It is behind `AppConfig.enableOdoo` (off) and holds no credentials.
+  The real connection is added after the demo, over a read path that needs no
+  stored credentials; nothing about the backend lives in the repository.
 - `CourseApiCatalogDataSource` for the training-content catalog.
 
 Both return the same entities, so enabling either one changes no UI code.

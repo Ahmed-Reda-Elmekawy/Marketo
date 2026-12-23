@@ -1,23 +1,12 @@
-/// Build-time configuration.
+/// Build-time switches.
 ///
-/// Nothing secret is committed: the values are passed at build time, for
-/// example
-/// `flutter run --dart-define=ODOO_BASE_URL=https://marketo.odoo.com ...`.
-/// With no values the app runs on the bundled demo catalog.
+/// No credentials live here: the app ships with the bundled demo catalog and
+/// the Odoo source stays behind a flag until the real, secret-free read path
+/// is added after the demo.
 abstract final class AppConfig {
-  static const String odooBaseUrl =
-      String.fromEnvironment('ODOO_BASE_URL', defaultValue: '');
-  static const String odooDatabase =
-      String.fromEnvironment('ODOO_DB', defaultValue: '');
-  static const String odooLogin =
-      String.fromEnvironment('ODOO_LOGIN', defaultValue: '');
-  static const String odooPassword =
-      String.fromEnvironment('ODOO_PASSWORD', defaultValue: '');
+  /// Flip on only with a source that needs no credentials.
+  static const bool enableOdoo = false;
 
-  /// True when an Odoo backend is configured for this build.
-  static bool get hasOdoo =>
-      odooBaseUrl.isNotEmpty &&
-      odooDatabase.isNotEmpty &&
-      odooLogin.isNotEmpty &&
-      odooPassword.isNotEmpty;
+  /// Base URL of the Marketo Odoo instance. Not a secret.
+  static const String odooBaseUrl = '';
 }
