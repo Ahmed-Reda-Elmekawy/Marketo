@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Brand palette: one dark ink, one warm accent, one light background.
 abstract final class AppColors {
