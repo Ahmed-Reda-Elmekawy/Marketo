@@ -84,7 +84,8 @@ class AppLocalizations {
   String get freeShippingNote => text('freeShippingNote');
   String get clearCart => text('clearCart');
   String get loading => text('loading');
-
+  String get noProductsTitle => text('noProductsTitle');
+  String get noProductsBody => text('noProductsBody');
 
   static const Map<String, Map<String, String>> _values =
       <String, Map<String, String>>{
@@ -142,6 +143,8 @@ class AppLocalizations {
       'comingSoonBody': 'Sign in, saved addresses and order tracking arrive in the next stage.',
       'freeShippingNote': 'Free delivery on orders over 1,500 EGP',
       'clearCart': 'Clear cart',
+      'noProductsTitle': 'No products found',
+      'noProductsBody': 'Try another category or search term.',
     },
     'ar': <String, String>{
       'appTitle': 'ماركتو',
@@ -196,6 +199,8 @@ class AppLocalizations {
       'comingSoonBody': 'تسجيل الدخول والعناوين المحفوظة وتتبع الأوردر في المرحلة الجاية.',
       'freeShippingNote': 'توصيل مجاني للأوردرات فوق 1500 جنيه',
       'clearCart': 'تفريغ السلة',
+      'noProductsTitle': 'مفيش منتجات مطابقة',
+      'noProductsBody': 'جرّب قسم تاني أو كلمة بحث مختلفة.',
     },
   };
 }
