@@ -363,4 +363,11 @@ One row per text node in the 31 frames, both languages, keyed for the code lane.
 
 - This table is the only source for screen copy. No string is written, translated or reworded from anywhere else, and a key that is missing is a question, not a guess.
 - The `promise` flag marks a commercial promise. A flagged string is not reworded, shortened or made more specific without checking that the store actually offers it. The confirmed promises are cash on delivery, a 14-day return window, free shipping over 1,000 EGP, and standard delivery in 3 to 5 business days.
-- Product names are the catalogue's, not a translation. The Arabic and the English of one product are the same catalogue name, so they cannot describe different products. One frame still carries two different names for the same 250 EGP item, "ساعة بلوتوث مغناطيسية" in Arabic against "Magnetic Bluetooth earphones" in English. The rows here already carry the catalogue name in both languages (`home.16`, `cart.03`, `favourites.06`: سماعة بلوتوث مغناطيسية / Magnetic Bluetooth earphones), so the frame is what changes at the next re-render. Open with the design lane before touching the table.
+- Product names are the catalogue's, not a translation. The Arabic and the English of one product are the same catalogue name, so they cannot describe different products.
+
+### Provisional, to be removed once the corrected table and frames arrive
+
+These two notes sit outside the table on purpose. They are not part of the copy.
+
+- The frame and the table disagree on the 250 EGP product: this table carries "سماعة بلوتوث مغناطيسية" (`home.16`, `cart.03`, `favourites.06`) and the frame renders "ساعة بلوتوث مغناطيسية". The table is the source, so the frame is the defect. The frames are being re-rendered from this table, not the other way round; never copy a name from a frame.
+- `verify-email.01` "تأكيد الإيميل" and `verify-phone.01` "تأكيد الموبايل" break the copy rule in `AGENTS.md` section 8. They become "تأكيد البريد الإلكتروني" and "تأكيد الهاتف". The design lane is fixing them in this table; until the corrected table lands, the code lane does not build either label.
