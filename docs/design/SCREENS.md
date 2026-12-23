@@ -1,8 +1,7 @@
 # Marketo — screen build spec
 
 Written from the 31 rendered frames (Arabic `ar_01..31.png`, English `en_01..31.png`,
-1170 × 2532 px) and from `UI_SPEC.md`, `DELTA.md` and `docs/design/ARABIC_STRINGS.md` in the design
-folder.
+1170 × 2532 px) and from `UI_SPEC.md`, `DELTA.md` and `STRINGS.md` in the design folder.
 Build order below is the order the app should be built in, not the frame order; the frame
 number is given so a screen can be found in the set. Where a frame and the spec disagree,
 the disagreement is listed under that screen's open questions rather than resolved here.
@@ -21,8 +20,8 @@ the disagreement is listed under that screen's open questions rather than resolv
   Active tab is the accent colour, inactive `#94A3B8`.
 - Type: Cairo. H1 30/900 · H2 22/800 · H3 18/700 · Body 15/500 · Small 13/600 · Caption 11/600.
 - Colour roles: ink `#0F172A`, accent `#FF6B35`, background `#F8FAFC`, border `#E2E8F0`,
-  muted `#64748B`, success `#16A34A`, error `#DC2626`. Dark values live in `DARK_TOKENS.md`,
-  the single source for them, but dark mode is not built; every screen ships light-only today.
+  muted `#64748B`, success `#16A34A`, error `#DC2626`. Dark values exist in `UI_SPEC.md` §17
+  but dark mode is not built; every screen ships light-only today.
 - Prices always come from one function: `base = cost + 80`, `list = ceil5(base × 1.25)`,
   `final = ceil5(list × 0.9)`. The badge reads `10%`, always LTR, never `%10`, and the struck
   price is shown beside the final price wherever the badge appears.
@@ -196,46 +195,40 @@ one line in English at 12 pt; keep it one line and let it wrap to two rather tha
 
 ## 6. تسجيل الدخول / Sign in — frame 06
 
-**Purpose.** Identify the shopper by email or phone number and a password, or let them continue
-as a guest.
+**Purpose.** Identify the shopper by phone number, or let them continue as a guest.
 
 **Entry and exit.** Reached from onboarding («تخطي» or «ابدأ التسوق») and from the account
-screen's sign-out. «تسجيل الدخول» goes to Home; signing in never passes through a code screen.
-«الدخول كزائر» goes to Home without an account. Back gesture returns to onboarding.
+screen's sign-out. «إرسال الكود» goes to the verification code screen. «الدخول كزائر» goes to
+Home without an account. Back gesture returns to onboarding.
 
 **Layout, top to bottom.** Status bar 44. Header 56 with a 40 pt back button and «تخطي» at the
 left. Heading «أهلاً بك في Marketo» 25/900. Sub-line 12.5/600 muted, 8 pt under. Label
-«البريد الإلكتروني أو رقم الهاتف» 11.5/700, then a 56 pt field with a 1.5 pt accent border
-holding either an email address or the country block (+20 with the flag icon), a 1 pt divider
-and the number in LTR at 15/700. A password field of the same 56 pt, 12 pt under, with a
-show/hide control. A 10.5 pt helper line under it. Primary button «تسجيل الدخول» 56 pt, 18 pt
-under.
+«رقم الهاتف» 11.5/700, then a 56 pt field with a 1.5 pt accent border, the country block
+(+20 with the flag icon) on one side, a 1 pt divider, and the number in LTR at 15/700.
+A 10.5 pt helper line under it. Primary button «إرسال الكود» 56 pt, 18 pt under.
 An «أو» divider, then the secondary button «الدخول كزائر» 56 pt. A guest line with a
 13 pt person icon. Footer: terms line 10.5/600 in `#94A3B8`, 18 pt above the bottom.
 
 **Interactive elements.** Back (returns to onboarding), «تخطي» (same as guest), the country
-block (opens a country picker — not designed), the identifier field (text keyboard for an email,
-numeric with `+20` fixed for a phone), the password field and its show/hide control, «تسجيل
-الدخول» (enabled once the identifier is valid and the password is not empty), «الدخول كزائر», the
-terms line
+block (opens a country picker — not designed), the number field (numeric keyboard, `+20`
+fixed), «إرسال الكود» (enabled once the number has 10 digits), «الدخول كزائر», the terms line
 (opens the terms sheet — not designed).
 
-**Data.** The email address, or the country dial code and the phone number the user types, plus
-the password. No account record is read on this screen; the credentials are only sent to the auth
-service when «تسجيل الدخول» is pressed. The auth service is not part of this repo (open question).
+**Data.** Country dial code and the phone number the user types. No account record is read
+on this screen; the number is only sent to the auth service when «إرسال الكود» is pressed.
+The auth service is not part of this repo (open question).
 
-**States.** Default. Field focus (1.5 pt accent border, as drawn). Invalid identifier: the field
-turns to the error border and a one-line banner appears under it. Signing in: the button shows a
-spinner and is disabled. Sign-in failed: error banner with a retry line. No empty state.
+**States.** Default. Field focus (1.5 pt accent border, as drawn). Invalid number: the field
+turns to the error border and a one-line banner appears under it. Sending: the button shows
+a spinner and is disabled. Send failed: error banner with a retry line. No empty state.
 
-**Arabic and English notes.** The identifier field and the `+20` block stay LTR in both
-languages; only the label and the helper line mirror. The terms line is the longest string on the
-screen and must wrap to two lines in Arabic without pushing the button up.
+**Arabic and English notes.** The number field and the `+20` block stay LTR in both languages;
+only the label and the helper line mirror. The terms line is the longest string on the screen
+and must wrap to two lines in Arabic without pushing the button up.
 
-**Open questions.** Settled: sign-in is an email or a phone number plus a password, and no code
-step sits inside it. The frame still draws the older phone-plus-code version, so it needs
-re-rendering to this screen. Unresolved: whether a shopper who chose guest is offered sign-in at
-checkout (nothing in the frames shows it).
+**Open questions.** There is no password sign-in anywhere in the design: sign-in is phone plus
+code, and passwords exist only in the reset flow. Confirm that is intended. Also unresolved:
+whether a shopper who chose guest is offered sign-in at checkout (nothing in the frames shows it).
 
 **Strings.** `sign-in.01`–`sign-in.10`.
 ---
@@ -284,28 +277,25 @@ create an account is a legal question, not a design one.
 
 ## 8. كود التحقق / Verification code — frame 07
 
-**Purpose.** Prove that a phone number or an email address belongs to the shopper. It belongs to
-registration and to adding a phone or an email, never to signing in.
+**Purpose.** Enter the short code sent to the phone number, to finish signing in.
 
-**Entry and exit.** Reached from Create account (7) when the phone or the email is added, and from
-the account screen when a phone number or an email is added to an existing account. Never reached
-from Sign in (6). «تأكيد» goes to Home, or back to the account screen when the code was sent from
-there. Back gesture returns to the screen that sent the code, with the number or address kept.
-«تغيير» beside it returns to that screen, with the value editable.
+**Entry and exit.** Reached from Sign in (6) after «إرسال الكود» — not from Create account.
+«تأكيد» goes to Home. Back gesture returns to Sign in with the number kept. «تغيير» beside the
+number also returns to Sign in, with the number editable.
 
 **Layout, top to bottom.** Status bar 44. Header 56 with a back button only. Heading
-«أدخل كود التحقق» 24/900, sub-line 12.5/600, then the number or the address in LTR 13.5/800
-with «تغيير» in accent 11.5/700. Six code boxes 24 pt below: 58 × 64 pt, radius 14 pt, 10 pt
-apart, the active box carrying a 1.5 pt accent border. Resend line 16 pt under: «إعادة إرسال
-الكود بعد 0:42». Primary button «تأكيد» 56 pt, 24 pt under. Info banner 14 pt under: 28 pt accent tile and
+«أدخل كود التحقق» 24/900, sub-line 12.5/600, then the number in LTR 13.5/800 with «تغيير» in
+accent 11.5/700. Four code boxes 24 pt below: 58 × 64 pt, radius 14 pt, 10 pt apart, the
+active box carrying a 1.5 pt accent border. Resend line 16 pt under: «إعادة إرسال الكود بعد
+0:42». Primary button «تأكيد» 56 pt, 24 pt under. Info banner 14 pt under: 28 pt accent tile and
 one sentence at 11/600 on `#FFF1EA` with a `#FFD8C7` border.
 
-**Interactive elements.** Back, «تغيير», the six code boxes (auto-advance, paste fills all six,
-backspace clears one), the resend line (countdown that becomes a tappable «أعد إرسال الكود» at
-zero), «تأكيد» (enabled at six digits).
+**Interactive elements.** Back, «تغيير», the four code boxes (auto-advance, paste fills all
+four, backspace clears one), the resend line (countdown that becomes a tappable
+«أعد إرسال الكود» at zero), «تأكيد» (enabled at four digits).
 
-**Data.** The phone number or the email address from the screen that sent the code, and the code
-the user types. The code is issued by the auth service, which is not in this repo (open question).
+**Data.** The phone number from the previous screen and the code the user types. The code is
+issued by the auth service, which is not in this repo (open question).
 
 **States.** Default. Submitting: spinner on «تأكيد». Wrong code: boxes to the error border and
 the "wrong code" banner above the button. Expired code: same slot, different sentence. Too many
@@ -315,9 +305,8 @@ countdown is replaced by a tappable link. Offline: error state with a retry line
 **Arabic and English notes.** Boxes and digits are LTR and Latin in both languages. Numerals are
 Latin everywhere in the app; Arabic-Indic numerals are not used.
 
-**Open questions.** Settled: every verification code is 6 digits, in every channel, so one
-component serves sign-up and every later add. The frame still draws four boxes, so it needs
-re-rendering to six.
+**Open questions.** This screen takes 4 digits while email and phone verification take 6.
+Confirm the code length per channel; if it is one code everywhere, one component serves all three.
 
 **Strings.** `verification-code.01`–`verification-code.06`.
 
@@ -530,8 +519,8 @@ circle with a 34 pt check, heading «تم تغيير كلمة المرور» 21/
 
 **Arabic and English notes.** Same double-language pattern as screen 12.
 
-**Open questions.** None on this point: sign-in is an email or a phone number plus a password
-(screen 6), so the body's promise to sign in with the new password is correct.
+**Open questions.** The body says the shopper can now sign in with the new password, but sign-in
+in this design is by phone code — align the copy with screen 6, or add the password sign-in route.
 
 **Strings.** `password-changed.01`–`password-changed.03`.
 ---
@@ -565,8 +554,7 @@ icons; search field and its filter icon; banner pill; category chips (filter the
 stepper); tab bar.
 
 **Data.** Product feed (name, SKU, thumbnail, category, cost) from the catalogue; price from the
-pricing rule; rating and review count are design data, and the catalogue has no source for them
-(it carries name, category, photo and cost only).
+pricing rule; rating and review count are design data with no catalogue source (`UI_SPEC.md` §18).
 Address line: the shopper's default address or a prompt to set one. Cart badge count. Catalogue
 rows are in `products.py` and `marketo_catalog_full-*.json`; the live feed endpoint is not in this
 repo (open question).
@@ -648,9 +636,9 @@ swatches, the first ringed in accent. Merchandising card 12 pt padding with two 
 four category chips, five size boxes, six swatches, two toggles, the apply button.
 
 **Data.** Filter facets and values, plus the result count on the button. Facets come from the
-catalogue's category data; size and colour have no catalogue source (the catalogue carries name,
-category, photo and cost only), so they are design facets until it does. The count comes from the
-listing query, which is not in this repo.
+catalogue's category data; size and colour have no catalogue source (`UI_SPEC.md` §18) and are
+design facets until the catalogue carries them. The count comes from the listing query, which is
+not in this repo.
 
 **States.** Default (three filters applied, as drawn). None applied: the applied block collapses
 and the header count disappears. Count loading: the button shows a spinner and keeps its width.
@@ -695,8 +683,8 @@ chips, quantity stepper, «أضف إلى السلة».
 
 **Data.** Name, SKU, category, photo(s), description, bullets, colours, attributes, stock, price
 from the rule, rating from the design hash. The catalogue has name, category, photo and cost;
-colours, attributes and bullets have no catalogue source (the catalogue carries name, category,
-photo and cost only) and appear only when present.
+colours, attributes and bullets have no catalogue source and appear only when present
+(`UI_SPEC.md` §18).
 
 **States.** Default (drawn: a product with colours, chips and bullets). Loading: gallery skeleton
 then text skeleton lines. Error: `ErrorState` over the sheet with retry. Out of stock: the sticky
@@ -756,8 +744,10 @@ above the summary stating the new price.
 formatter; the number is LTR inside an RTL sentence. The ETA line is the longest string in the
 sticky area and is one line in both languages at 11.5 pt.
 
-**Open questions.** The strip is drawn full at a 1,615 subtotal; define the partial state for a
-smaller cart: copy, bar fill and the amount left.
+**Open questions.** (a) `UI_SPEC.md` §4 says express delivery is a checkout-only option at
++25 EGP, but neither the cart nor the built checkout offers a choice. Confirm whether express
+exists. (b) The strip is drawn full at a 1,615 subtotal; define the partial state for a smaller
+cart: copy, bar fill and the amount left.
 
 **Strings.** `cart.01`–`cart.17`, and `cart-empty.01`–`cart-empty.08` for the empty state.
 
@@ -800,10 +790,10 @@ on delivery: no fee added, button label unchanged.
 **Arabic and English notes.** The card mask and expiry are LTR. The step indicator mirrors its
 order in English while the digits stay LTR. The address is the longest text and clamps to two lines.
 
-**Open questions.** The delivery row states «25 جنيه، مجاني فوق 1,000 جنيه» and then «مجاني» in
-green; the settled rule is 25 EGP and free above 1,000 EGP in one line, so the frame shows one rule,
-never a fee line and a free line at once. Whether a guest can check out without an account is not
-shown; no sign-in gate appears anywhere in cart or checkout.
+**Open questions.** (a) The delivery row states «25 جنيه، مجاني فوق 1,000 جنيه» and then «مجاني» in
+green — the paid rule and the free rule in one row; simplify to one. (b) Express delivery (+25) is
+described in `UI_SPEC.md` §4 but is not on the frame. (c) Whether a guest can check out without an
+account is not shown; no sign-in gate appears anywhere in cart or checkout.
 
 **Strings.** `checkout.01`–`checkout.21`.
 
@@ -814,7 +804,7 @@ shown; no sign-in gate appears anywhere in cart or checkout.
 **Purpose.** Confirm the order went through and say what happens next.
 
 **Entry and exit.** Reached from Checkout (21) after a successful order. «تتبع الطلب» goes to order
-tracking (not designed). «متابعة التسوق» goes to Home. Back gesture goes to Home, not back to
+tracking (screen 28). «متابعة التسوق» goes to Home. Back gesture goes to Home, not back to
 checkout, because the cart is now empty.
 
 **Layout, top to bottom.** Status bar 44. No header. Content, 8 pt top and 20 pt side padding,
@@ -840,8 +830,8 @@ the ETA card is hidden and the summary moves up. Cash on delivery: the payment r
 **Arabic and English notes.** The order number is LTR in both. The body wraps to two lines in
 Arabic and fits one in English, so it must not be fixed-height.
 
-**Open questions.** (a) «تتبع الطلب» has no destination screen. (b) Nothing lets the shopper see the
-order again after leaving, and the account screen's «طلباتي» row has no screen either.
+**Open questions.** (a) Tracking now has a screen (28) but no status source behind it yet. (b) The
+order can be reached again only through My orders (27), which needs the same order service.
 
 **Strings.** `success.01`–`success.18`.
 ---
@@ -896,11 +886,11 @@ described below). «عناوين التوصيل» leads to the address list and 
 Profile card 14 pt padding, radius 16 pt: a 56 pt avatar with a 22 pt ink camera badge (white 2 pt
 ring) at the bottom-left, name 14/800, email 11/600 muted 2 pt under, and a «تعديل» pill at the
 trailing edge (11/700 accent, `#FFF1EA` fill, `#FFD8C7` border, 999 radius). Stats card 12 pt vertical
-padding: three equal columns — «12 طلب», «3 عناوين», «8 مفضلة» — each number 15/800 with a 10.5/600
+padding: three equal columns — «12 طلبات», «3 عناوين», «8 مفضلة» — each number 15/800 with a 10.5/600
 muted label, 1 pt dividers between. Menu card, radius 16 pt, seven rows at 50 pt each with a 1 pt
-`#F1F5F9` divider: طلباتي، عناوين التوصيل، المفضلة، طرق الدفع، الإشعارات، الإعدادات، المساعدة
-والدعم — each with a 30 pt icon tile (radius 9 pt, `#F1F5F9`), the label 12.5/600 and a 15 pt
-chevron. Sign-out card 46 pt high, «تسجيل الخروج» 12.5/700 in red with a 17 pt icon. Tab bar 92 pt
+`#F1F5F9` divider: طلباتي، عناوين التوصيل، المفضلة، الإشعارات، اللغة (its value «العربية» / «English»
+at the trailing edge), الإعدادات، المساعدة والدعم — each with a 30 pt icon tile (radius 9 pt,
+`#F1F5F9`), the label 12.5/600 and a 15 pt chevron. Sign-out card 46 pt high, «تسجيل الخروج» 12.5/700 in red with a 17 pt icon. Tab bar 92 pt
 with حسابي active.
 
 **Interactive elements.** Settings icon, avatar and camera badge (photo sheet), «تعديل» (profile
@@ -918,9 +908,10 @@ default person icon on `#FFF1EA`, both 56 pt.
 languages. Chevrons mirror. The sign-out row is the only red text on the screen.
 
 **Open questions.** (a) The frame shows a placeholder address «ahmed.mekawy@mail.com» and counts
-12 / 3 / 8 with no source; replace with real data before build. (b) «طلباتي», «طرق الدفع»،
-«الإشعارات»، «الإعدادات» and «المساعدة والدعم» have no screens. (c) The language switch is meant to
-live here (`UI_SPEC.md` §12) but there is no row for it.
+12 / 3 / 8 with no source; replace with real data before build. (b) «طرق الدفع» was removed from this screen:
+with cash on delivery as the only method there is nothing behind it. (c) The rows that open the
+screens with no frame now have destinations: طلباتي 27, الإشعارات 29, الإعدادات 31, المساعدة والدعم 30,
+and اللغة opens the language sheet 32.
 
 **Strings.** `my-account.01`–`my-account.17`, and `profile-photo.01`–`profile-photo.27` for the photo
 sheet described below.
@@ -1043,8 +1034,7 @@ and the error state. Both exist as components in the design system.
 
 ## Where the frames and the written spec disagree
 
-Listed once here because each affects more than one screen. Where `main` has settled the rule, the
-rule is written below; the rest are open questions, not decisions:
+Listed once here because each affects more than one screen. These are open questions, not decisions:
 
 1. **Frame numbering.** `UI_SPEC.md` §5 still lists the first 26-frame batch (3-slide onboarding, a
    phone-only login without the verification screens, different numbering); §15 lists the current 31.
@@ -1053,24 +1043,351 @@ rule is written below; the rest are open questions, not decisions:
    is 56 pt. Pick one and apply it everywhere.
 3. **Sheet radius.** `DELTA.md` §1 says 24 pt; the profile-photo sheet and the onboarding art panels
    are built at 22 pt.
-4. **Delivery money.** Settled: standard delivery is 25 EGP and free above 1,000 EGP, stated in one
-   line on the screen. The product page's fee sentence and the «مجاني» beside it on checkout are that
-   same rule, so a screen shows one line and never a fee line and a free line at the same time.
-5. **Verification codes.** Settled: every verification code is 6 digits. Sign-in is an email or a
-   phone number plus a password; a code is sent once, when a phone number or an email is added, to
-   prove it belongs to that person, and it is never part of signing in.
-6. **Error copy.** The `ErrorState` component's line is Egyptian colloquial («اتأكد من اتصالك
+4. **Delivery money.** Onboarding and cart say delivery is free above 1,000 EGP; the product page
+   states a 25 EGP fee with the same threshold; checkout shows both the fee sentence and «مجاني» in
+   one row. One rule has to win, in one component.
+5. **Express delivery.** `UI_SPEC.md` §4 describes an optional +25 EGP express choice at checkout; no
+   frame shows it.
+6. **Verification codes.** Sign-in uses 4 digits; email and phone verification use 6. Confirm the rule
+   per channel.
+7. **Password.** Passwords exist only in the reset flow; there is no password sign-in, yet the
+   password-changed screen tells the shopper to sign in with the new password.
+8. **Error copy.** The `ErrorState` component's line is Egyptian colloquial («اتأكد من اتصالك
    بالإنترنت وأعد المحاولة.»), which breaks the Fusha rule in `UI_SPEC.md` §12 and needs a rewrite
    before the component ships.
-7. **Dark mode.** `DARK_TOKENS.md` is the single source for the palette, no screen is built in dark,
-   and `UI_SPEC.md` §11 says no screen may ship light-only — the two statements cannot both stand.
-8. **Figma status.** The Figma file holds the seven-screen import from 10:11 today and none of the
+9. **Dark mode.** `UI_SPEC.md` §17 has the palette, no screen is built in dark, and §11 says no screen
+   may ship light-only — the two statements cannot both stand.
+10. **Figma status.** The Figma file holds the seven-screen import from 10:11 today and none of the
     corrections since. This document describes the PNG set, not that file.
 
 ## String keys
 
-Every screen's strings are in `docs/design/ARABIC_STRINGS.md`, keyed by screen slug and numbered in
-reading order; the key range for each screen is given under that screen above. The table holds
-Arabic and English side by side, with a `promise` flag on the commercial promises that must stay
-visible on the screen that makes them: the 10% offer, free shipping above 1,000 EGP, a 14-day return
-window, and cash on delivery. Numerals are Latin throughout, in both languages.
+Every screen's strings are in `STRINGS.md`, keyed by screen slug and numbered in reading order; the
+key range for each screen is given under that screen above. The table holds Arabic and English side
+by side, with a `promise` flag on the commercial promises (the 10% offer, free shipping above 1,000,
+14-day returns) that must stay visible on the screen that makes them. Numerals are Latin throughout,
+in both languages.
+
+---
+
+# Screens with no frame — specified in words only
+
+The seven screens below have no frame in the 31-frame set and no PNG. They are written down so the
+local agent can build them, and they are drawn from the components that already exist: the card, the
+row, the chip, the banner, the empty state, the primary and secondary buttons, the top bar and the tab
+bar. **These seven are the screens built from words alone: where a comparable screen has a frame, the
+look must follow the closest framed screen named at the end of each section, and where the app has no
+data for something, that is an open question, not an invented source.** Their string keys are proposed
+here and are not yet in `STRINGS.md`.
+
+## 27. طلباتي / My orders — no frame
+
+**Purpose.** List the shopper's orders newest first, with the status and the total, and open one.
+
+**Entry and exit.** Reached from the account screen's «طلباتي» row (24). A card opens Order tracking
+(28). Back gesture returns to the account screen. After a successful order the shopper reaches this
+screen only by going back to the account first; the design does not push them here.
+
+**Layout, top to bottom.** Status bar 44. Top bar 56: back button and «طلباتي» 18/700. List, 20 pt
+margins, 12 pt gaps: each order card radius 16 pt, 12 pt padding — first row the order number in LTR
+12/800 and, at the trailing edge, a status pill 24 pt high, radius 999, 10.5/800 in the tone that
+matches the status (success tint for delivered, accent tint for in transit, muted for cancelled);
+second row the date 10.5/600 muted; third row up to three 40 pt item thumbnails 6 pt apart with a
+«+2» chip when there are more; fourth row the total 13/800 with a 15 pt chevron. No tab bar; this is a
+pushed screen. Empty state: the shared empty pattern — 104 pt circle on `#FFF1EA` with a box icon,
+«لا توجد طلبات بعد» 19/800, one line of body, a 56 pt «تسوق الآن» button to Home.
+
+**Interactive elements.** Back, each order card, the empty-state button, pull to refresh.
+
+**Data.** Order number, date, status, total, item count and item thumbnails. Thumbnails and totals
+resolve from the same catalogue and pricing source as the cart. The order list itself needs an order
+service, and this repo has none (open question).
+
+**States.** Default. Loading: three skeleton cards at 132 pt each. Empty (above). Error: `ErrorState`
+in the list area with a retry button. Partial: cards render as pages arrive, newest first, with a
+spinner row at the bottom while more load.
+
+**Arabic and English notes.** Order numbers stay LTR. Status names are short in both languages
+(«قيد التحضير» / "Preparing", «في الطريق» / "On the way", «تم التسليم» / "Delivered", «ملغي» /
+"Cancelled"). Dates follow the locale. The status pill must not push the order number off the row when
+the English status word is long.
+
+**Closest existing screen.** Favourites (23): the same card list, the same header and the same empty
+state.
+
+**Open questions.** (a) No order service is named anywhere in this repo, so the list, its statuses and
+its paging are unspecified. (b) The status vocabulary is undefined; the four words above are a
+proposal. (c) Whether a cancelled or returned order stays in the list is undecided.
+
+**Proposed strings.** `my-orders.01`–`my-orders.14`.
+
+---
+
+## 28. تتبع الطلب / Order tracking — no frame
+
+**Purpose.** Show one order's progress and what is in it, so the shopper does not have to ask.
+
+**Entry and exit.** Reached from an order card in My orders (27) and from «تتبع الطلب» on Success (23).
+Back gesture returns to where it was opened from. Nothing here closes the order; cancelling is not
+designed.
+
+**Layout, top to bottom.** Status bar 44. Top bar 56: back button, «تتبع الطلب» 18/700, and the order
+number in LTR 11.5/700 muted at the trailing edge. Body, 20 pt margins, 12 pt gaps: a status card,
+radius 16 pt, 14 pt padding, holding a four-step vertical timeline — each step a 20 pt circle (accent
+filled for done, `#E2E8F0` outlined for pending, 1 pt connector between), the step name 12.5/700 and a
+timestamp 10.5/600 muted under it: تم تأكيد الطلب · قيد التحضير · في الطريق · تم التسليم; an ETA card
+(36 pt truck tile, «التوصيل المتوقع» 10.5/600, the date 12.5/700), the same component as Success; an
+items card listing the order's lines as the cart shows them (64 pt thumbnail, name 12.5/700 two lines,
+variant 10.5/600 muted, «× 1» and the line price 13/800) with no stepper and no trash; an address card
+built like checkout's; a money card with the four rows and the total from the order, not recomputed;
+and a support row «تحتاج مساعدة في الطلب؟» 12/700 with «المساعدة والدعم» 11.5/800 accent opening
+screen 30.
+
+**Interactive elements.** Back, the support row. Nothing else is tappable: the timeline is read-only
+and the items are not links in the design.
+
+**Data.** Status history, ETA, lines, address, payment method and totals. All of it is the order
+record; the totals must come from the order and never be recalculated, or a later price change would
+rewrite history. Courier-level tracking needs a courier integration (open question).
+
+**Status values, and where they come from.** Five values, and only five, appear on this screen:
+`confirmed` («تم تأكيد الطلب» / Order confirmed), `preparing` («قيد التحضير» / Preparing), `on_the_way`
+(«في الطريق» / On the way), `delivered` («تم التسليم» / Delivered), and `cancelled` («ملغي» /
+Cancelled), which replaces the timeline instead of sitting on it. Each carries the timestamp at which
+the order entered it, and the timeline fills every step up to the current one. **The app has no source
+for order status today.** These five values are the design's proposal for the backend contract, not a
+reading of an existing service: the order service that would return them is not in this repo, so the
+vocabulary, the transition order, and whether a courier adds finer steps are all open questions until
+that service exists.
+
+**States.** Default. Loading: skeleton status card and skeleton item rows. Error: `ErrorState` in place
+of the timeline with a retry, the items still shown if cached. Delivered: last step filled, the ETA
+card replaced by «تم التسليم في» with the date. Cancelled: the timeline replaced by a single cancelled
+banner in the error tone, the money card kept.
+
+**Arabic and English notes.** Order numbers, quantities and prices stay LTR. The timeline connectors
+mirror in English while the step order does not. Step names fit one line at 12.5 pt in both languages;
+«قيد التحضير» is the longest in Arabic.
+
+**Closest existing screen.** Checkout (21) for the cards and the money block, Success (23) for the ETA
+card, Cart (20) for the item rows.
+
+**Open questions.** (a) The order service is missing, so the five status values above are a proposal to
+be confirmed with the backend, not a description of it. (b) Whether the shopper can cancel or return
+from here is undecided and there is no control for it. (c) Courier tracking is not in the design; it
+needs a courier integration first.
+
+**Proposed strings.** `order-tracking.01`–`order-tracking.16`.
+
+---
+
+## 29. الإشعارات / Notifications — no frame
+
+**Purpose.** Show order updates and offers in one list, with what is unread marked.
+
+**Entry and exit.** Reached from the bell icon in the Home header (16), which carries a dot while
+anything is unread, and from the account screen's «الإشعارات» row (24). Tapping an item opens what it is
+about: an order goes to 28, an offer to the product or listing. Back gesture returns to where it was
+opened from.
+
+**Layout, top to bottom.** Status bar 44. Top bar 56: back button, «الإشعارات» 18/700, and «تعليم الكل
+كمقروء» 11.5/800 accent at the trailing edge. List, 20 pt margins, 10 pt gaps: each row a card at
+72 pt minimum, radius 16 pt, 12 pt padding — a 34 pt icon tile (accent tint for orders, ink tint for
+account, accent for offers), the title 12.5/700 on one line, the body 11/600 muted clamped to two
+lines, the time 10/600 in `#94A3B8`, and an 8 pt accent dot at the trailing edge when unread. Unread
+rows are white cards; read rows drop to the background colour with a 1 pt border. Empty state: 104 pt
+circle with a bell icon, «لا توجد إشعارات» 19/800, one line, no button.
+
+**Interactive elements.** Back, «تعليم الكل كمقروء», each row, and swipe-to-delete if the platform
+supports it (not in the design).
+
+**Data.** Notification list: type, title, body, timestamp, read state and the target it opens. Needs a
+notification service, and nothing in this repo provides one (open question). The bell dot on Home reads
+the unread count from the same source.
+
+**States.** Default. Loading: skeleton rows. Empty (above). Error: `ErrorState` with retry. Partial:
+rows render as pages arrive. Unread versus read is a row state, not a separate screen.
+
+**Arabic and English notes.** Times are relative («قبل 5 دقائق» / "5 minutes ago") up to a day, then a
+date; both need the locale. Bodies come from the service and may be long: two lines, ellipsis.
+
+**Closest existing screen.** The account screen's menu card (24) for the row rhythm, and the message
+states sheet (16) for the icon-tile plus text pattern.
+
+**Open questions.** (a) No notification service exists in this repo. (b) Whether notifications are
+in-app only or also push, and what each type may send, is undecided. (c) How long a notification stays
+in the list is undecided.
+
+**Proposed strings.** `notifications.01`–`notifications.10`.
+
+---
+
+## 30. المساعدة والدعم / Help and support — no frame
+
+**Purpose.** Answer the questions a shopper has before they need a person.
+
+**Entry and exit.** Reached from the account screen's «المساعدة والدعم» row (24) and from the support
+row on Order tracking (28). A contact row opens the dialler, WhatsApp or the mail composer. Back
+gesture returns to where it was opened from.
+
+**Layout, top to bottom.** Status bar 44. Top bar 56: back button and «المساعدة والدعم» 18/700. Search
+field 48 pt, 20 pt margins, «ابحث في الأسئلة الشائعة». Section header «الأسئلة الشائعة» 16/700 16 pt
+under. Question list, 20 pt margins, radius 16 pt card, rows 52 pt with a 1 pt divider: the question
+12.5/700 and a chevron that rotates when the answer opens; the answer 11.5/600 muted, line height 1.9,
+10 pt under the question on a `#F8FAFC` strip. Then «تواصل معنا» 16/700 and three rows in one card:
+«واتساب» / «اتصل بنا» / «البريد الإلكتروني», each 52 pt with a 34 pt icon tile, the label 12.5/700 and
+the destination in LTR 11/600 muted. Last, the working hours 10.5/600 muted.
+
+**Interactive elements.** Back, search field, each question row (expands in place, one open at a time),
+each contact row.
+
+**Data.** The FAQ is static content bundled in the app, so no service is needed. Contact details (phone,
+WhatsApp number, support email) belong to the store's settings, not to the app (open question).
+
+**States.** Default. Search with no match: one line and a «امسح البحث» pill, the same pattern as the
+search no-results frame (31). Loading and error do not apply while the content is bundled; if the FAQ is
+served remotely later, a skeleton list and `ErrorState` are needed.
+
+**Arabic and English notes.** Each language carries its own FAQ text; the questions answer the same
+thing but are not word-for-word translations. Phone numbers, the email and the WhatsApp number stay
+LTR. Answers are the longest strings in the app: they wrap freely and the row grows, with no fixed
+height.
+
+**Closest existing screen.** Filters (19) for the sectioned card layout, and the message states sheet
+(16) for the one-sentence answer tone.
+
+**Open questions.** (a) Which phone number, WhatsApp number and email the store publishes, and whether
+WhatsApp is a chat link or a number. (b) Who writes the FAQ content; nothing exists yet and it must not
+be invented in the build. (c) Whether a contact form is needed instead of, or as well as, the three
+contact rows.
+
+**Proposed strings.** `help.01`–`help.20`, plus one key pair per FAQ entry as the content is written.
+
+---
+
+## 31. الإعدادات / Settings — no frame
+
+**Purpose.** Hold the switches the app actually has, and nothing else.
+
+**Entry and exit.** Reached from the account screen's «الإعدادات» row (24). Back gesture returns to the
+account screen. Every change applies immediately; there is no save button.
+
+**Layout, top to bottom.** Status bar 44. Top bar 56: back button and «الإعدادات» 18/700. Body, 20 pt
+margins, 12 pt gaps, sectioned cards at radius 16 pt: first card under a «الإشعارات» 11/700 muted
+label — two 56 pt rows with a 1 pt divider, «تحديثات الطلبات» and «العروض والتخفيضات», each with a
+44 × 25 pt toggle, both on by default; second card under a «اللغة» label — one 56 pt row «اللغة» with
+the current language as its value and a chevron, opening the language sheet (32), duplicating the
+account row on purpose so the setting is reachable from both places; third card under a «حول التطبيق»
+label — «الإصدار» with the version number as its value and no chevron, «شروط الاستخدام» and «سياسة
+الخصوصية», each with a chevron opening the document. No dark-mode row: the palette exists but no
+screen is built in dark, so a switch would do nothing (see open questions).
+
+**Interactive elements.** Back, both notification toggles, the language row, the two document rows.
+
+**Data.** Two local booleans, the app locale, the version string and two URLs. All local, no service.
+
+**States.** Default. The toggles are the only stateful element: on (accent) and off (`#CBD5E1`). If the
+device refuses notifications at OS level, the order-updates row shows a muted one-line note and its
+toggle stays off. Loading and error do not apply to local settings.
+
+**Arabic and English notes.** Row labels are short in both languages. The version number and any URL
+stay LTR. Toggles keep their side of the row in both directions; only the text mirrors.
+
+**Closest existing screen.** Filters (19): the same sectioned cards with toggles.
+
+**Open questions.** (a) Dark mode: `UI_SPEC.md` §17 has the palette and §11 says every screen must ship
+in both modes, but no screen is built in dark. Either the mode is built and gets a third toggle here,
+or §11 is dropped. (b) Whether the OS notification permission is requested here or on the first order is
+undecided. (c) The two legal documents do not exist yet; the rows need URLs before build.
+
+**Proposed strings.** `settings.01`–`settings.12`.
+
+---
+
+## 32. اللغة / Language sheet — no frame
+
+**Purpose.** Switch the app between Arabic and English, from the account row or from Settings.
+
+**Entry and exit.** Reached from the «اللغة» row on the account screen (24) and from the «اللغة» row in
+Settings (31). Choosing a language closes the sheet and re-renders the app in it. «إلغاء» and the scrim
+close it without changing anything. Back gesture closes the sheet.
+
+**Layout, top to bottom.** The screen behind is dimmed with `rgba(15,23,42,.45)`. Sheet from the bottom,
+white, 24 pt top corners, 10 pt top padding, 20 pt side margins, 34 pt bottom: a 40 × 4 pt grabber
+centred; the title «اللغة» 15/800; two option rows 56 pt each with a 1 pt divider — «العربية» and
+"English", each 13/700, with a 20 pt accent check at the trailing edge on the current one; then a 56 pt
+secondary «إلغاء».
+
+**Interactive elements.** «العربية», "English", «إلغاء», the scrim.
+
+**Data.** The app locale, stored locally and applied on the next launch as well as immediately. No
+service.
+
+**States.** The selected row carries the check and the other does not; one row is always selected, so
+there is no empty state and nothing loads.
+
+**Arabic and English notes.** This is the one sheet where both languages appear side by side in every
+build: each option label is written in its own language and never translated, so the Arabic build shows
+«العربية» and "English" and the English build shows the same two. The check moves to the trailing edge
+in both directions. Switching to English flips the whole app to LTR, including the tab bar order.
+
+**Closest existing screen.** The profile-photo sheet (frame 27): same scrim, same grabber, same row
+rhythm, same «إلغاء» button.
+
+**Open questions.** (a) Whether the language changes instantly or after a restart; instant is better and
+needs the app to rebuild its strings. (b) Whether the choice follows the account across devices or stays
+on the phone. (c) Whether Arabic stays the default for a device set to any other language.
+
+**Proposed strings.** `language.01`–`language.05`; the two option labels are literal text, not keys.
+
+---
+
+## 33. العناوين / Saved addresses — no frame
+
+**Purpose.** List the shopper's saved delivery addresses, choose the one an order goes to, and get to
+adding or editing one.
+
+**Entry and exit.** Reached from the account screen's «عناوين التوصيل» row (24) and from «تغيير» on
+Checkout (21). «عنوان جديد» and a row's «تعديل» open New address (25). Choosing a row when the screen
+was opened from checkout returns to Checkout with that address selected; opened from the account, a row
+only opens its edit. Back gesture returns to whichever screen opened it.
+
+**Layout, top to bottom.** Status bar 44. Top bar 56: back button, «عناوين التوصيل» 18/700, and
+«إضافة» 11.5/800 accent at the trailing edge. List, 20 pt margins, 12 pt gaps: each address card radius
+16 pt, 12 pt padding — first row the label «المنزل» / «العمل» 12.5/700, a «افتراضي» pill 24 pt high
+(radius 999, accent tint, 10.5/800) beside it when the address is the default, and at the trailing edge
+either an 18 pt radio (select mode) or nothing (manage mode); then the address over two lines at
+10.5/600 muted (governorate and city, then street, building and floor); then the phone in LTR at 11/600;
+then an actions row with «تعديل» 11.5/800 accent and «حذف» 11.5/800 in the error colour. The selected
+card carries a 1.5 pt accent border instead of the 1 pt `#E2E8F0` one. Sticky bottom: 1 pt top border,
+12 pt padding, 34 pt bottom, 56 pt primary «عنوان جديد». Empty state: the shared empty pattern — 104 pt
+circle on `#FFF1EA` with a pin icon, «لا توجد عناوين محفوظة» 19/800, one line of body, and a 56 pt
+«أضف عنوانك الأول» button that opens New address (25).
+
+**Interactive elements.** Back, «إضافة», each card (selects in select mode, opens the edit in manage
+mode), each radio, «تعديل», «حذف», the sticky «عنوان جديد», the empty-state button.
+
+**Data.** Saved addresses: label, governorate, city, street, building, floor, landmark, phone and the
+default flag. This is account data; the governorate and city lists come from the bundle described in
+`UI_SPEC.md` §5e, so the screen works offline. The save, edit and delete calls need the account service,
+which is not in this repo (open question).
+
+**States.** Default (two or three addresses, one marked default). Select mode opened from checkout, with
+radios and the accent border on the current address. Manage mode opened from the account, without
+radios. Loading: skeleton cards at 140 pt each. Empty (above). Error: `ErrorState` in the list area with
+a retry button, the sticky button still usable. Deleting: the row shows a spinner in place of its
+actions. Last address deleted: falls back to the empty state.
+
+**Arabic and English notes.** The phone stays LTR, and so do building and floor numbers inside an RTL
+line. Address lines wrap to two lines and truncate after that; Arabic addresses are longer than English
+ones at the same content. The «افتراضي» pill must not push the label onto a second line in English.
+
+**Closest existing screen.** Favourites (23) for the card list and the empty state, and the address card
+inside Checkout (21) for the row itself, so an address reads identically in both places.
+
+**Open questions.** (a) Deleting an address has no confirmation dialog in the design. (b) Whether one
+address must always be the default, and what happens when the default is deleted, is undecided. (c) The
+phone number on an address duplicates the account's, and New address (25) has no phone field at all —
+one of the two has to give. (d) Whether there is a maximum number of saved addresses is undecided.
+
+**Proposed strings.** `addresses.01`–`addresses.16`.
