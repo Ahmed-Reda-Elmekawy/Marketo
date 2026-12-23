@@ -1,0 +1,58 @@
+# AGENTS.md
+
+Working agreement for every agent that touches this repository. Read it in one
+pass before your first commit.
+
+## 1. Ownership
+
+The agent on Ahmed's laptop is the only writer on `feat/app-core`. No other
+agent commits to it, rebases it, force-pushes it or merges into it.
+
+## 2. Branch lanes
+
+Other agents work only inside their own lane:
+
+- `design/...` - design and UI specification
+- `docs/...` - documents
+- `backend/...` - API and data
+
+Nothing merges into `main` without Ahmed's explicit approval.
+
+## 3. Assets are delivered, not edited
+
+Brand and splash files live in `assets/brand/` and `assets/splash/` under fixed
+file names. The laptop agent consumes them; it does not edit, rename or
+regenerate them. A rename is a breaking change and goes through Ahmed.
+
+## 4. Spec over guesswork
+
+`UI_SPEC.md` carries every measurement in logical points: item heights, gaps
+and column counts for every list and grid. Where the spec is silent, ask Ahmed
+instead of inventing a value.
+
+## 5. One source of product data
+
+The Odoo database is authoritative. The app reads it through the API and never
+writes to it.
+
+## 6. Conflict rule
+
+If two lanes touch the same file, work stops on that file and Ahmed decides.
+No silent overwrite.
+
+## 7. No AI or agent names
+
+No AI or agent name anywhere: not in code, comments, commits, branch names,
+test names or docs.
+
+Self-check before every push:
+
+- [ ] no AI or agent name in code, comments, commit message, branch name or test
+- [ ] no secret, key or token in the diff
+- [ ] the branch is mine and touches only my lane
+- [ ] I did not commit to, rebase or force-push `feat/app-core`
+
+## 8. Pulling
+
+The laptop agent pulls `main` to read `AGENTS.md`, `UI_SPEC.md` and the assets.
+That merge is a new-file and new-asset merge, not a code merge.
