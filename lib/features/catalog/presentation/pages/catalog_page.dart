@@ -167,7 +167,7 @@ class _CatalogPageState extends State<CatalogPage> {
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,
-        childAspectRatio: 0.66,
+        childAspectRatio: 0.56,
       ),
       itemCount: products.length,
       itemBuilder: (BuildContext context, int index) {

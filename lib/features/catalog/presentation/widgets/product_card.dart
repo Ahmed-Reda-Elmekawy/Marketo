@@ -63,13 +63,17 @@ class ProductCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
-                      fontSize: 13,
-                      height: 1.3,
+                      fontSize: 12.5,
+                      height: 1.25,
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  PriceTag(price: product.price, oldPrice: product.oldPrice),
                   const SizedBox(height: 4),
+                  PriceTag(
+                    price: product.price,
+                    oldPrice: product.oldPrice,
+                    size: 13,
+                  ),
+                  const SizedBox(height: 2),
                   Row(
                     children: <Widget>[
                       const Icon(Icons.star, size: 14, color: AppColors.accent),
