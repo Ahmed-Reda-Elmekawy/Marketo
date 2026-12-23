@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -78,10 +78,10 @@ class AccountPage extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            Center(
+            const Center(
               child: Text(
                 'Marketo',
-                style: const TextStyle(color: AppColors.muted),
+                style: TextStyle(color: AppColors.muted),
               ),
             ),
             const SizedBox(height: AppSpacing.md),

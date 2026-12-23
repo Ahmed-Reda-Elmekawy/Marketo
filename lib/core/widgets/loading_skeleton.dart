@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -65,9 +65,9 @@ class ProductGridSkeleton extends StatelessWidget {
       ),
       itemCount: 6,
       itemBuilder: (BuildContext context, int index) {
-        return Column(
+        return const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const <Widget>[
+          children: <Widget>[
             Expanded(child: SkeletonBox(height: double.infinity)),
             SizedBox(height: AppSpacing.sm),
             SkeletonBox(height: 12, width: 120),

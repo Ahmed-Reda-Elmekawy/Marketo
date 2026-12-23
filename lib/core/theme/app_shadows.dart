@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The one soft shadow used across cards and sheets.
 abstract final class AppShadows {

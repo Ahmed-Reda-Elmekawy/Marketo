@@ -217,9 +217,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
       return;
     }
 
+    final CartCubit cartCubit = context.read<CartCubit>();
+    final GoRouter router = GoRouter.of(context);
+    final ScaffoldMessengerState messenger = ScaffoldMessenger.of(context);
+    final OrderRepository orderRepository = context.read<OrderRepository>();
+
     setState(() => _submitting = true);
     try {
-      final String orderName = await context.read<OrderRepository>().submitOrder(
+      final String orderName = await orderRepository.submitOrder(
             customerName: _nameController.text.trim(),
             phone: _phoneController.text.trim(),
             address: _addressController.text.trim(),
@@ -229,13 +234,13 @@ class _CheckoutPageState extends State<CheckoutPage> {
       if (!mounted) {
         return;
       }
-      context.read<CartCubit>().clear();
-      context.go(AppRoutes.success, extra: orderName);
+      cartCubit.clear();
+      router.go(AppRoutes.success, extra: orderName);
     } on Failure catch (failure) {
       if (!mounted) {
         return;
       }
-      ScaffoldMessenger.of(context).showSnackBar(
+      messenger.showSnackBar(
         SnackBar(content: Text(failure.message)),
       );
     } finally {
