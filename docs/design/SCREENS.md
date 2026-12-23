@@ -1219,6 +1219,10 @@ rows render as pages arrive. Unread versus read is a row state, not a separate s
 **Arabic and English notes.** Times are relative («قبل 5 دقائق» / "5 minutes ago") up to a day, then a
 date; both need the locale. Bodies come from the service and may be long: two lines, ellipsis.
 
+**Relative times.** «قبل {n} دقائق» and «قبل {n} ساعات» are Arabic plural categories, not one string: the
+table carries the 3 to 10 form, and the code selects the right form for every count, including 1, 2 and
+11 and above.
+
 **Closest existing screen.** The account screen's menu card (24) for the row rhythm, and the message
 states sheet (16) for the icon-tile plus text pattern.
 

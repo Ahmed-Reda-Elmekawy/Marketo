@@ -1,6 +1,6 @@
 # Marketo — strings (applied)
 
-One row per text node in the 31 frames, keyed for the code lane. `promise` marks a commercial promise that has to be visible at a glance. Nothing is marked waiting: every row below is applied and rendered.
+One row per text node in the 31 frames and in the seven screens that have no frame, keyed for the code lane. `promise` marks a commercial promise that has to be visible at a glance. Nothing is marked waiting: every row below is applied and rendered.
 
 | Key | Screen | Arabic | English | Flag |
 | --- | --- | --- | --- | --- |
@@ -288,6 +288,7 @@ One row per text node in the 31 frames, keyed for the code lane. `promise` marks
 | `my-account.15` | 26 my-account | الرئيسية | Home |  |
 | `my-account.16` | 26 my-account | الأقسام | Categories |  |
 | `my-account.17` | 26 my-account | السلة | Cart |  |
+| `my-account.18` | 26 my-account | اللغة | Language |  |
 | `profile-photo.01` | 27 profile-photo | حسابي | My account |  |
 | `profile-photo.02` | 27 profile-photo | أحمد المكاوي | Ahmed El-Mekawy |  |
 | `profile-photo.03` | 27 profile-photo | تعديل | Edit |  |
@@ -358,6 +359,83 @@ One row per text node in the 31 frames, keyed for the code lane. `promise` marks
 | `search-no-results.06` | 31 search-no-results | لا توجد نتائج لـ «بلوتوث» | No results for “Bluetooth” |  |
 | `search-no-results.07` | 31 search-no-results | جرّب كلمة أعم أو تحقق من الإملاء. | Try a broader word or check the spelling. |  |
 | `search-no-results.08` | 31 search-no-results | امسح البحث | Clear search |  |
+| `my-orders.01` | 27 my-orders (no frame) | طلباتي | My orders |  |
+| `my-orders.02` | 27 my-orders (no frame) | لا توجد طلبات بعد | No orders yet |  |
+| `my-orders.03` | 27 my-orders (no frame) | ستظهر طلباتك هنا بمجرد أن تُكمل أول طلب. | Your orders will appear here as soon as you place your first order. |  |
+| `my-orders.04` | 27 my-orders (no frame) | تسوق الآن | Shop now |  |
+| `my-orders.05` | 27 my-orders (no frame) | تم تأكيد الطلب | Order confirmed |  |
+| `my-orders.06` | 27 my-orders (no frame) | قيد التحضير | Preparing |  |
+| `my-orders.07` | 27 my-orders (no frame) | في الطريق | On the way |  |
+| `my-orders.08` | 27 my-orders (no frame) | تم التسليم | Delivered |  |
+| `my-orders.09` | 27 my-orders (no frame) | ملغي | Cancelled |  |
+| `my-orders.10` | 27 my-orders (no frame) | رقم الطلب | Order no. |  |
+| `my-orders.11` | 27 my-orders (no frame) | تعذّر تحميل الطلبات | Couldn't load your orders |  |
+| `my-orders.12` | 27 my-orders (no frame) | تحقق من اتصالك بالإنترنت وحاول مرة أخرى. | Check your internet connection and try again. |  |
+| `my-orders.13` | 27 my-orders (no frame) | إعادة المحاولة | Try again |  |
+| `my-orders.14` | 27 my-orders (no frame) | طلب رقم {number} | Order {number} |  |
+| `order-tracking.01` | 28 order-tracking (no frame) | تتبع الطلب | Track order |  |
+| `order-tracking.02` | 28 order-tracking (no frame) | رقم الطلب | Order no. |  |
+| `order-tracking.03` | 28 order-tracking (no frame) | تم تأكيد الطلب | Order confirmed |  |
+| `order-tracking.04` | 28 order-tracking (no frame) | قيد التحضير | Preparing |  |
+| `order-tracking.05` | 28 order-tracking (no frame) | في الطريق | On the way |  |
+| `order-tracking.06` | 28 order-tracking (no frame) | تم التسليم | Delivered |  |
+| `order-tracking.07` | 28 order-tracking (no frame) | تم إلغاء الطلب | Order cancelled |  |
+| `order-tracking.08` | 28 order-tracking (no frame) | لن يُسلَّم هذا الطلب. تواصل معنا إن كنت تحتاج إلى مساعدة. | This order will not be delivered. Contact us if you need help. |  |
+| `order-tracking.09` | 28 order-tracking (no frame) | التوصيل المتوقع | Expected delivery |  |
+| `order-tracking.10` | 28 order-tracking (no frame) | تم التسليم في | Delivered on |  |
+| `order-tracking.11` | 28 order-tracking (no frame) | المنتجات | Items |  |
+| `order-tracking.12` | 28 order-tracking (no frame) | عنوان التوصيل | Delivery address |  |
+| `order-tracking.13` | 28 order-tracking (no frame) | طريقة الدفع | Payment method |  |
+| `order-tracking.14` | 28 order-tracking (no frame) | الدفع عند الاستلام | Cash on delivery |  |
+| `order-tracking.15` | 28 order-tracking (no frame) | تحتاج مساعدة في الطلب؟ | Need help with this order? |  |
+| `order-tracking.16` | 28 order-tracking (no frame) | المساعدة والدعم | Help and support |  |
+| `notifications.01` | 29 notifications (no frame) | الإشعارات | Notifications |  |
+| `notifications.02` | 29 notifications (no frame) | تعليم الكل كمقروء | Mark all as read |  |
+| `notifications.03` | 29 notifications (no frame) | لا توجد إشعارات | No notifications |  |
+| `notifications.04` | 29 notifications (no frame) | ستصلك هنا تحديثات طلباتك والعروض الجديدة. | Order updates and new offers will arrive here. |  |
+| `notifications.05` | 29 notifications (no frame) | الآن | Just now |  |
+| `notifications.06` | 29 notifications (no frame) | قبل {n} دقائق | {n} minutes ago |  |
+| `notifications.07` | 29 notifications (no frame) | قبل {n} ساعات | {n} hours ago |  |
+| `notifications.08` | 29 notifications (no frame) | أمس | Yesterday |  |
+| `notifications.09` | 29 notifications (no frame) | تعذّر تحميل الإشعارات | Couldn't load notifications |  |
+| `notifications.10` | 29 notifications (no frame) | إعادة المحاولة | Try again |  |
+| `help.01` | 30 help (no frame) | المساعدة والدعم | Help and support |  |
+| `help.02` | 30 help (no frame) | ابحث في الأسئلة الشائعة | Search the FAQ |  |
+| `help.03` | 30 help (no frame) | الأسئلة الشائعة | Frequently asked questions |  |
+| `help.04` | 30 help (no frame) | تواصل معنا | Contact us |  |
+| `help.05` | 30 help (no frame) | واتساب | WhatsApp |  |
+| `help.06` | 30 help (no frame) | اتصل بنا | Call us |  |
+| `help.07` | 30 help (no frame) | البريد الإلكتروني | Email |  |
+| `help.09` | 30 help (no frame) | لا يوجد سؤال مطابق لبحثك. | No question matches your search. |  |
+| `help.10` | 30 help (no frame) | امسح البحث | Clear search |  |
+| `settings.01` | 31 settings (no frame) | الإعدادات | Settings |  |
+| `settings.02` | 31 settings (no frame) | الإشعارات | Notifications |  |
+| `settings.03` | 31 settings (no frame) | تحديثات الطلبات | Order updates |  |
+| `settings.04` | 31 settings (no frame) | العروض والتخفيضات | Offers and discounts |  |
+| `settings.05` | 31 settings (no frame) | الإشعارات مغلقة من إعدادات الهاتف. افتحها لتصل تحديثات الطلبات. | Notifications are off in your phone settings. Turn them on to receive order updates. |  |
+| `settings.06` | 31 settings (no frame) | اللغة | Language |  |
+| `settings.07` | 31 settings (no frame) | اللغة | Language |  |
+| `settings.08` | 31 settings (no frame) | حول التطبيق | About the app |  |
+| `settings.09` | 31 settings (no frame) | الإصدار | Version |  |
+| `settings.10` | 31 settings (no frame) | شروط الاستخدام | Terms of use |  |
+| `settings.11` | 31 settings (no frame) | سياسة الخصوصية | Privacy policy |  |
+| `language.01` | 32 language (no frame) | اللغة | Language |  |
+| `language.02` | 32 language (no frame) | إلغاء | Cancel |  |
+| `language.03` | 32 language (no frame) | العربية | Arabic |  |
+| `language.04` | 32 language (no frame) | English | English |  |
+| `addresses.01` | 33 addresses (no frame) | عناوين التوصيل | Delivery addresses |  |
+| `addresses.02` | 33 addresses (no frame) | إضافة | Add |  |
+| `addresses.03` | 33 addresses (no frame) | عنوان جديد | New address |  |
+| `addresses.04` | 33 addresses (no frame) | افتراضي | Default |  |
+| `addresses.05` | 33 addresses (no frame) | تعديل | Edit |  |
+| `addresses.06` | 33 addresses (no frame) | حذف | Delete |  |
+| `addresses.07` | 33 addresses (no frame) | لا توجد عناوين محفوظة | No saved addresses |  |
+| `addresses.08` | 33 addresses (no frame) | أضف عنوانًا ليصل طلبك إلى المكان الذي تريده. | Add an address so your order arrives where you want it. |  |
+| `addresses.09` | 33 addresses (no frame) | أضف عنوانك الأول | Add your first address |  |
+| `addresses.13` | 33 addresses (no frame) | تعذّر تحميل العناوين | Couldn't load your addresses |  |
+| `addresses.14` | 33 addresses (no frame) | إعادة المحاولة | Try again |  |
+| `addresses.15` | 33 addresses (no frame) | المنزل | Home |  |
+| `addresses.16` | 33 addresses (no frame) | العمل | Work |  |
 
 ## Notes
 
