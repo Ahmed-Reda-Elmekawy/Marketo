@@ -16,15 +16,15 @@ abstract final class AppTheme {
     Locale locale, {
     double size = 13,
     FontWeight weight = FontWeight.w600,
-    Color color = AppColors.ink,
+    Color? color,
     double? height,
     double? letterSpacing,
   }) {
     return TextStyle(
       fontFamily: fontFamilyFor(locale),
+      color: color ?? AppColors.ink,
       fontSize: size,
       fontWeight: weight,
-      color: color,
       height: height,
       letterSpacing: letterSpacing,
     );
@@ -116,14 +116,14 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.ink,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: const Color(0xFFCBD5E1),
+          disabledBackgroundColor: Color(0xFFCBD5E1),
           disabledForegroundColor: Colors.white,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           elevation: 0,
@@ -143,7 +143,7 @@ abstract final class AppTheme {
           foregroundColor: AppColors.ink,
           backgroundColor: AppColors.card,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
-          side: const BorderSide(color: AppColors.border, width: 1),
+          side: BorderSide(color: AppColors.border, width: 1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radius),
           ),
@@ -182,23 +182,23 @@ abstract final class AppTheme {
             .copyWith(top: 12, bottom: 12),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
+          borderSide: BorderSide(color: AppColors.accent, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.2),
+          borderSide: BorderSide(color: AppColors.error, width: 1.2),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+          borderSide: BorderSide(color: AppColors.error, width: 1.5),
         ),
         errorStyle: text(
           locale,
@@ -207,7 +207,7 @@ abstract final class AppTheme {
           color: AppColors.error,
         ),
       ),
-      dividerTheme: const DividerThemeData(
+      dividerTheme: DividerThemeData(
         color: AppColors.border,
         space: 1,
         thickness: 1,
@@ -225,7 +225,7 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(AppSpacing.radius),
         ),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: AppColors.card,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
@@ -248,6 +248,25 @@ abstract final class AppTheme {
           color: AppColors.muted,
           height: 1.6,
         ),
+      ),
+    );
+  }
+
+
+  /// Dark theme: the same navy and orange identity on a deep navy surface.
+  static ThemeData dark(Locale locale) {
+    final ThemeData base = light(locale);
+    return base.copyWith(
+      brightness: Brightness.dark,
+      scaffoldBackgroundColor: AppColors.background,
+      canvasColor: AppColors.card,
+      colorScheme: base.colorScheme.copyWith(
+        brightness: Brightness.dark,
+        surface: AppColors.card,
+        onSurface: AppColors.ink,
+        primary: AppColors.accent,
+        onPrimary: Colors.white,
+        outline: AppColors.border,
       ),
     );
   }
