@@ -1,6 +1,5 @@
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/network/api_client.dart';
-import '../../../../core/utils/product_meta.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import 'catalog_remote_data_source.dart';
@@ -30,6 +29,15 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
   }
 
   @override
+  Future<Product?> fetchProduct(String id) async {
+    final Object? payload = await client.get('/product?id=$id');
+    if (payload is! Map<String, dynamic>) {
+      throw const ParsingException('Unexpected product payload');
+    }
+    return _toProduct(payload);
+  }
+
+  @override
   Future<List<Product>> fetchProducts() async {
     final Object? payload = await client.get('/products');
     if (payload is! List) {
@@ -39,6 +47,24 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
         .whereType<Map<String, dynamic>>()
         .map(_toProduct)
         .toList(growable: false);
+  }
+
+  List<String> _stringList(Object? value) {
+    if (value is! List) {
+      return const <String>[];
+    }
+    return value
+        .where((Object? item) => item != null)
+        .map((Object? item) => '$item'.trim())
+        .where((String item) => item.isNotEmpty)
+        .toList(growable: false);
+  }
+
+  double? _toMoney(Object? value) {
+    if (value is num && value > 0) {
+      return value.toDouble();
+    }
+    return null;
   }
 
   Product _toProduct(Map<String, dynamic> row) {
@@ -54,13 +80,18 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
       nameAr: '${row['name_ar'] ?? name}'.trim(),
       descriptionEn: '${row['description_short_en'] ?? row['description'] ?? ''}'.trim(),
       descriptionAr: '${row['description_short_ar'] ?? row['description'] ?? ''}'.trim(),
+      descriptionLongEn: '${row['description_long_en'] ?? ''}'.trim(),
+      descriptionLongAr: '${row['description_long_ar'] ?? ''}'.trim(),
+      images: _stringList(row['images']),
+      sizes: _stringList(row['sizes']),
+      colors: _stringList(row['colors']),
+      attributes: _stringList(row['attributes']),
       price: cost,
+      comparePrice: _toMoney(row['compare_price']),
       oldPrice: null,
       cost: cost,
       sku: '${row['sku'] ?? ''}'.trim(),
       imageUrl: '${row['image_url'] ?? ''}',
-      rating: ratingFor(id),
-      reviews: reviewCountFor(id),
     );
   }
 }
