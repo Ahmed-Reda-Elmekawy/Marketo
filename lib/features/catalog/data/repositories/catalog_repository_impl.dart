@@ -24,6 +24,11 @@ class CatalogRepositoryImpl implements CatalogRepository {
   final BundledCatalogDataSource _bundledDataSource;
   final CatalogRemoteDataSource? _remoteDataSource;
 
+  bool _remoteDown = false;
+
+  @override
+  bool get isRemoteDown => _remoteDown;
+
   @override
   Future<List<Category>> getCategories() async {
     final CatalogRemoteDataSource? remote = _remoteDataSource;
@@ -31,9 +36,11 @@ class CatalogRepositoryImpl implements CatalogRepository {
       try {
         final List<Category> categories = await remote.fetchCategories();
         if (categories.isNotEmpty) {
+          _remoteDown = false;
           return categories;
         }
       } catch (_) {
+        _remoteDown = true;
         // Fall through to the bundled catalog.
       }
     }
@@ -65,9 +72,11 @@ class CatalogRepositoryImpl implements CatalogRepository {
       try {
         final List<Product> products = await remote.fetchProducts();
         if (products.isNotEmpty) {
+          _remoteDown = false;
           return products;
         }
       } catch (_) {
+        _remoteDown = true;
         // Fall through to the bundled catalog.
       }
     }
@@ -84,6 +93,18 @@ class CatalogRepositoryImpl implements CatalogRepository {
 
   @override
   Future<Product?> getProductById(String id) async {
+    final CatalogRemoteDataSource? remote = _remoteDataSource;
+    if (remote != null) {
+      try {
+        final Product? detail = await remote.fetchProduct(id);
+        if (detail != null) {
+          return detail;
+        }
+      } catch (_) {
+        _remoteDown = true;
+        // Fall back to the catalogue list.
+      }
+    }
     try {
       for (final Product product in await _allProducts()) {
         if (product.id == id) {
