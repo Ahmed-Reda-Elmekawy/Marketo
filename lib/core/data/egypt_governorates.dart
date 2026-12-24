@@ -1,19 +1,19 @@
 /// Egypt's 27 governorates and their main cities, bundled so the address
 /// cascade works offline.
 class City {
-  const City(this.ar, this.en);
+  City(this.ar, this.en);
   final String ar;
   final String en;
 }
 
 class Governorate {
-  const Governorate(this.ar, this.en, this.cities);
+  Governorate(this.ar, this.en, this.cities);
   final String ar;
   final String en;
   final List<City> cities;
 }
 
-const List<Governorate> kEgyptGovernorates = <Governorate>[
+final List<Governorate> kEgyptGovernorates = <Governorate>[
   Governorate('القاهرة', 'Cairo', <City>[
     City('القاهرة', 'Cairo'),
     City('مدينة نصر', 'Nasr City'),
