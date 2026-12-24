@@ -1,6 +1,5 @@
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/network/api_client.dart';
-import '../../../../core/utils/pricing.dart';
 import '../../../../core/utils/product_meta.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
@@ -45,19 +44,18 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
   Product _toProduct(Map<String, dynamic> row) {
     final Object? rawPrice = row['price'];
     final double cost = rawPrice is num ? rawPrice.toDouble() : 0;
-    final PricePair price = Pricing.fromCost(cost);
     final String id = '${row['id']}';
     final String name = '${row['name'] ?? ''}'.trim();
     final Object? category = row['category'];
     return Product(
       id: id,
       categoryId: category == null ? '' : '$category',
-      nameEn: name,
-      nameAr: name,
-      descriptionEn: '${row['description'] ?? ''}'.trim(),
-      descriptionAr: '${row['description'] ?? ''}'.trim(),
-      price: price.finalPrice,
-      oldPrice: price.list,
+      nameEn: '${row['name_en'] ?? name}'.trim(),
+      nameAr: '${row['name_ar'] ?? name}'.trim(),
+      descriptionEn: '${row['description_short_en'] ?? row['description'] ?? ''}'.trim(),
+      descriptionAr: '${row['description_short_ar'] ?? row['description'] ?? ''}'.trim(),
+      price: cost,
+      oldPrice: null,
       cost: cost,
       sku: '${row['sku'] ?? ''}'.trim(),
       imageUrl: '${row['image_url'] ?? ''}',
