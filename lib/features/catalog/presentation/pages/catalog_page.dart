@@ -10,6 +10,7 @@ import '../../../../core/widgets/app_header.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_skeleton.dart';
+import '../../../../core/widgets/price_tag.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/address.dart';
 import '../../../account/presentation/cubit/account_cubit.dart';
@@ -22,6 +23,7 @@ import '../../domain/entities/product.dart';
 import '../cubit/catalog_cubit.dart';
 import '../cubit/catalog_state.dart';
 import '../widgets/product_card.dart';
+import '../widgets/product_image.dart';
 
 /// Home tab (frame 17): address header, search, weekly banner, category
 /// chips and the product grid.
@@ -37,19 +39,60 @@ class CatalogPage extends StatelessWidget {
       bottom: false,
       child: BlocBuilder<CatalogCubit, CatalogState>(
         builder: (BuildContext context, CatalogState state) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          return ListView(
+            padding: EdgeInsets.zero,
             children: <Widget>[
               _Header(l10n: l10n, language: language),
+              if (state.offline) ...<Widget>[
+                const SizedBox(height: 10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.xl,
+                  ),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF4E5),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFFF2C48B)),
+                    ),
+                    child: Row(
+                      children: <Widget>[
+                        const Icon(
+                          Icons.cloud_off_rounded,
+                          size: 16,
+                          color: Color(0xFFB45309),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            l10n.t('catalog.offline'),
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF92400E),
+                              height: 1.5,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: _SearchBar(l10n: l10n),
               ),
               const SizedBox(height: 12),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-                child: _WeeklyBanner(),
+              _OffersStrip(
+                products: state.offers,
+                l10n: l10n,
+                language: language,
               ),
               const SizedBox(height: 12),
               SizedBox(
@@ -88,9 +131,7 @@ class CatalogPage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               ),
               const SizedBox(height: 8),
-              Expanded(
-                child: _Grid(state: state, l10n: l10n, language: language),
-              ),
+              _Grid(state: state, l10n: l10n, language: language),
             ],
           );
         },
@@ -372,7 +413,136 @@ class _WeeklyBanner extends StatelessWidget {
   }
 }
 
+class _OffersStrip extends StatelessWidget {
+  const _OffersStrip({
+    required this.products,
+    required this.l10n,
+    required this.language,
+  });
+
+  final List<Product> products;
+  final AppLocalizations l10n;
+  final String language;
+
+  @override
+  Widget build(BuildContext context) {
+    if (products.isEmpty) {
+      return const SizedBox.shrink();
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        SectionHeader(
+          title: l10n.t('home.offersTitle'),
+          actionLabel: l10n.t('home.15'),
+          onAction: () => context.go(AppRoutes.categories),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+        ),
+        const SizedBox(height: 8),
+        SizedBox(
+          height: 214,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+            itemCount: products.length,
+            separatorBuilder: (BuildContext context, int index) =>
+                const SizedBox(width: 10),
+            itemBuilder: (BuildContext context, int index) {
+              final Product product = products[index];
+              final double compare = product.comparePrice ?? product.price;
+              final int percent = compare <= 0
+                  ? 0
+                  : (((compare - product.price) / compare) * 100).round();
+              return GestureDetector(
+                onTap: () => context.push(AppRoutes.productPath(product.id)),
+                child: Container(
+                  width: 148,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    color: AppColors.card,
+                    borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
+                    border: Border.all(color: AppColors.border),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      SizedBox(
+                        height: 108,
+                        child: Stack(
+                          children: <Widget>[
+                            Positioned.fill(
+                              child: ProductImage(
+                                product: product,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            if (percent > 0)
+                              PositionedDirectional(
+                                top: 6,
+                                start: 6,
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 6,
+                                    vertical: 3,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: AppColors.accent,
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Text(
+                                    '-$percent%',
+                                    textDirection: TextDirection.ltr,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            Text(
+                              product.name(language),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.ink,
+                                height: 1.4,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            PriceTag(
+                              price: product.price,
+                              oldPrice: product.comparePrice,
+                              size: 12,
+                              showBadge: false,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Grid extends StatelessWidget {
+
   const _Grid({
     required this.state,
     required this.l10n,
@@ -426,6 +596,8 @@ class _Grid extends StatelessWidget {
     }
 
     return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.xl,
         0,
