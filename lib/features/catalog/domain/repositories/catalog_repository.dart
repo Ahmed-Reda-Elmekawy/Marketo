@@ -9,4 +9,7 @@ abstract interface class CatalogRepository {
   Future<List<Product>> getProducts({String? categoryId});
 
   Future<Product?> getProductById(String id);
+
+  /// True when the last catalogue load fell back because the API failed.
+  bool get isRemoteDown;
 }
