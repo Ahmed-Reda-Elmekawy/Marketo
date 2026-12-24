@@ -2,8 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
-import '../../../../core/utils/pricing.dart';
-import '../../../../core/utils/product_meta.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import 'catalog_remote_data_source.dart';
@@ -60,7 +58,6 @@ class BundledCatalogDataSource implements CatalogRemoteDataSource {
 
       final Object? rawPrice = row['price'];
       final double cost = rawPrice is num ? rawPrice.toDouble() : 0;
-      final PricePair price = Pricing.fromCost(cost);
       final String id = '${row['id']}';
       final String nameEn = '${row['name_en'] ?? ''}'.trim();
       final String nameAr = '${row['name_ar'] ?? ''}'.trim();
@@ -72,13 +69,11 @@ class BundledCatalogDataSource implements CatalogRemoteDataSource {
           nameAr: nameAr.isEmpty ? nameEn : nameAr,
           descriptionEn: '${row['description_ar'] ?? ''}'.trim(),
           descriptionAr: '${row['description_ar'] ?? ''}'.trim(),
-          price: price.finalPrice,
-          oldPrice: price.list,
+          price: cost,
+          oldPrice: null,
           cost: cost,
           sku: '${row['sku'] ?? ''}'.trim(),
           imageUrl: '${row['image_url'] ?? ''}',
-          rating: ratingFor(id),
-          reviews: reviewCountFor(id),
         ),
       );
     }
@@ -97,6 +92,16 @@ class BundledCatalogDataSource implements CatalogRemoteDataSource {
 
   @override
   Future<List<Product>> fetchProducts() async => (await _catalog()).products;
+
+  @override
+  Future<Product?> fetchProduct(String id) async {
+    for (final Product product in (await _catalog()).products) {
+      if (product.id == id) {
+        return product;
+      }
+    }
+    return null;
+  }
 }
 
 class _BundledCatalog {
