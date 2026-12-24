@@ -16,7 +16,7 @@
 const CACHE_SECONDS = 300;
 const PRODUCT_PAGE_SIZE = 200;
 const MAX_PRODUCT_PAGES = 60;
-const CATALOG_CACHE_KEY = 'https://marketo-cache.internal/catalog-v3';
+const CATALOG_CACHE_KEY = 'https://marketo-cache.internal/catalog-v4';
 
 function cors(response) {
   const headers = new Headers(response.headers);
@@ -214,6 +214,7 @@ const LIST_FIELDS = [
   'id',
   'name',
   'list_price',
+  'description_sale',
   'default_code',
   'public_categ_ids',
   'categ_id',
@@ -242,6 +243,9 @@ const DETAIL_REQUIRED_FIELDS = [
   'categ_id',
   'description_sale',
 ];
+
+const DELIVERY_TEMPLATE_ID = 1; // "Standard delivery" (Delivery_007, service, 25 EGP)
+const DELIVERY_PRICE = 25;
 
 const PRODUCT_DOMAIN = [
   ['is_published', '=', true],
@@ -312,13 +316,13 @@ function ribbonName(value) {
 async function buildCatalog(env) {
   const [rows, englishNames, publicCategories] = await Promise.all([
     fetchProducts(env, [...LIST_FIELDS, ...LIST_OPTIONAL_FIELDS], LANG_AR),
-    fetchProducts(env, ['id', 'name'], LANG_EN),
+    fetchProducts(env, ['id', 'name', 'description_sale'], LANG_EN),
     searchRead(env, 'product.public.category', [], ['id', 'name'], 200, 0, 'id asc', {
       lang: LANG_AR,
     }),
   ]);
 
-  const englishById = new Map((englishNames || []).map((row) => [row.id, row.name]));
+  const englishById = new Map((englishNames || []).map((row) => [row.id, row]));
 
   const tagIds = new Set();
   for (const row of rows) {
@@ -369,12 +373,17 @@ async function buildCatalog(env) {
       });
     }
     const nameAr = String(row.name || '').trim();
-    const nameEn = String(englishById.get(row.id) || '').trim() || nameAr;
+    const english = englishById.get(row.id) || {};
+    const nameEn = String(english.name || '').trim() || nameAr;
+    const shortAr = String(row.description_sale || '').trim();
+    const shortEn = String(english.description_sale || '').trim() || shortAr;
     return {
       id: row.id,
       name: nameAr,
       name_ar: nameAr,
       name_en: nameEn,
+      description_short_ar: shortAr,
+      description_short_en: shortEn,
       price: row.list_price,
       image_url: imageUrl(env, row.id),
       category: categoryId || null,
@@ -657,6 +666,7 @@ async function createOrder(env, payload) {
   }
 
   const orderLines = [];
+  let subtotal = 0;
   for (const item of items) {
     const templates = await readRecords(env, 'product.template', [item.product_id], [
       'product_variant_id',
@@ -670,7 +680,32 @@ async function createOrder(env, payload) {
     if (typeof item.price === 'number' && Number.isFinite(item.price) && item.price >= 0) {
       line.price_unit = item.price;
     }
+    if (Number.isFinite(Number(line.price_unit)) && Number.isFinite(Number(line.product_uom_qty))) {
+      subtotal += Number(line.price_unit) * Number(line.product_uom_qty);
+    }
     orderLines.push([0, 0, line]);
+  }
+
+  // Shipping is a real Odoo line ("Standard delivery", 25 EGP) whenever the
+  // goods total is under 1,000 EGP, so the order total matches the app.
+  if (subtotal > 0 && subtotal < 1000) {
+    const deliveryTemplates = await readRecords(env, 'product.template', [DELIVERY_TEMPLATE_ID], [
+      'product_variant_id',
+    ]);
+    const deliveryVariant =
+      deliveryTemplates.length > 0 ? firstId(deliveryTemplates[0].product_variant_id) : null;
+    if (deliveryVariant) {
+      orderLines.push([
+        0,
+        0,
+        {
+          product_id: deliveryVariant,
+          name: 'الشحن',
+          product_uom_qty: 1,
+          price_unit: DELIVERY_PRICE,
+        },
+      ]);
+    }
   }
 
   const orderId = await createRecord(env, 'sale.order', {
