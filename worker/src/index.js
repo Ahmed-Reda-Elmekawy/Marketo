@@ -6,10 +6,17 @@
 //
 // Odoo transport: the worker tries the External JSON-2 API first
 // (`POST /json/2/<model>/<method>` with a bearer key) and falls back to the
-// legacy `/jsonrpc` endpoint (common.login + object.execute_kw) when JSON-2
-// is not served by the instance. The app never sees the difference.
+// legacy `/jsonrpc` endpoint when JSON-2 is not served by the instance.
+//
+// Catalogue: /products pages through the whole published catalogue (the
+// database holds ~1000 products, so a single capped search is not enough),
+// and every product's category is one of the ids /categories returns, so the
+// category filter in the app always matches.
 
 const CACHE_SECONDS = 300;
+const PRODUCT_PAGE_SIZE = 200;
+const MAX_PRODUCT_PAGES = 60;
+const CATALOG_CACHE_KEY = 'https://marketo-cache.internal/catalog-v2';
 
 function cors(response) {
   const headers = new Headers(response.headers);
@@ -131,10 +138,6 @@ function shouldFallBack(response) {
   return text.includes('not found') || text.includes('route') || text.includes('method');
 }
 
-/**
- * Calls one ORM method. `json2Body`, `args` and `kwargs` describe the same
- * call for the two transports.
- */
 async function call(env, model, method, json2Body, args, kwargs) {
   const attempt = await tryJson2(env, model, method, json2Body);
   if (attempt.ok) {
@@ -150,14 +153,18 @@ async function call(env, model, method, json2Body, args, kwargs) {
   return tryLegacy(env, model, method, args, kwargs);
 }
 
-function searchRead(env, model, domain, fields, limit) {
+function searchRead(env, model, domain, fields, limit, offset, order) {
+  const options = { limit, offset: offset || 0 };
+  if (order) {
+    options.order = order;
+  }
   return call(
     env,
     model,
     'search_read',
-    { domain, fields, limit },
+    { domain, fields, ...options },
     [domain],
-    { fields, limit },
+    { fields, ...options },
   );
 }
 
@@ -184,44 +191,121 @@ function firstId(value) {
   return null;
 }
 
-async function getProducts(env) {
-  const rows = await searchRead(
-    env,
-    'product.template',
-    [
-      ['is_published', '=', true],
-      ['sale_ok', '=', true],
-    ],
-    [
-      'id',
-      'name',
-      'list_price',
-      'default_code',
-      'public_categ_ids',
-      'categ_id',
-      'product_variant_id',
-    ],
-    200,
-  );
-  return rows.map((row) => ({
-    id: row.id,
-    name: row.name,
-    price: row.list_price,
-    image_url: imageUrl(env, row.id),
-    category: firstId(row.public_categ_ids) ?? firstId(row.categ_id),
-    sku: row.default_code || '',
-  }));
+function pairLabel(value) {
+  if (Array.isArray(value) && value.length > 1) {
+    return String(value[1] || '').trim();
+  }
+  return '';
 }
 
-async function getCategories(env) {
-  const rows = await searchRead(
-    env,
-    'product.public.category',
-    [],
-    ['id', 'name'],
-    100,
-  );
-  return rows.map((row) => ({ id: row.id, name: row.name }));
+function nameKey(value) {
+  return String(value || '')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase();
+}
+
+async function fetchAllProducts(env) {
+  const domain = [
+    ['is_published', '=', true],
+    ['sale_ok', '=', true],
+  ];
+  const fields = [
+    'id',
+    'name',
+    'list_price',
+    'default_code',
+    'public_categ_ids',
+    'categ_id',
+    'product_variant_id',
+  ];
+  const rows = [];
+  let offset = 0;
+  for (let page = 0; page < MAX_PRODUCT_PAGES; page += 1) {
+    const batch = await searchRead(
+      env,
+      'product.template',
+      domain,
+      fields,
+      PRODUCT_PAGE_SIZE,
+      offset,
+      'id asc',
+    );
+    if (!Array.isArray(batch) || batch.length === 0) {
+      break;
+    }
+    rows.push(...batch);
+    if (batch.length < PRODUCT_PAGE_SIZE) {
+      break;
+    }
+    offset += PRODUCT_PAGE_SIZE;
+  }
+  return rows;
+}
+
+async function buildCatalog(env) {
+  const [rows, publicCategories] = await Promise.all([
+    fetchAllProducts(env),
+    searchRead(env, 'product.public.category', [], ['id', 'name'], 200, 0, 'id asc'),
+  ]);
+
+  const publicByName = new Map();
+  for (const category of publicCategories || []) {
+    const key = nameKey(category.name);
+    if (key && !publicByName.has(key)) {
+      publicByName.set(key, category);
+    }
+  }
+
+  const categories = new Map();
+  for (const category of publicCategories || []) {
+    categories.set(category.id, { id: category.id, name: category.name });
+  }
+
+  const products = rows.map((row) => {
+    const ownId = firstId(row.categ_id);
+    const ownName = pairLabel(row.categ_id);
+    const publicMatch = ownName ? publicByName.get(nameKey(ownName)) : null;
+    const publicId = firstId(row.public_categ_ids);
+    const categoryId = publicMatch ? publicMatch.id : publicId || ownId;
+    if (categoryId && !categories.has(categoryId)) {
+      categories.set(categoryId, {
+        id: categoryId,
+        name: ownName || `Category ${categoryId}`,
+      });
+    }
+    return {
+      id: row.id,
+      name: row.name,
+      price: row.list_price,
+      image_url: imageUrl(env, row.id),
+      category: categoryId || null,
+      sku: row.default_code || '',
+    };
+  });
+
+  return {
+    products,
+    categories: [...categories.values()].sort((a, b) => a.id - b.id),
+  };
+}
+
+async function catalog(env, ctx) {
+  const cache = caches.default;
+  const key = new Request(CATALOG_CACHE_KEY);
+  const hit = await cache.match(key);
+  if (hit) {
+    return hit.json();
+  }
+  const data = await buildCatalog(env);
+  const stored = new Response(JSON.stringify(data), {
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': `public, max-age=${CACHE_SECONDS}`,
+    },
+  });
+  ctx.waitUntil(cache.put(key, stored));
+  return data;
 }
 
 async function createOrder(env, payload) {
@@ -240,6 +324,8 @@ async function createOrder(env, payload) {
     [['phone', '=', customer.phone]],
     ['id'],
     1,
+    0,
+    'id asc',
   );
   let partnerId = existing.length > 0 ? existing[0].id : null;
   if (!partnerId) {
@@ -279,17 +365,6 @@ async function createOrder(env, payload) {
   };
 }
 
-async function cached(request, ctx, loader) {
-  const cache = caches.default;
-  const hit = await cache.match(request);
-  if (hit) {
-    return hit;
-  }
-  const response = json(await loader());
-  ctx.waitUntil(cache.put(request, response.clone()));
-  return response;
-}
-
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -303,10 +378,12 @@ export default {
         return cors(json({ ok: true }));
       }
       if (url.pathname === '/products' && request.method === 'GET') {
-        return cors(await cached(request, ctx, () => getProducts(env)));
+        const data = await catalog(env, ctx);
+        return cors(json(data.products));
       }
       if (url.pathname === '/categories' && request.method === 'GET') {
-        return cors(await cached(request, ctx, () => getCategories(env)));
+        const data = await catalog(env, ctx);
+        return cors(json(data.categories));
       }
       if (url.pathname === '/orders' && request.method === 'POST') {
         const payload = await request.json();
