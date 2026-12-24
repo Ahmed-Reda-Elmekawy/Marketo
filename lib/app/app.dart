@@ -9,6 +9,7 @@ import '../core/config/app_config.dart';
 import '../core/network/api_client.dart';
 import '../core/routing/app_router.dart';
 import '../core/theme/app_theme.dart';
+import '../core/theme/theme_cubit.dart';
 import '../features/account/presentation/cubit/account_cubit.dart';
 import '../features/cart/presentation/cubit/cart_cubit.dart';
 import '../features/catalog/data/datasources/api_catalog_data_source.dart';
@@ -25,7 +26,7 @@ import '../l10n/app_localizations.dart';
 import '../l10n/locale_cubit.dart';
 
 class MarketoApp extends StatelessWidget {
-  const MarketoApp({this.catalogRepository, this.orderRepository, super.key});
+  MarketoApp({this.catalogRepository, this.orderRepository, super.key});
 
   /// Optional overrides used by the widget tests; production builds leave them
   /// null and the app wires the real data sources.
@@ -40,7 +41,7 @@ class MarketoApp extends StatelessWidget {
     final CatalogRepository catalog =
         catalogRepository ??
         CatalogRepositoryImpl(
-          demoDataSource: const DemoCatalogDataSource(),
+          demoDataSource: DemoCatalogDataSource(),
           bundledDataSource: BundledCatalogDataSource(),
           remoteDataSource:
               apiClient == null ? null : ApiCatalogDataSource(client: apiClient),
@@ -58,6 +59,7 @@ class MarketoApp extends StatelessWidget {
       child: MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
           BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
+          BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
           BlocProvider<CatalogCubit>(
             create: (_) => CatalogCubit(catalog)..loadCatalog(),
           ),
@@ -67,10 +69,14 @@ class MarketoApp extends StatelessWidget {
         ],
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (BuildContext context, Locale locale) {
+            return BlocBuilder<ThemeCubit, bool>(
+              builder: (BuildContext context, bool dark) {
             return MaterialApp.router(
               title: 'Marketo',
               debugShowCheckedModeBanner: false,
               theme: AppTheme.light(locale),
+              darkTheme: AppTheme.dark(locale),
+              themeMode: dark ? ThemeMode.dark : ThemeMode.light,
               locale: locale,
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -80,6 +86,8 @@ class MarketoApp extends StatelessWidget {
                 GlobalCupertinoLocalizations.delegate,
               ],
               routerConfig: AppRouter.router,
+            );
+              },
             );
           },
         ),

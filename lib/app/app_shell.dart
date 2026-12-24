@@ -10,7 +10,7 @@ import '../l10n/app_localizations.dart';
 /// Bottom navigation shell around the four main tabs: Home, Categories, Cart
 /// and My account, with the cart badge and the active marker.
 class AppShell extends StatelessWidget {
-  const AppShell({required this.location, required this.child, super.key});
+  AppShell({required this.location, required this.child, super.key});
 
   final String location;
   final Widget child;
@@ -60,7 +60,7 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       body: child,
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.card,
           border: Border(top: BorderSide(color: AppColors.border)),
         ),
@@ -124,7 +124,7 @@ class _TabButton extends StatelessWidget {
             top: -5,
             end: -9,
             child: Container(
-              constraints: const BoxConstraints(minWidth: 17),
+              constraints: BoxConstraints(minWidth: 17),
               height: 17,
               padding: const EdgeInsets.symmetric(horizontal: 4),
               alignment: Alignment.center,
@@ -136,7 +136,7 @@ class _TabButton extends StatelessWidget {
               child: Text(
                 '$badgeCount',
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
@@ -158,7 +158,7 @@ class _TabButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
             iconWidget,
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             Text(
               label,
               maxLines: 1,
@@ -169,7 +169,7 @@ class _TabButton extends StatelessWidget {
                 color: color,
               ),
             ),
-            const SizedBox(height: 3),
+            SizedBox(height: 3),
             Container(
               width: 4,
               height: 4,
