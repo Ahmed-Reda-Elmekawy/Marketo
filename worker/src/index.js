@@ -16,7 +16,7 @@
 const CACHE_SECONDS = 300;
 const PRODUCT_PAGE_SIZE = 200;
 const MAX_PRODUCT_PAGES = 60;
-const CATALOG_CACHE_KEY = 'https://marketo-cache.internal/catalog-v2';
+const CATALOG_CACHE_KEY = 'https://marketo-cache.internal/catalog-v3';
 
 function cors(response) {
   const headers = new Headers(response.headers);
@@ -153,10 +153,13 @@ async function call(env, model, method, json2Body, args, kwargs) {
   return tryLegacy(env, model, method, args, kwargs);
 }
 
-function searchRead(env, model, domain, fields, limit, offset, order) {
+function searchRead(env, model, domain, fields, limit, offset, order, context) {
   const options = { limit, offset: offset || 0 };
   if (order) {
     options.order = order;
+  }
+  if (context) {
+    options.context = context;
   }
   return call(
     env,
@@ -205,31 +208,59 @@ function nameKey(value) {
     .toLowerCase();
 }
 
-async function fetchAllProducts(env) {
-  const domain = [
-    ['is_published', '=', true],
-    ['sale_ok', '=', true],
-  ];
-  const fields = [
-    'id',
-    'name',
-    'list_price',
-    'default_code',
-    'public_categ_ids',
-    'categ_id',
-    'product_variant_id',
-  ];
+const LANG_AR = 'ar_001';
+const LANG_EN = 'en_US';
+const LIST_FIELDS = [
+  'id',
+  'name',
+  'list_price',
+  'default_code',
+  'public_categ_ids',
+  'categ_id',
+];
+const LIST_OPTIONAL_FIELDS = ['product_tag_ids', 'website_ribbon_id'];
+const DETAIL_FIELDS = [
+  'id',
+  'name',
+  'list_price',
+  'default_code',
+  'public_categ_ids',
+  'categ_id',
+  'description_sale',
+  'website_description',
+  'product_template_image_ids',
+  'attribute_line_ids',
+  'product_tag_ids',
+  'website_ribbon_id',
+];
+const DETAIL_REQUIRED_FIELDS = [
+  'id',
+  'name',
+  'list_price',
+  'default_code',
+  'public_categ_ids',
+  'categ_id',
+  'description_sale',
+];
+
+const PRODUCT_DOMAIN = [
+  ['is_published', '=', true],
+  ['sale_ok', '=', true],
+];
+
+async function fetchAll(env, model, domain, fields, lang) {
   const rows = [];
   let offset = 0;
   for (let page = 0; page < MAX_PRODUCT_PAGES; page += 1) {
     const batch = await searchRead(
       env,
-      'product.template',
+      model,
       domain,
       fields,
       PRODUCT_PAGE_SIZE,
       offset,
       'id asc',
+      lang ? { lang } : undefined,
     );
     if (!Array.isArray(batch) || batch.length === 0) {
       break;
@@ -243,11 +274,74 @@ async function fetchAllProducts(env) {
   return rows;
 }
 
+async function fetchProducts(env, fields, lang) {
+  try {
+    return await fetchAll(env, 'product.template', PRODUCT_DOMAIN, fields, lang);
+  } catch (error) {
+    const optional = fields.filter((field) => !LIST_FIELDS.includes(field) && !DETAIL_REQUIRED_FIELDS.includes(field));
+    if (optional.length === 0) {
+      throw error;
+    }
+    console.log(`[catalog] retrying without optional fields: ${optional.join(', ')}`);
+    const reduced = fields.filter((field) => !optional.includes(field));
+    return fetchAll(env, 'product.template', PRODUCT_DOMAIN, reduced, lang);
+  }
+}
+
+function tagNames(ids, tagsById) {
+  if (!Array.isArray(ids)) {
+    return [];
+  }
+  return ids
+    .map((id) => tagsById.get(id))
+    .filter((name) => typeof name === 'string' && name.length > 0);
+}
+
+function ribbonName(value) {
+  if (Array.isArray(value) && value.length > 1) {
+    const name = String(value[1] || '').trim();
+    return name || null;
+  }
+  return null;
+}
+
+/**
+ * The catalogue list: one light row per product, with both language names.
+ * Detail (descriptions, all images, sizes, colours) lives in /product.
+ */
 async function buildCatalog(env) {
-  const [rows, publicCategories] = await Promise.all([
-    fetchAllProducts(env),
-    searchRead(env, 'product.public.category', [], ['id', 'name'], 200, 0, 'id asc'),
+  const [rows, englishNames, publicCategories] = await Promise.all([
+    fetchProducts(env, [...LIST_FIELDS, ...LIST_OPTIONAL_FIELDS], LANG_AR),
+    fetchProducts(env, ['id', 'name'], LANG_EN),
+    searchRead(env, 'product.public.category', [], ['id', 'name'], 200, 0, 'id asc', {
+      lang: LANG_AR,
+    }),
   ]);
+
+  const englishById = new Map((englishNames || []).map((row) => [row.id, row.name]));
+
+  const tagIds = new Set();
+  for (const row of rows) {
+    for (const id of row.product_tag_ids || []) {
+      tagIds.add(id);
+    }
+  }
+  const tagsById = new Map();
+  if (tagIds.size > 0) {
+    const tags = await searchRead(
+      env,
+      'product.tag',
+      [['id', 'in', [...tagIds]]],
+      ['id', 'name'],
+      tagIds.size,
+      0,
+      'id asc',
+      { lang: LANG_AR },
+    );
+    for (const tag of tags || []) {
+      tagsById.set(tag.id, tag.name);
+    }
+  }
 
   const publicByName = new Map();
   for (const category of publicCategories || []) {
@@ -274,19 +368,197 @@ async function buildCatalog(env) {
         name: ownName || `Category ${categoryId}`,
       });
     }
+    const nameAr = String(row.name || '').trim();
+    const nameEn = String(englishById.get(row.id) || '').trim() || nameAr;
     return {
       id: row.id,
-      name: row.name,
+      name: nameAr,
+      name_ar: nameAr,
+      name_en: nameEn,
       price: row.list_price,
       image_url: imageUrl(env, row.id),
       category: categoryId || null,
       sku: row.default_code || '',
+      ribbon: ribbonName(row.website_ribbon_id),
+      tags: tagNames(row.product_tag_ids, tagsById),
     };
   });
 
   return {
     products,
     categories: [...categories.values()].sort((a, b) => a.id - b.id),
+  };
+}
+
+async function readProduct(env, id, lang, fields) {
+  return call(
+    env,
+    'product.template',
+    'read',
+    { ids: [id], fields, context: { lang } },
+    [[id]],
+    { fields, context: { lang } },
+  );
+}
+
+/** One product with everything the product screen needs, in both languages. */
+async function getProductDetail(env, id) {
+  let records;
+  let fields = DETAIL_FIELDS;
+  try {
+    records = await readProduct(env, id, LANG_AR, fields);
+  } catch (error) {
+    console.log(`[product] retrying without optional fields: ${error && error.message}`);
+    fields = DETAIL_REQUIRED_FIELDS;
+    records = await readProduct(env, id, LANG_AR, fields);
+  }
+  if (!Array.isArray(records) || records.length === 0) {
+    return null;
+  }
+  const ar = records[0];
+  let en = ar;
+  try {
+    const english = await readProduct(env, id, LANG_EN, fields);
+    if (Array.isArray(english) && english.length > 0) {
+      en = english[0];
+    }
+  } catch (error) {
+    console.log(`[product] english read failed: ${error && error.message}`);
+  }
+
+  const images = [`${odooBase(env)}/web/image/product.template/${id}/image_1920`];
+  const extraIds = ar.product_template_image_ids;
+  if (Array.isArray(extraIds) && extraIds.length > 0) {
+    const extra = await searchRead(
+      env,
+      'product.image',
+      [['id', 'in', extraIds]],
+      ['id'],
+      extraIds.length,
+      0,
+      'id asc',
+    );
+    for (const image of extra || []) {
+      images.push(`${odooBase(env)}/web/image/product.image/${image.id}/image_1024`);
+    }
+  }
+
+  const sizes = [];
+  const colors = [];
+  const attributes = [];
+  const lineIds = ar.attribute_line_ids;
+  if (Array.isArray(lineIds) && lineIds.length > 0) {
+    const lines = await searchRead(
+      env,
+      'product.template.attribute.line',
+      [['id', 'in', lineIds]],
+      ['attribute_id', 'value_ids'],
+      lineIds.length,
+      0,
+      'id asc',
+      { lang: LANG_AR },
+    );
+    const valueIds = [];
+    for (const line of lines || []) {
+      for (const valueId of line.value_ids || []) {
+        valueIds.push(valueId);
+      }
+    }
+    const valuesById = new Map();
+    if (valueIds.length > 0) {
+      const values = await searchRead(
+        env,
+        'product.attribute.value',
+        [['id', 'in', valueIds]],
+        ['id', 'name'],
+        valueIds.length,
+        0,
+        'id asc',
+        { lang: LANG_AR },
+      );
+      for (const value of values || []) {
+        valuesById.set(value.id, value.name);
+      }
+    }
+    for (const line of lines || []) {
+      const attributeName = pairLabel(line.attribute_id);
+      const values = (line.value_ids || [])
+        .map((valueId) => valuesById.get(valueId))
+        .filter(Boolean);
+      if (values.length === 0) {
+        continue;
+      }
+      attributes.push({ name: attributeName, values });
+      const key = nameKey(attributeName);
+      if (key.includes('size') || key.includes('مقاس')) {
+        sizes.push(...values);
+      } else if (key.includes('color') || key.includes('colour') || key.includes('لون')) {
+        colors.push(...values);
+      }
+    }
+  }
+
+  let tags = [];
+  if (Array.isArray(ar.product_tag_ids) && ar.product_tag_ids.length > 0) {
+    const tagRows = await searchRead(
+      env,
+      'product.tag',
+      [['id', 'in', ar.product_tag_ids]],
+      ['id', 'name'],
+      ar.product_tag_ids.length,
+      0,
+      'id asc',
+      { lang: LANG_AR },
+    );
+    tags = (tagRows || []).map((tag) => tag.name);
+  }
+
+  const publicCategories = await searchRead(
+    env,
+    'product.public.category',
+    [],
+    ['id', 'name'],
+    200,
+    0,
+    'id asc',
+    { lang: LANG_AR },
+  );
+  const publicByName = new Map();
+  for (const category of publicCategories || []) {
+    const key = nameKey(category.name);
+    if (key && !publicByName.has(key)) {
+      publicByName.set(key, category);
+    }
+  }
+  const ownName = pairLabel(ar.categ_id);
+  const matched = ownName ? publicByName.get(nameKey(ownName)) : null;
+  const categoryId = matched
+    ? matched.id
+    : firstId(ar.public_categ_ids) || firstId(ar.categ_id) || null;
+
+  const nameAr = String(ar.name || '').trim();
+  const nameEn = String(en.name || '').trim() || nameAr;
+
+  return {
+    id: ar.id,
+    name: nameAr,
+    name_ar: nameAr,
+    name_en: nameEn,
+    price: ar.list_price,
+    sku: ar.default_code || '',
+    image_url: images[0],
+    images,
+    category: categoryId,
+    categories: matched ? [{ id: matched.id, name: matched.name }] : [],
+    ribbon: ribbonName(ar.website_ribbon_id),
+    tags,
+    description_short_ar: String(ar.description_sale || '').trim(),
+    description_short_en: String(en.description_sale || '').trim(),
+    description_long_ar: String(ar.website_description || '').trim(),
+    description_long_en: String(en.website_description || '').trim(),
+    sizes,
+    colors,
+    attributes,
   };
 }
 
@@ -306,6 +578,52 @@ async function catalog(env, ctx) {
   });
   ctx.waitUntil(cache.put(key, stored));
   return data;
+}
+
+/** One sales order with its lines, read back from Odoo by name. */
+async function getOrder(env, name) {
+  const orders = await searchRead(
+    env,
+    'sale.order',
+    [['name', '=', name]],
+    ['id', 'name', 'state', 'date_order', 'partner_id', 'amount_untaxed', 'amount_tax', 'amount_total', 'currency_id', 'order_line'],
+    1,
+    0,
+    'id desc',
+  );
+  if (!Array.isArray(orders) || orders.length === 0) {
+    return null;
+  }
+  const order = orders[0];
+  const lines = await searchRead(
+    env,
+    'sale.order.line',
+    [['order_id', '=', order.id]],
+    ['id', 'product_id', 'name', 'product_uom_qty', 'price_unit', 'price_subtotal'],
+    order.order_line ? order.order_line.length : 100,
+    0,
+    'id asc',
+  );
+  return {
+    id: order.id,
+    name: order.name,
+    state: order.state,
+    date_order: order.date_order,
+    partner: pairLabel(order.partner_id),
+    partner_id: firstId(order.partner_id),
+    currency: pairLabel(order.currency_id),
+    amount_untaxed: order.amount_untaxed,
+    amount_tax: order.amount_tax,
+    amount_total: order.amount_total,
+    lines: (lines || []).map((line) => ({
+      product: pairLabel(line.product_id),
+      product_id: firstId(line.product_id),
+      description: line.name,
+      qty: line.product_uom_qty,
+      price_unit: line.price_unit,
+      subtotal: line.price_subtotal,
+    })),
+  };
 }
 
 async function createOrder(env, payload) {
@@ -345,14 +663,14 @@ async function createOrder(env, payload) {
     ]);
     const variantId =
       templates.length > 0 ? firstId(templates[0].product_variant_id) : null;
-    orderLines.push([
-      0,
-      0,
-      {
-        product_id: variantId || item.product_id,
-        product_uom_qty: item.qty || 1,
-      },
-    ]);
+    const line = {
+      product_id: variantId || item.product_id,
+      product_uom_qty: item.qty || 1,
+    };
+    if (typeof item.price === 'number' && Number.isFinite(item.price) && item.price >= 0) {
+      line.price_unit = item.price;
+    }
+    orderLines.push([0, 0, line]);
   }
 
   const orderId = await createRecord(env, 'sale.order', {
@@ -381,9 +699,31 @@ export default {
         const data = await catalog(env, ctx);
         return cors(json(data.products));
       }
+      if (url.pathname === '/product' && request.method === 'GET') {
+        const id = Number.parseInt(url.searchParams.get('id') || '', 10);
+        if (!Number.isFinite(id) || id <= 0) {
+          return cors(json({ error: 'id is required' }, 400));
+        }
+        const product = await getProductDetail(env, id);
+        if (!product) {
+          return cors(json({ error: 'Product not found' }, 404));
+        }
+        return cors(json(product));
+      }
       if (url.pathname === '/categories' && request.method === 'GET') {
         const data = await catalog(env, ctx);
         return cors(json(data.categories));
+      }
+      if (url.pathname === '/order' && request.method === 'GET') {
+        const name = String(url.searchParams.get('name') || '').trim();
+        if (!name) {
+          return cors(json({ error: 'name is required' }, 400));
+        }
+        const order = await getOrder(env, name);
+        if (!order) {
+          return cors(json({ error: 'Order not found' }, 404));
+        }
+        return cors(json(order));
       }
       if (url.pathname === '/orders' && request.method === 'POST') {
         const payload = await request.json();
