@@ -37,7 +37,13 @@ test('products fall back to legacy jsonrpc and map the payload', async () => {
     if (params.service === 'common') {
       return jsonrpc(7);
     }
-    assert.equal(params.args[3], 'product.template');
+    const model = params.args[3];
+    const context = (params.args[6] && params.args[6].context) || {};
+    if (model === 'product.public.category') {
+      const name = context.lang === 'en_US' ? 'Electronics' : 'إلكترونيات';
+      return jsonrpc([{ id: 3, name }]);
+    }
+    assert.equal(model, 'product.template');
     return jsonrpc([
       {
         id: 12,
@@ -67,6 +73,14 @@ test('products fall back to legacy jsonrpc and map the payload', async () => {
   assert.match(products[0].image_url, /web\/image\/product\.template\/12/);
   assert.ok(calls.some((url) => url.includes('/json/2/product.template/search_read')));
   assert.ok(calls.some((url) => url.endsWith('/jsonrpc')));
+
+  const categories = await (
+    await worker.fetch(new Request('https://api.test/categories'), env, ctx)
+  ).json();
+  assert.equal(categories.length, 1);
+  assert.equal(categories[0].id, 3);
+  assert.equal(categories[0].name_ar, 'إلكترونيات');
+  assert.equal(categories[0].name_en, 'Electronics');
 });
 
 test('orders create the partner, the variant line and the sale order', async () => {
