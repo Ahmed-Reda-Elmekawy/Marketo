@@ -20,7 +20,7 @@ import '../cubit/catalog_state.dart';
 /// Categories tab (frame 18): every catalogue category as a tile with its
 /// real product count, searchable in place.
 class CategoriesPage extends StatefulWidget {
-  const CategoriesPage({super.key});
+  CategoriesPage({super.key});
 
   @override
   State<CategoriesPage> createState() => _CategoriesPageState();
@@ -69,7 +69,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     Expanded(
                       child: Text(
                         l10n.t('categories.01'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink,
@@ -98,7 +98,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     onChanged: (String value) => setState(() => _query = value),
                     decoration: InputDecoration(
                       hintText: l10n.t('categories.02'),
-                      prefixIcon: const Icon(
+                      prefixIcon: Icon(
                         Icons.search,
                         size: 20,
                         color: AppColors.muted,
@@ -110,23 +110,23 @@ class _CategoriesPageState extends State<CategoriesPage> {
                                 _searchController.clear();
                                 setState(() => _query = '');
                               },
-                              icon: const Icon(Icons.close, size: 18),
+                              icon: Icon(Icons.close, size: 18),
                             ),
                     ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: 16),
               SectionHeader(
                 title: l10n.t('categories.03'),
                 actionLabel: l10n.categoriesCount(state.categories.length),
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Expanded(
                 child: _body(context, state, categories, l10n, language),
               ),
@@ -146,7 +146,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
   ) {
     if (state.status == CatalogStatus.loading ||
         state.status == CatalogStatus.initial) {
-      return const ProductGridSkeleton(itemCount: 6);
+      return ProductGridSkeleton(itemCount: 6);
     }
     if (state.status == CatalogStatus.error) {
       return ErrorState(
@@ -175,7 +175,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
         AppSpacing.xl,
         AppSpacing.xl,
       ),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,
@@ -215,21 +215,21 @@ class _CategoriesPageState extends State<CategoriesPage> {
                       color: AppColors.accent,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: Text(
                       category.name(language),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
                     category.productCount == 1
                         ? l10n.t('categories.productCountOne')
@@ -239,7 +239,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                               'n': l10n.amount(category.productCount),
                             },
                           ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,

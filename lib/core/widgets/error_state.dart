@@ -6,7 +6,7 @@ import 'primary_button.dart';
 
 /// Designed error state with a 72 pt circle and a retry action.
 class ErrorState extends StatelessWidget {
-  const ErrorState({
+  ErrorState({
     required this.message,
     required this.retryLabel,
     required this.onRetry,
@@ -30,42 +30,42 @@ class ErrorState extends StatelessWidget {
             Container(
               width: 72,
               height: 72,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.soft,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.cloud_off_outlined,
                 size: 32,
                 color: AppColors.muted,
               ),
             ),
-            const SizedBox(height: AppSpacing.md),
+            SizedBox(height: AppSpacing.md),
             if (title != null) ...<Widget>[
               Text(
                 title!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
                   color: AppColors.ink,
                 ),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: 6),
             ],
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.muted,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
                 height: 1.7,
               ),
             ),
-            const SizedBox(height: AppSpacing.lg),
+            SizedBox(height: AppSpacing.lg),
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 220),
+              constraints: BoxConstraints(maxWidth: 220),
               child: PrimaryButton(
                 label: retryLabel,
                 accent: true,

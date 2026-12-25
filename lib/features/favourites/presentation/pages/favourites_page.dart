@@ -21,7 +21,7 @@ enum _FavouriteFilter { all, under500, onSale }
 /// Favourites (frame 24 + empty state frame 25): saved catalogue products in
 /// the same card grid as Home.
 class FavouritesPage extends StatefulWidget {
-  const FavouritesPage({super.key});
+  FavouritesPage({super.key});
 
   @override
   State<FavouritesPage> createState() => _FavouritesPageState();
@@ -65,7 +65,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                           : l10n.t('favourites.itemCount', args: <String, String>{
                               'n': l10n.amount(count),
                             }),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: AppColors.muted,
@@ -75,7 +75,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                 ),
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: 4),
             SizedBox(
               height: 34,
               child: ListView(
@@ -87,14 +87,14 @@ class _FavouritesPageState extends State<FavouritesPage> {
                     selected: _filter == _FavouriteFilter.all,
                     onTap: () => setState(() => _filter = _FavouriteFilter.all),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   FilterPill(
                     label: l10n.t('favourites.04'),
                     selected: _filter == _FavouriteFilter.under500,
                     onTap: () =>
                         setState(() => _filter = _FavouriteFilter.under500),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: 8),
                   FilterPill(
                     label: l10n.t('favourites.05'),
                     selected: _filter == _FavouriteFilter.onSale,
@@ -104,13 +104,13 @@ class _FavouritesPageState extends State<FavouritesPage> {
                 ],
               ),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             Expanded(
               child: BlocBuilder<CatalogCubit, CatalogState>(
                 builder: (BuildContext context, CatalogState state) {
                   if (state.status == CatalogStatus.loading ||
                       state.status == CatalogStatus.initial) {
-                    return const ProductGridSkeleton();
+                    return ProductGridSkeleton();
                   }
                   if (state.status == CatalogStatus.error) {
                     return ErrorState(
@@ -152,7 +152,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                       return GridView.builder(
                         padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
+                            SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           mainAxisSpacing: AppSpacing.md,
                           crossAxisSpacing: AppSpacing.md,

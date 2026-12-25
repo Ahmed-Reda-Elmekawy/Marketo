@@ -21,7 +21,7 @@ import '../widgets/profile_photo_sheet.dart';
 /// My account (frame 26): profile card, stats, the seven menu rows, sign-out
 /// and the profile-photo / edit sheets.
 class AccountPage extends StatelessWidget {
-  const AccountPage({super.key});
+  AccountPage({super.key});
 
   Future<void> _pickPhoto(BuildContext context, String currentPath) async {
     final String? path = await showProfilePhotoSheet(
@@ -59,21 +59,21 @@ class AccountPage extends StatelessWidget {
               controller: name,
               label: l10n.t('account.name'),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             AppTextField(
               controller: email,
               label: l10n.t('account.email'),
               ltr: true,
               keyboardType: TextInputType.emailAddress,
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             AppTextField(
               controller: phone,
               label: l10n.t('account.phone'),
               ltr: true,
               keyboardType: TextInputType.phone,
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             PrimaryButton(
               label: l10n.t('account.save'),
               onPressed: () async {
@@ -119,7 +119,7 @@ class AccountPage extends StatelessWidget {
                       Expanded(
                         child: Text(
                           l10n.t('account.title'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 19,
                             fontWeight: FontWeight.w700,
                             color: AppColors.ink,
@@ -133,7 +133,7 @@ class AccountPage extends StatelessWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   if (!signedIn)
                     AppCard(
                       padding: const EdgeInsets.all(14),
@@ -145,33 +145,33 @@ class AccountPage extends StatelessWidget {
                               Container(
                                 width: 56,
                                 height: 56,
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   color: AppColors.accentTint,
                                   shape: BoxShape.circle,
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.person_outline_rounded,
                                   size: 30,
                                   color: AppColors.accent,
                                 ),
                               ),
-                              const SizedBox(width: 12),
+                              SizedBox(width: 12),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: <Widget>[
                                     Text(
                                       l10n.t('account.guest'),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 14,
                                         fontWeight: FontWeight.w800,
                                         color: AppColors.ink,
                                       ),
                                     ),
-                                    const SizedBox(height: 2),
+                                    SizedBox(height: 2),
                                     Text(
                                       l10n.t('account.guestHint'),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 11,
                                         fontWeight: FontWeight.w600,
                                         color: AppColors.muted,
@@ -183,19 +183,19 @@ class AccountPage extends StatelessWidget {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 14),
+                          SizedBox(height: 14),
                           PrimaryButton(
                             label: l10n.t('account.signIn'),
                             onPressed: () => context.push(AppRoutes.signIn),
                           ),
-                          const SizedBox(height: 6),
+                          SizedBox(height: 6),
                           Center(
                             child: TextButton(
                               onPressed: () =>
                                   context.push(AppRoutes.createAccount),
                               child: Text(
                                 l10n.t('account.createAccount'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.accent,
@@ -219,7 +219,7 @@ class AccountPage extends StatelessWidget {
                                 Container(
                                   width: 56,
                                   height: 56,
-                                  decoration: const BoxDecoration(
+                                  decoration: BoxDecoration(
                                     color: AppColors.accentTint,
                                     shape: BoxShape.circle,
                                   ),
@@ -229,7 +229,7 @@ class AccountPage extends StatelessWidget {
                                           File(avatar),
                                           fit: BoxFit.cover,
                                         )
-                                      : const Icon(
+                                      : Icon(
                                           Icons.person_rounded,
                                           size: 30,
                                           color: AppColors.accent,
@@ -249,7 +249,7 @@ class AccountPage extends StatelessWidget {
                                         width: 2,
                                       ),
                                     ),
-                                    child: const Icon(
+                                    child: Icon(
                                       Icons.camera_alt_rounded,
                                       size: 11,
                                       color: Colors.white,
@@ -259,7 +259,7 @@ class AccountPage extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,13 +268,13 @@ class AccountPage extends StatelessWidget {
                                   account.account?.name ?? '',
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.ink,
                                   ),
                                 ),
-                                const SizedBox(height: 2),
+                                SizedBox(height: 2),
                                 Text(
                                   (account.account?.email ?? '').isNotEmpty
                                       ? account.account!.email
@@ -282,7 +282,7 @@ class AccountPage extends StatelessWidget {
                                   textDirection: TextDirection.ltr,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.muted,
@@ -308,7 +308,7 @@ class AccountPage extends StatelessWidget {
                               ),
                               child: Text(
                                 l10n.t('account.edit'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.accent,
@@ -319,7 +319,7 @@ class AccountPage extends StatelessWidget {
                         ],
                       ),
                     ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   AppCard(
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Row(
@@ -328,7 +328,7 @@ class AccountPage extends StatelessWidget {
                           value: l10n.amount(account.orders.length),
                           label: l10n.t('my-account.04'),
                         ),
-                        const SizedBox(
+                        SizedBox(
                           height: 28,
                           child: VerticalDivider(
                             width: 1,
@@ -339,7 +339,7 @@ class AccountPage extends StatelessWidget {
                           value: l10n.amount(account.addresses.length),
                           label: l10n.t('my-account.05'),
                         ),
-                        const SizedBox(
+                        SizedBox(
                           height: 28,
                           child: VerticalDivider(
                             width: 1,
@@ -353,7 +353,7 @@ class AccountPage extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   AppCard(
                     padding: const EdgeInsets.symmetric(vertical: 2),
                     child: Column(
@@ -399,7 +399,7 @@ class AccountPage extends StatelessWidget {
                     ),
                   ),
                   if (signedIn) ...<Widget>[
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     AppCard(
                       padding: EdgeInsets.zero,
                       child: InkWell(
@@ -417,15 +417,15 @@ class AccountPage extends StatelessWidget {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: <Widget>[
-                              const Icon(
+                              Icon(
                                 Icons.logout_rounded,
                                 size: 17,
                                 color: AppColors.error,
                               ),
-                              const SizedBox(width: 8),
+                              SizedBox(width: 8),
                               Text(
                                 l10n.t('account.signOut'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.error,
@@ -461,16 +461,16 @@ class _Stat extends StatelessWidget {
           Text(
             value,
             textDirection: TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
               color: AppColors.ink,
             ),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: 2),
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w600,
               color: AppColors.muted,
@@ -508,11 +508,11 @@ class _MenuRow extends StatelessWidget {
           child: Row(
             children: <Widget>[
               IconTile(icon: icon),
-              const SizedBox(width: 10),
+              SizedBox(width: 10),
               Expanded(
                 child: Text(
                   label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.ink,
@@ -522,13 +522,13 @@ class _MenuRow extends StatelessWidget {
               if (value != null) ...<Widget>[
                 Text(
                   value!,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: AppColors.muted,
                   ),
                 ),
-                const SizedBox(width: 4),
+                SizedBox(width: 4),
               ],
               Icon(
                 Directionality.of(context) == TextDirection.rtl
@@ -548,7 +548,7 @@ class _MenuRow extends StatelessWidget {
     return Column(
       children: <Widget>[
         row,
-        const Padding(
+        Padding(
           padding: EdgeInsets.symmetric(horizontal: 12),
           child: Divider(height: 1, color: Color(0xFFF1F5F9)),
         ),

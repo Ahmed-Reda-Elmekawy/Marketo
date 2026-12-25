@@ -1,6 +1,6 @@
 /// The shopper profile stored locally on the device.
 class UserProfile {
-  const UserProfile({
+  UserProfile({
     required this.name,
     this.email = '',
     this.phone = '',

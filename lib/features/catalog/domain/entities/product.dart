@@ -3,7 +3,7 @@
 /// The entity is transport-free: the same object is produced by the bundled
 /// catalogue and, later, by the Odoo data source.
 class Product {
-  const Product({
+  Product({
     required this.id,
     required this.categoryId,
     required this.nameEn,

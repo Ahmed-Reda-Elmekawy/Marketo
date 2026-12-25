@@ -5,7 +5,7 @@ import '../../../../core/widgets/app_header.dart';
 /// Category filter chip (34 pt pill). The icon is optional so the home row
 /// can stay text-only like the frames.
 class CategoryChip extends StatelessWidget {
-  const CategoryChip({
+  CategoryChip({
     required this.label,
     required this.selected,
     required this.onTap,

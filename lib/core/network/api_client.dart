@@ -51,7 +51,7 @@ class ApiClient {
     try {
       return jsonDecode(response.body);
     } on FormatException {
-      throw const ParsingException('The API answered with a non JSON body');
+      throw ParsingException('The API answered with a non JSON body');
     }
   }
 

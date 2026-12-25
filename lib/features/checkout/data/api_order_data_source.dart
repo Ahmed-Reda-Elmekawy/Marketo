@@ -5,7 +5,7 @@ import '../../cart/domain/entities/cart_item.dart';
 /// Sends the order to the Marketo API worker, which creates the partner and
 /// the sales order in Odoo.
 class ApiOrderDataSource {
-  const ApiOrderDataSource({required this.client});
+  ApiOrderDataSource({required this.client});
 
   final ApiClient client;
 
@@ -29,6 +29,7 @@ class ApiOrderDataSource {
           <String, dynamic>{
             'product_id': int.tryParse(item.product.id) ?? 0,
             'qty': item.quantity,
+            'price': item.product.price,
           },
       ],
       'payment_method': paymentMethod,
@@ -40,6 +41,6 @@ class ApiOrderDataSource {
         return orderName;
       }
     }
-    throw const ParsingException('The API did not return an order number');
+    throw ParsingException('The API did not return an order number');
   }
 }

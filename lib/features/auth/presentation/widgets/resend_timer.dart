@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// 42-second resend countdown shared by the verification screens.
 class ResendTimer extends StatefulWidget {
-  const ResendTimer({
+  ResendTimer({
     required this.builder,
     this.seconds = 42,
     this.onResend,
@@ -33,7 +33,7 @@ class ResendTimerState extends State<ResendTimer> {
   void _start() {
     _timer?.cancel();
     _remaining = widget.seconds;
-    _timer = Timer.periodic(const Duration(seconds: 1), (Timer timer) {
+    _timer = Timer.periodic(Duration(seconds: 1), (Timer timer) {
       if (!mounted) {
         timer.cancel();
         return;

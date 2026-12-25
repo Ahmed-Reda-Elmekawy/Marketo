@@ -4,7 +4,7 @@ import '../../domain/entities/product.dart';
 enum CatalogStatus { initial, loading, ready, error }
 
 class CatalogState {
-  const CatalogState({
+  CatalogState({
     this.status = CatalogStatus.initial,
     this.categories = const <Category>[],
     this.products = const <Product>[],

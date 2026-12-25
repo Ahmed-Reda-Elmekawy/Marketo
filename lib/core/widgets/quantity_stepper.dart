@@ -7,7 +7,7 @@ import '../theme/app_colors.dart';
 /// The control is 34 pt high with 32 pt sides; a null callback disables
 /// that side.
 class QuantityStepper extends StatelessWidget {
-  const QuantityStepper({
+  QuantityStepper({
     required this.value,
     required this.onIncrement,
     required this.onDecrement,
@@ -41,7 +41,7 @@ class QuantityStepper extends StatelessWidget {
               '$value',
               textAlign: TextAlign.center,
               textDirection: TextDirection.ltr,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 13.5,
                 color: AppColors.ink,

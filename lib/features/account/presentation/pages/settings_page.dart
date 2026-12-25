@@ -8,6 +8,7 @@ import '../../../../core/widgets/app_header.dart';
 import '../../../../core/widgets/app_sheet.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/theme/theme_cubit.dart';
 import '../../../../l10n/language_sheet.dart';
 import '../cubit/account_cubit.dart';
 import '../cubit/account_state.dart';
@@ -15,7 +16,7 @@ import '../cubit/account_state.dart';
 /// Settings (screen 31): notification toggles (saved on device), language
 /// row opening the language sheet, and about rows. No dark-mode switch.
 class SettingsPage extends StatelessWidget {
-  const SettingsPage({super.key});
+  SettingsPage({super.key});
 
   void _showDocument(BuildContext context, AppLocalizations l10n, String title) {
     showAppSheet<void>(
@@ -26,18 +27,18 @@ class SettingsPage extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             SheetTitle(title: title),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               l10n.t('settings.unavailable'),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: AppColors.muted,
                 height: 1.7,
               ),
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             SecondaryButton(
               label: l10n.t('common.close'),
               onPressed: () => Navigator.of(sheetContext).pop(),
@@ -86,7 +87,7 @@ class SettingsPage extends StatelessWidget {
                               value: state.notifyOrders,
                               onChanged: cubit.setNotifyOrders,
                             ),
-                            const Divider(
+                            Divider(
                               height: 1,
                               indent: 14,
                               endIndent: 14,
@@ -101,12 +102,12 @@ class SettingsPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: Text(
                           l10n.t('settings.notificationsOff'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.subtle,
@@ -114,7 +115,20 @@ class SettingsPage extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
+                      _SectionLabel(l10n.t('settings.appearance')),
+                      AppCard(
+                        radius: 16,
+                        padding: EdgeInsets.zero,
+                        child: _ToggleRow(
+                          label: l10n.t('settings.darkMode'),
+                          value: context.watch<ThemeCubit>().isDark,
+                          onChanged: (bool value) =>
+                              context.read<ThemeCubit>().setDark(value),
+                          showDivider: false,
+                        ),
+                      ),
+                      SizedBox(height: 16),
                       _SectionLabel(l10n.t('settings.language')),
                       AppCard(
                         radius: 16,
@@ -126,7 +140,7 @@ class SettingsPage extends StatelessWidget {
                           showDivider: false,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      SizedBox(height: 16),
                       _SectionLabel(l10n.t('settings.about')),
                       AppCard(
                         radius: 16,
@@ -182,7 +196,7 @@ class _SectionLabel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: AppColors.muted,
@@ -218,7 +232,7 @@ class _ToggleRow extends StatelessWidget {
                 Expanded(
                   child: Text(
                     label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.ink,
@@ -231,7 +245,7 @@ class _ToggleRow extends StatelessWidget {
                   activeThumbColor: Colors.white,
                   activeTrackColor: AppColors.accent,
                   inactiveThumbColor: Colors.white,
-                  inactiveTrackColor: const Color(0xFFCBD5E1),
+                  inactiveTrackColor: Color(0xFFCBD5E1),
                   trackOutlineColor:
                       const WidgetStatePropertyAll<Color>(Colors.transparent),
                 ),
@@ -240,7 +254,7 @@ class _ToggleRow extends StatelessWidget {
           ),
         ),
         if (showDivider)
-          const Divider(
+          Divider(
             height: 1,
             indent: 14,
             endIndent: 14,
@@ -281,7 +295,7 @@ class _LinkRow extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.ink,
@@ -293,13 +307,13 @@ class _LinkRow extends StatelessWidget {
                       value!,
                       textDirection:
                           ltrValue ? TextDirection.ltr : null,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: AppColors.muted,
                       ),
                     ),
-                    const SizedBox(width: 4),
+                    SizedBox(width: 4),
                   ],
                   if (onTap != null)
                     Icon(
@@ -315,7 +329,7 @@ class _LinkRow extends StatelessWidget {
           ),
         ),
         if (showDivider)
-          const Divider(
+          Divider(
             height: 1,
             indent: 14,
             endIndent: 14,

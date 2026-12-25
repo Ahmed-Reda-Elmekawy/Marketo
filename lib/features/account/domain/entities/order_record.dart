@@ -1,7 +1,7 @@
 /// One line of a placed order, kept as a snapshot so a later price change
 /// never rewrites history.
 class OrderLine {
-  const OrderLine({
+  OrderLine({
     required this.productId,
     required this.nameAr,
     required this.nameEn,
@@ -43,7 +43,7 @@ class OrderLine {
 
 /// A locally saved order placed from this device.
 class OrderRecord {
-  const OrderRecord({
+  OrderRecord({
     required this.id,
     required this.orderNumber,
     required this.createdAt,

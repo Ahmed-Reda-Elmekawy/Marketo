@@ -14,7 +14,7 @@ import '../../../account/presentation/cubit/account_cubit.dart';
 /// Success (frame 23): confirms the placed order with its number, ETA and
 /// money summary. Cash on delivery is the only payment method.
 class SuccessPage extends StatelessWidget {
-  const SuccessPage({this.order, this.orderNumber = '', super.key});
+  SuccessPage({this.order, this.orderNumber = '', super.key});
 
   final OrderRecord? order;
   final String orderNumber;
@@ -54,7 +54,7 @@ class SuccessPage extends StatelessWidget {
                             child: Container(
                               width: 88,
                               height: 88,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 color: AppColors.successTint,
                                 shape: BoxShape.circle,
                               ),
@@ -62,11 +62,11 @@ class SuccessPage extends StatelessWidget {
                               child: Container(
                                 width: 60,
                                 height: 60,
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   color: AppColors.success,
                                   shape: BoxShape.circle,
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.check_rounded,
                                   size: 30,
                                   color: Colors.white,
@@ -74,28 +74,28 @@ class SuccessPage extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
                           Text(
                             l10n.t('success.title'),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 21,
                               fontWeight: FontWeight.w800,
                               color: AppColors.ink,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          SizedBox(height: 8),
                           Text(
                             '${l10n.t('success.body')} ${l10n.t('success.thanks')}',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
                               height: 1.7,
                             ),
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 14,
@@ -110,20 +110,20 @@ class SuccessPage extends StatelessWidget {
                               children: <Widget>[
                                 Text(
                                   l10n.t('success.orderNo'),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.muted,
                                   ),
                                 ),
-                                const SizedBox(width: 8),
+                                SizedBox(width: 8),
                                 Flexible(
                                   child: Text(
                                     '#${record.orderNumber}',
                                     textDirection: TextDirection.ltr,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w800,
                                       color: AppColors.ink,
@@ -133,7 +133,7 @@ class SuccessPage extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          SizedBox(height: 12),
                           AppCard(
                             child: Row(
                               children: <Widget>[
@@ -144,13 +144,13 @@ class SuccessPage extends StatelessWidget {
                                     color: AppColors.accentTint,
                                     borderRadius: BorderRadius.circular(10),
                                   ),
-                                  child: const Icon(
+                                  child: Icon(
                                     Icons.local_shipping_outlined,
                                     size: 19,
                                     color: AppColors.accent,
                                   ),
                                 ),
-                                const SizedBox(width: 12),
+                                SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -158,16 +158,16 @@ class SuccessPage extends StatelessWidget {
                                     children: <Widget>[
                                       Text(
                                         l10n.t('success.eta'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w600,
                                           color: AppColors.muted,
                                         ),
                                       ),
-                                      const SizedBox(height: 2),
+                                      SizedBox(height: 2),
                                       Text(
                                         l10n.t('success.etaValue'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.ink,
@@ -179,7 +179,7 @@ class SuccessPage extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 12),
+                          SizedBox(height: 12),
                           AppCard(
                             padding: const EdgeInsets.all(14),
                             child: Column(
@@ -188,29 +188,29 @@ class SuccessPage extends StatelessWidget {
                                   label: l10n.t('success.products'),
                                   value: l10n.itemsCount(record.itemCount),
                                 ),
-                                const SizedBox(height: 10),
+                                SizedBox(height: 10),
                                 _SummaryRow(
                                   label: l10n.t('success.payment'),
                                   value: l10n.t('checkout.cod'),
                                 ),
-                                const SizedBox(height: 10),
+                                SizedBox(height: 10),
                                 _SummaryRow(
                                   label: l10n.t('success.discount'),
                                   value: l10n.t('checkout.none'),
                                 ),
-                                const SizedBox(height: 10),
+                                SizedBox(height: 10),
                                 _SummaryRow(
                                   label: l10n.t('success.shipping'),
                                   value: record.shipping == 0
                                       ? l10n.t('checkout.09')
                                       : l10n.money(record.shipping),
                                 ),
-                                const SizedBox(height: 12),
-                                const Divider(
+                                SizedBox(height: 12),
+                                Divider(
                                   height: 1,
                                   color: AppColors.border,
                                 ),
-                                const SizedBox(height: 12),
+                                SizedBox(height: 12),
                                 _SummaryRow(
                                   label: l10n.t('success.totalDue'),
                                   bold: true,
@@ -234,7 +234,7 @@ class SuccessPage extends StatelessWidget {
                               AppRoutes.orderTrackingPath(record.id),
                             ),
                           ),
-                          const SizedBox(height: 10),
+                          SizedBox(height: 10),
                           SecondaryButton(
                             label: l10n.t('success.continue'),
                             onPressed: () => context.go(AppRoutes.catalog),

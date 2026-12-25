@@ -67,10 +67,10 @@ class _LanguageRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return SheetRow(
       title: label,
-      leading: const SizedBox(width: 0),
+      leading: SizedBox(width: 0),
       onTap: onTap,
       trailing: selected
-          ? const Icon(
+          ? Icon(
               Icons.check_rounded,
               size: 20,
               color: AppColors.accent,

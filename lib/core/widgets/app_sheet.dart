@@ -21,7 +21,7 @@ Future<T?> showAppSheet<T>({
           bottom: MediaQuery.viewInsetsOf(sheetContext).bottom,
         ),
         child: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.card,
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(AppSpacing.radiusSheet),
@@ -32,7 +32,7 @@ Future<T?> showAppSheet<T>({
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Container(
                   width: 40,
                   height: 4,
@@ -53,7 +53,7 @@ Future<T?> showAppSheet<T>({
 
 /// Shared sheet title block.
 class SheetTitle extends StatelessWidget {
-  const SheetTitle({
+  SheetTitle({
     required this.title,
     this.subtitle,
     this.trailing,
@@ -82,17 +82,17 @@ class SheetTitle extends StatelessWidget {
               children: <Widget>[
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: AppColors.ink,
                   ),
                 ),
                 if (subtitle != null) ...<Widget>[
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   Text(
                     subtitle!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -104,7 +104,7 @@ class SheetTitle extends StatelessWidget {
             ),
           ),
           if (trailing != null) ...<Widget>[
-            const SizedBox(width: AppSpacing.md),
+            SizedBox(width: AppSpacing.md),
             trailing!,
           ],
         ],
@@ -115,7 +115,7 @@ class SheetTitle extends StatelessWidget {
 
 /// A 56 pt row used inside sheets and settings cards.
 class SheetRow extends StatelessWidget {
-  const SheetRow({
+  SheetRow({
     required this.title,
     this.subtitle,
     required this.leading,
@@ -145,7 +145,7 @@ class SheetRow extends StatelessWidget {
           child: InkWell(
             onTap: onTap,
             child: Container(
-              constraints: const BoxConstraints(minHeight: 56),
+              constraints: BoxConstraints(minHeight: 56),
               padding: const EdgeInsets.symmetric(
                 horizontal: AppSpacing.xl,
                 vertical: 8,
@@ -153,7 +153,7 @@ class SheetRow extends StatelessWidget {
               child: Row(
                 children: <Widget>[
                   leading,
-                  const SizedBox(width: AppSpacing.md),
+                  SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,10 +170,10 @@ class SheetRow extends StatelessWidget {
                           ),
                         ),
                         if (subtitle != null) ...<Widget>[
-                          const SizedBox(height: 2),
+                          SizedBox(height: 2),
                           Text(
                             subtitle!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
@@ -184,7 +184,7 @@ class SheetRow extends StatelessWidget {
                     ),
                   ),
                   if (trailing != null) ...<Widget>[
-                    const SizedBox(width: AppSpacing.sm),
+                    SizedBox(width: AppSpacing.sm),
                     trailing!,
                   ],
                 ],
@@ -193,7 +193,7 @@ class SheetRow extends StatelessWidget {
           ),
         ),
         if (showDivider)
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
             child: Divider(height: 1, color: Color(0xFFF1F5F9)),
           ),
@@ -204,11 +204,11 @@ class SheetRow extends StatelessWidget {
 
 /// 30 pt icon tile used in menu rows and sheets.
 class IconTile extends StatelessWidget {
-  const IconTile({
+  IconTile({
     required this.icon,
     this.size = 30,
-    this.fill = const Color(0xFFF1F5F9),
-    this.color = AppColors.inkSoft,
+    this.fill,
+    this.color,
     this.radius = 9,
     this.iconSize,
     super.key,
@@ -216,8 +216,8 @@ class IconTile extends StatelessWidget {
 
   final IconData icon;
   final double size;
-  final Color fill;
-  final Color color;
+  final Color? fill;
+  final Color? color;
   final double radius;
   final double? iconSize;
 
@@ -227,7 +227,7 @@ class IconTile extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: fill,
+        color: fill ?? AppColors.soft,
         borderRadius: BorderRadius.circular(radius),
       ),
       alignment: Alignment.center,

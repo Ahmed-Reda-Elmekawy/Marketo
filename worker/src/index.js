@@ -16,7 +16,7 @@
 const CACHE_SECONDS = 300;
 const PRODUCT_PAGE_SIZE = 200;
 const MAX_PRODUCT_PAGES = 60;
-const CATALOG_CACHE_KEY = 'https://marketo-cache.internal/catalog-v4';
+const CATALOG_CACHE_KEY = 'https://marketo-cache.internal/catalog-v6';
 
 function cors(response) {
   const headers = new Headers(response.headers);
@@ -214,6 +214,7 @@ const LIST_FIELDS = [
   'id',
   'name',
   'list_price',
+  'compare_list_price',
   'description_sale',
   'default_code',
   'public_categ_ids',
@@ -224,6 +225,7 @@ const DETAIL_FIELDS = [
   'id',
   'name',
   'list_price',
+  'compare_list_price',
   'default_code',
   'public_categ_ids',
   'categ_id',
@@ -314,15 +316,30 @@ function ribbonName(value) {
  * Detail (descriptions, all images, sizes, colours) lives in /product.
  */
 async function buildCatalog(env) {
-  const [rows, englishNames, publicCategories] = await Promise.all([
+  const [rows, englishNames, publicCategories, publicCategoriesEn] = await Promise.all([
     fetchProducts(env, [...LIST_FIELDS, ...LIST_OPTIONAL_FIELDS], LANG_AR),
     fetchProducts(env, ['id', 'name', 'description_sale'], LANG_EN),
     searchRead(env, 'product.public.category', [], ['id', 'name'], 200, 0, 'id asc', {
       lang: LANG_AR,
     }),
+    searchRead(env, 'product.public.category', [], ['id', 'name'], 200, 0, 'id asc', {
+      lang: LANG_EN,
+    }),
   ]);
 
   const englishById = new Map((englishNames || []).map((row) => [row.id, row]));
+  const categoryEnById = new Map(
+    (publicCategoriesEn || []).map((row) => [row.id, String(row.name || '').trim()]),
+  );
+  const categoryLabel = (id, arName) => {
+    const nameAr = String(arName || '').trim();
+    return {
+      id,
+      name: nameAr,
+      name_ar: nameAr,
+      name_en: categoryEnById.get(id) || nameAr,
+    };
+  };
 
   const tagIds = new Set();
   for (const row of rows) {
@@ -357,7 +374,7 @@ async function buildCatalog(env) {
 
   const categories = new Map();
   for (const category of publicCategories || []) {
-    categories.set(category.id, { id: category.id, name: category.name });
+    categories.set(category.id, categoryLabel(category.id, category.name));
   }
 
   const products = rows.map((row) => {
@@ -367,10 +384,7 @@ async function buildCatalog(env) {
     const publicId = firstId(row.public_categ_ids);
     const categoryId = publicMatch ? publicMatch.id : publicId || ownId;
     if (categoryId && !categories.has(categoryId)) {
-      categories.set(categoryId, {
-        id: categoryId,
-        name: ownName || `Category ${categoryId}`,
-      });
+      categories.set(categoryId, categoryLabel(categoryId, ownName || `Category ${categoryId}`));
     }
     const nameAr = String(row.name || '').trim();
     const english = englishById.get(row.id) || {};
@@ -385,6 +399,7 @@ async function buildCatalog(env) {
       description_short_ar: shortAr,
       description_short_en: shortEn,
       price: row.list_price,
+      compare_price: Number(row.compare_list_price || 0) || null,
       image_url: imageUrl(env, row.id),
       category: categoryId || null,
       sku: row.default_code || '',
@@ -554,6 +569,7 @@ async function getProductDetail(env, id) {
     name_ar: nameAr,
     name_en: nameEn,
     price: ar.list_price,
+    compare_price: Number(ar.compare_list_price || 0) || null,
     sku: ar.default_code || '',
     image_url: images[0],
     images,

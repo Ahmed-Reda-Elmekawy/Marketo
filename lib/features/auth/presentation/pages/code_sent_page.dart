@@ -11,7 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 /// Code sent (frame 12): confirmation with the destination address and the
 /// way into the password reset steps.
 class CodeSentPage extends StatelessWidget {
-  const CodeSentPage({this.target = '', super.key});
+  CodeSentPage({this.target = '', super.key});
 
   final String target;
 
@@ -45,33 +45,33 @@ class CodeSentPage extends StatelessWidget {
                           color: AppColors.successTint,
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: const Color(0xFFA7F3D0),
+                            color: Color(0xFFA7F3D0),
                             width: 1.5,
                           ),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.check_rounded,
                           size: 34,
                           color: AppColors.success,
                         ),
                       ),
-                      const SizedBox(height: 18),
+                      SizedBox(height: 18),
                       Text(
                         l10n.t('code-sent.01'),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 21,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink,
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 10),
                       Text.rich(
                         TextSpan(
                           children: <InlineSpan>[
                             TextSpan(
                               text: '${l10n.t('code-sent.02')} ',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,
@@ -80,7 +80,7 @@ class CodeSentPage extends StatelessWidget {
                             ),
                             TextSpan(
                               text: target,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.ink,
@@ -88,7 +88,7 @@ class CodeSentPage extends StatelessWidget {
                             ),
                             TextSpan(
                               text: ' ${l10n.t('code-sent.03')}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,
@@ -100,34 +100,34 @@ class CodeSentPage extends StatelessWidget {
                         textAlign: TextAlign.center,
                         textDirection: TextDirection.rtl,
                       ),
-                      const SizedBox(height: 8),
+                      SizedBox(height: 8),
                       Text(
                         l10n.t('code-sent.englishLine'),
                         textAlign: TextAlign.center,
                         textDirection: TextDirection.ltr,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
                           color: AppColors.subtle,
                         ),
                       ),
-                      const SizedBox(height: 22),
+                      SizedBox(height: 22),
                       ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 260),
+                        constraints: BoxConstraints(maxWidth: 260),
                         child: PrimaryButton(
                           label: l10n.t('code-sent.04'),
                           onPressed: () =>
                               context.pushReplacement(AppRoutes.confirmPassword),
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 10),
                       TextButton(
                         onPressed: () => context.canPop()
                             ? context.pop()
                             : context.go(AppRoutes.forgotPassword),
                         child: Text(
                           l10n.t('code-sent.change'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.accent,

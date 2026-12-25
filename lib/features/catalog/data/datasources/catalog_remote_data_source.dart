@@ -17,7 +17,7 @@ abstract interface class CatalogRemoteDataSource {
 /// Reserved for the training content surface; same shape as the Odoo source
 /// so the presentation layer never changes when it is enabled.
 class CourseApiCatalogDataSource implements CatalogRemoteDataSource {
-  const CourseApiCatalogDataSource({required this.baseUrl});
+  CourseApiCatalogDataSource({required this.baseUrl});
 
   final String baseUrl;
 

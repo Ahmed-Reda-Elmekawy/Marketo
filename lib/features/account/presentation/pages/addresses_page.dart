@@ -16,7 +16,7 @@ import '../cubit/account_state.dart';
 /// returns with the chosen address selected; manage mode (from Account) opens
 /// editing on tap.
 class AddressesPage extends StatelessWidget {
-  const AddressesPage({this.selectMode = false, super.key});
+  AddressesPage({this.selectMode = false, super.key});
 
   final bool selectMode;
 
@@ -39,7 +39,7 @@ class AddressesPage extends StatelessWidget {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.t('addresses.delete'),
-              style: const TextStyle(color: AppColors.error),
+              style: TextStyle(color: AppColors.error),
             ),
           ),
         ],
@@ -82,7 +82,7 @@ class AddressesPage extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.t('addresses.add'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
                       color: AppColors.accent,
@@ -113,7 +113,7 @@ class AddressesPage extends StatelessWidget {
                       selectMode ? 24 : 12,
                     ),
                     itemCount: addresses.length,
-                    separatorBuilder: (_, _) => const SizedBox(height: 12),
+                    separatorBuilder: (_, _) => SizedBox(height: 12),
                     itemBuilder: (BuildContext context, int index) {
                       final Address address = addresses[index];
                       final bool isSelected = selected?.id == address.id;
@@ -157,7 +157,7 @@ class AddressesPage extends StatelessWidget {
       bottomNavigationBar: selectMode
           ? null
           : Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.card,
                 border: Border(top: BorderSide(color: AppColors.border)),
               ),
@@ -215,7 +215,7 @@ class _AddressCard extends StatelessWidget {
                   l10n.t(address.labelKey),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.ink,
@@ -223,14 +223,14 @@ class _AddressCard extends StatelessWidget {
                 ),
               ),
               if (address.isDefault) ...<Widget>[
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 StatusPill(
                   label: l10n.t('addresses.default'),
                   fill: AppColors.accentTint,
                   foreground: AppColors.accentInk,
                 ),
               ],
-              const Spacer(),
+              Spacer(),
               if (selectMode)
                 Container(
                   width: 18,
@@ -244,7 +244,7 @@ class _AddressCard extends StatelessWidget {
                     ),
                   ),
                   child: selected
-                      ? const Icon(
+                      ? Icon(
                           Icons.check_rounded,
                           size: 12,
                           color: Colors.white,
@@ -253,29 +253,29 @@ class _AddressCard extends StatelessWidget {
                 ),
             ],
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: 4),
           Text(
             '${address.lineOne(language)}\n$secondLine',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w600,
               color: AppColors.muted,
               height: 1.6,
             ),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: 6),
           Text(
             address.phone,
             textDirection: TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: AppColors.inkSoft,
             ),
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           Row(
             children: <Widget>[
               InkWell(
@@ -288,7 +288,7 @@ class _AddressCard extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.t('addresses.edit'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
                       color: AppColors.accent,
@@ -296,7 +296,7 @@ class _AddressCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 14),
+              SizedBox(width: 14),
               InkWell(
                 onTap: onDelete,
                 borderRadius: BorderRadius.circular(6),
@@ -307,7 +307,7 @@ class _AddressCard extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.t('addresses.delete'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
                       color: AppColors.error,

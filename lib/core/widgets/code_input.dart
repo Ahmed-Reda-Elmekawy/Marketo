@@ -7,7 +7,7 @@ import '../theme/app_spacing.dart';
 /// Six digit verification boxes backed by one hidden field so typing,
 /// pasting and backspace behave naturally. Digits are always LTR.
 class CodeInput extends StatefulWidget {
-  const CodeInput({
+  CodeInput({
     required this.value,
     required this.onChanged,
     this.hasError = false,
@@ -78,7 +78,7 @@ class _CodeInputState extends State<CodeInput> {
                 widget.onChanged(next);
                 setState(() {});
               },
-              decoration: const InputDecoration(counterText: ''),
+              decoration: InputDecoration(counterText: ''),
             ),
           ),
           GestureDetector(
@@ -90,7 +90,7 @@ class _CodeInputState extends State<CodeInput> {
                   if (i > 0) SizedBox(width: widget.spacing),
                   Expanded(
                     child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 120),
+                      duration: Duration(milliseconds: 120),
                       height: widget.boxHeight,
                       decoration: BoxDecoration(
                         color: widget.enabled ? AppColors.card : AppColors.soft,
@@ -111,7 +111,7 @@ class _CodeInputState extends State<CodeInput> {
                       child: Text(
                         i < value.length ? value[i] : '',
                         textDirection: TextDirection.ltr,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink,

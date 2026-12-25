@@ -3,7 +3,7 @@ import '../../domain/entities/order_record.dart';
 import '../../domain/entities/user_profile.dart';
 
 class AccountState {
-  const AccountState({
+  AccountState({
     this.account,
     this.signedIn = false,
     this.addresses = const <Address>[],

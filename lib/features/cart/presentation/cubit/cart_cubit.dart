@@ -11,7 +11,7 @@ import 'cart_state.dart';
 class CartCubit extends Cubit<CartState> {
   CartCubit({LocalStore? store})
       : _store = store ?? LocalStore.instance,
-        super(const CartState()) {
+        super(CartState()) {
     _restore();
   }
 

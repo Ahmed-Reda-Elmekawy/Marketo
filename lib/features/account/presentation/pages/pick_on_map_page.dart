@@ -16,7 +16,7 @@ import '../../../../l10n/app_localizations.dart';
 
 /// Address resolved from the map pin (OpenStreetMap / Nominatim).
 class MapLocation {
-  const MapLocation({
+  MapLocation({
     required this.lat,
     required this.lng,
     this.street = '',
@@ -69,7 +69,7 @@ class MapLocation {
 /// Pick on map (frame 29): real OpenStreetMap tiles with a centre pin, a
 /// search field over Nominatim, the resolved address card and confirm/edit.
 class PickOnMapPage extends StatefulWidget {
-  const PickOnMapPage({this.initial, super.key});
+  PickOnMapPage({this.initial, super.key});
 
   final LatLng? initial;
 
@@ -112,7 +112,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
     }
     _center = camera.center;
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 650), () {
+    _debounce = Timer(Duration(milliseconds: 650), () {
       if (mounted) {
         _reverse(_center);
       }
@@ -126,7 +126,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
         'User-Agent': 'Marketo/1.0 (com.elmekawy.marketo)',
         'Accept-Language': 'ar,en;q=0.8',
       },
-    ).timeout(const Duration(seconds: 12));
+    ).timeout(Duration(seconds: 12));
     if (response.statusCode != 200) {
       return null;
     }
@@ -284,7 +284,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
           'User-Agent': 'Marketo/1.0 (com.elmekawy.marketo)',
           'Accept-Language': 'ar,en;q=0.8',
         },
-      ).timeout(const Duration(seconds: 12));
+      ).timeout(Duration(seconds: 12));
       if (!mounted) {
         return;
       }
@@ -396,7 +396,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                         ],
                       ),
                       if (_offline)
-                        const ColoredBox(color: Color(0x66F1F5F9)),
+                        ColoredBox(color: Color(0x66F1F5F9)),
                     ],
                   ),
                   Positioned(
@@ -422,25 +422,25 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                           controller: _search,
                           textInputAction: TextInputAction.search,
                           onSubmitted: (_) => _runSearch(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.ink,
                           ),
                           decoration: InputDecoration(
                             hintText: l10n.t('pick-on-map.search'),
-                            hintStyle: const TextStyle(
+                            hintStyle: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: AppColors.subtle,
                             ),
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.search_rounded,
                               size: 19,
                               color: AppColors.muted,
                             ),
                             suffixIcon: _searching
-                                ? const Padding(
+                                ? Padding(
                                     padding: EdgeInsets.all(12),
                                     child: SizedBox(
                                       width: 16,
@@ -495,7 +495,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                         child: Text(
                           l10n.t('pick-on-map.attribution'),
                           textDirection: TextDirection.ltr,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 8.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.inkSoft,
@@ -508,7 +508,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
               ),
             ),
             Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.card,
                 border: Border(top: BorderSide(color: AppColors.border)),
               ),
@@ -530,13 +530,13 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                               color: AppColors.accentTint,
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.location_on_rounded,
                               size: 19,
                               color: AppColors.accent,
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: 10),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -551,14 +551,14 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                                               : l10n.t('pick-on-map.noFix'))),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.ink,
                                     height: 1.4,
                                   ),
                                 ),
-                                const SizedBox(height: 2),
+                                SizedBox(height: 2),
                                 Text(
                                   resolved != null
                                       ? resolved.meta(l10n)
@@ -573,7 +573,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                                         ),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.muted,
@@ -584,7 +584,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                             ),
                           ),
                           if (resolved != null) ...<Widget>[
-                            const SizedBox(width: 8),
+                            SizedBox(width: 8),
                             InkWell(
                               onTap: () => Navigator.of(context).pop(resolved),
                               borderRadius: BorderRadius.circular(8),
@@ -595,7 +595,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                                 ),
                                 child: Text(
                                   l10n.t('pick-on-map.edit'),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.accent,
@@ -607,21 +607,21 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                         ],
                       ),
                       if (_offline) ...<Widget>[
-                        const SizedBox(height: 10),
+                        SizedBox(height: 10),
                         Banner(
                           message: l10n.t('pick-on-map.offline'),
                           tone: BannerTone.warn,
                         ),
                       ],
                       if (_geocodeFailed) ...<Widget>[
-                        const SizedBox(height: 10),
+                        SizedBox(height: 10),
                         Banner(
                           message: l10n.t('pick-on-map.geocodeFailed'),
                           tone: BannerTone.error,
                           supporting: l10n.t('pick-on-map.manualEntry'),
                         ),
                       ],
-                      const SizedBox(height: 12),
+                      SizedBox(height: 12),
                       PrimaryButton(
                         label: l10n.t('pick-on-map.confirm'),
                         onPressed: canConfirm
@@ -653,7 +653,7 @@ class _PinWithBubble extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Container(
-          constraints: const BoxConstraints(maxWidth: 240),
+          constraints: BoxConstraints(maxWidth: 240),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           decoration: BoxDecoration(
             color: AppColors.ink,
@@ -671,14 +671,14 @@ class _PinWithBubble extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: Colors.white,
             ),
           ),
         ),
-        const SizedBox(height: 4),
+        SizedBox(height: 4),
         Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -690,7 +690,7 @@ class _PinWithBubble extends StatelessWidget {
                   child: Container(
                     width: 34,
                     height: 34,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.accent,
                       shape: BoxShape.circle,
                     ),
@@ -698,14 +698,14 @@ class _PinWithBubble extends StatelessWidget {
                     child: Container(
                       width: 11,
                       height: 11,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: Colors.white,
                         shape: BoxShape.circle,
                       ),
                     ),
                   ),
                 ),
-                const Padding(
+                Padding(
                   padding: EdgeInsets.only(top: 24),
                   child: Icon(
                     Icons.location_on_rounded,

@@ -5,7 +5,7 @@ import '../theme/app_spacing.dart';
 
 /// A single pulsing placeholder block.
 class SkeletonBox extends StatefulWidget {
-  const SkeletonBox({
+  SkeletonBox({
     this.height = 16,
     this.width = double.infinity,
     this.radius = AppSpacing.radius,
@@ -24,7 +24,7 @@ class _SkeletonBoxState extends State<SkeletonBox>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 900),
+    duration: Duration(milliseconds: 900),
   )..repeat(reverse: true);
 
   @override
@@ -51,7 +51,7 @@ class _SkeletonBoxState extends State<SkeletonBox>
 
 /// Placeholder grid shown while the catalog loads.
 class ProductGridSkeleton extends StatelessWidget {
-  const ProductGridSkeleton({this.itemCount = 6, super.key});
+  ProductGridSkeleton({this.itemCount = 6, super.key});
 
   final int itemCount;
 
@@ -64,7 +64,7 @@ class ProductGridSkeleton extends StatelessWidget {
         AppSpacing.xl,
         AppSpacing.lg,
       ),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,
@@ -79,7 +79,7 @@ class ProductGridSkeleton extends StatelessWidget {
             border: Border.all(color: AppColors.border),
           ),
           clipBehavior: Clip.antiAlias,
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               AspectRatio(aspectRatio: 1, child: SkeletonBox(radius: 0)),
@@ -108,7 +108,7 @@ class ProductGridSkeleton extends StatelessWidget {
 
 /// Skeleton row list used by orders, addresses and notifications.
 class SkeletonList extends StatelessWidget {
-  const SkeletonList({
+  SkeletonList({
     this.itemCount = 3,
     this.height = 132,
     this.padding = const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
@@ -125,7 +125,7 @@ class SkeletonList extends StatelessWidget {
       padding: padding,
       itemCount: itemCount,
       separatorBuilder: (BuildContext context, int index) =>
-          const SizedBox(height: AppSpacing.md),
+          SizedBox(height: AppSpacing.md),
       itemBuilder: (BuildContext context, int index) => SkeletonBox(
         height: height,
         radius: AppSpacing.radiusCard,

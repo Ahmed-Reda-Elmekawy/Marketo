@@ -15,7 +15,7 @@ import '../../../account/presentation/cubit/account_cubit.dart';
 /// Forgot password (frame 11): one identifier field; always advances so the
 /// screen never reveals whether an account exists.
 class ForgotPasswordPage extends StatefulWidget {
-  const ForgotPasswordPage({super.key});
+  ForgotPasswordPage({super.key});
 
   @override
   State<ForgotPasswordPage> createState() => _ForgotPasswordPageState();
@@ -38,7 +38,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
     }
     setState(() => _sending = true);
     context.read<AccountCubit>().issueVerificationCode(value);
-    await Future<void>.delayed(const Duration(milliseconds: 250));
+    await Future<void>.delayed(Duration(milliseconds: 250));
     if (!mounted) {
       return;
     }
@@ -70,23 +70,23 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('forgot-password.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     l10n.t('forgot-password.subtitle'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.8,
                     ),
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   AppTextField(
                     controller: _identifier,
                     label: l10n.t('forgot-password.03'),
@@ -96,12 +96,12 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     onChanged: (_) => setState(() {}),
                     onSubmitted: (_) => _send(),
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   Banner(
                     message: l10n.t('forgot-password.note'),
                     tone: BannerTone.mute,
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   PrimaryButton(
                     label: l10n.t('forgot-password.05'),
                     loading: _sending,

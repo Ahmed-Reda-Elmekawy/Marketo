@@ -3,16 +3,16 @@ import '../../domain/entities/product.dart';
 
 /// Bundled catalog used for the demo and as the offline fallback.
 class DemoCatalogDataSource {
-  const DemoCatalogDataSource();
+  DemoCatalogDataSource();
 
-  static const List<Category> _categories = <Category>[
+  static final List<Category> _categories = <Category>[
     Category(id: 'electronics', nameEn: 'Electronics', nameAr: 'إلكترونيات'),
     Category(id: 'home', nameEn: 'Home', nameAr: 'المنزل'),
     Category(id: 'beauty', nameEn: 'Beauty', nameAr: 'العناية الشخصية'),
     Category(id: 'sports', nameEn: 'Sports', nameAr: 'رياضة'),
   ];
 
-  static const List<Product> _products = <Product>[
+  static final List<Product> _products = <Product>[
     Product(
       id: 'p1',
       imageAsset: 'assets/products/p1.jpg',

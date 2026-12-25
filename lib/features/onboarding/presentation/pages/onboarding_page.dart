@@ -13,7 +13,7 @@ import '../../../catalog/domain/entities/product.dart';
 
 /// Four first-run slides (frames 02–05) in one PageView shell.
 class OnboardingPage extends StatefulWidget {
-  const OnboardingPage({super.key});
+  OnboardingPage({super.key});
 
   @override
   State<OnboardingPage> createState() => _OnboardingPageState();
@@ -43,7 +43,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
       return;
     }
     _pageController.nextPage(
-      duration: const Duration(milliseconds: 280),
+      duration: Duration(milliseconds: 280),
       curve: Curves.easeOutCubic,
     );
   }
@@ -72,7 +72,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       ),
                       child: Text(
                         l10n.t('onboarding-1.01'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
                           color: AppColors.muted,
@@ -161,7 +161,7 @@ class _Slide extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(AppSpacing.radiusSheet),
               child: DecoratedBox(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
@@ -172,42 +172,42 @@ class _Slide extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 22),
+          SizedBox(height: 22),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               for (int i = 0; i < 4; i++) ...<Widget>[
-                if (i > 0) const SizedBox(width: 6),
+                if (i > 0) SizedBox(width: 6),
                 AnimatedContainer(
-                  duration: const Duration(milliseconds: 200),
+                  duration: Duration(milliseconds: 200),
                   width: i == index ? 22 : 6,
                   height: 6,
                   decoration: BoxDecoration(
                     color: i == index
                         ? AppColors.accent
-                        : const Color(0xFFCBD5E1),
+                        : Color(0xFFCBD5E1),
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
               ],
             ],
           ),
-          const SizedBox(height: 24),
+          SizedBox(height: 24),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               height: 1.55,
               color: AppColors.ink,
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Text(
             body,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
               color: AppColors.muted,
@@ -235,13 +235,13 @@ class _ArtOne extends StatelessWidget {
             color: AppColors.accent,
             borderRadius: BorderRadius.circular(22),
           ),
-          child: const Icon(
+          child: Icon(
             Icons.storefront_rounded,
             size: 38,
             color: Colors.white,
           ),
         ),
-        const SizedBox(height: 26),
+        SizedBox(height: 26),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -266,7 +266,7 @@ class _ArtOne extends StatelessWidget {
                 ),
                 child: Icon(icon, size: 21, color: AppColors.ink),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: 10),
             ],
           ],
         ),
@@ -281,7 +281,7 @@ class _ArtTwo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    const Product example = Product(
+    final Product example = Product(
       id: '01MSSS99',
       categoryId: 'electronics',
       nameEn: 'Magnetic Bluetooth Speaker',
@@ -319,29 +319,29 @@ class _ArtTwo extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 padding: const EdgeInsets.all(12),
-                child: const ProductImage(
+                child: ProductImage(
                   product: example,
                   fit: BoxFit.contain,
                 ),
               ),
-              const Positioned(
+              Positioned(
                 top: 8,
                 right: 8,
                 child: DiscountBadge(),
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           Text(
             l10n.t('onboarding-2.02'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w700,
               color: AppColors.accent,
             ),
           ),
-          const SizedBox(height: 2),
-          const Text(
+          SizedBox(height: 2),
+          Text(
             '01MSSS99',
             style: TextStyle(
               fontSize: 12.5,
@@ -349,8 +349,8 @@ class _ArtTwo extends StatelessWidget {
               color: AppColors.ink,
             ),
           ),
-          const SizedBox(height: 8),
-          const PriceTag(price: 250, oldPrice: 275, size: 16),
+          SizedBox(height: 8),
+          PriceTag(price: 250, oldPrice: 275, size: 16),
         ],
       ),
     );
@@ -386,7 +386,7 @@ class _ArtThree extends StatelessWidget {
               Container(
                 width: 44,
                 height: 44,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.accent,
                   shape: BoxShape.circle,
                   boxShadow: <BoxShadow>[
@@ -397,13 +397,13 @@ class _ArtThree extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.location_on_rounded,
                   color: Colors.white,
                   size: 24,
                 ),
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: 18),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 6,
@@ -421,7 +421,7 @@ class _ArtThree extends StatelessWidget {
                       ),
                       child: Text(
                         name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink,
@@ -441,7 +441,7 @@ class _ArtThree extends StatelessWidget {
 class _MapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint ground = Paint()..color = const Color(0xFFE6F4EA);
+    final Paint ground = Paint()..color = Color(0xFFE6F4EA);
     canvas.drawRect(Offset.zero & size, ground);
     final Paint road = Paint()
       ..color = Colors.white
@@ -482,18 +482,18 @@ class _ArtFour extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        const Icon(
+        Icon(
           Icons.shopping_cart_rounded,
           size: 86,
           color: AppColors.accent,
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: 16),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 24),
           child: Text(
             l10n.t('onboarding-4.02'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.inkSoft,

@@ -11,7 +11,7 @@ import 'app_strings.g.dart';
 /// its text from one place and both languages stay in step. No code generation
 /// runs at build time, so the app stays offline-friendly.
 class AppLocalizations {
-  const AppLocalizations(this.locale);
+  AppLocalizations(this.locale);
 
   final Locale locale;
 
@@ -27,7 +27,7 @@ class AppLocalizations {
     final AppLocalizations? instance =
         Localizations.of<AppLocalizations>(context, AppLocalizations);
     assert(instance != null, 'AppLocalizations is not registered');
-    return instance ?? const AppLocalizations(Locale('ar'));
+    return instance ?? AppLocalizations(Locale('ar'));
   }
 
   bool get isArabic => locale.languageCode == 'ar';

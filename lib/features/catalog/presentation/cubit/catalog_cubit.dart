@@ -9,7 +9,7 @@ import 'catalog_state.dart';
 /// Loads the catalogue and applies the category, search and filter facets
 /// locally so the grid updates without another request.
 class CatalogCubit extends Cubit<CatalogState> {
-  CatalogCubit(this._repository) : super(const CatalogState());
+  CatalogCubit(this._repository) : super(CatalogState());
 
   final CatalogRepository _repository;
 

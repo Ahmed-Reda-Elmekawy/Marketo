@@ -5,7 +5,7 @@ import '../../l10n/locale_cubit.dart';
 
 /// Switches the interface between Arabic and English.
 class LanguageToggleButton extends StatelessWidget {
-  const LanguageToggleButton({super.key});
+  LanguageToggleButton({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +14,7 @@ class LanguageToggleButton extends StatelessWidget {
       onPressed: () => context.read<LocaleCubit>().toggle(),
       child: Text(
         current == 'ar' ? 'EN' : 'ع',
-        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
       ),
     );
   }

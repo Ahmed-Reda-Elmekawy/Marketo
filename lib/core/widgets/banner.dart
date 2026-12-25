@@ -10,7 +10,7 @@ enum BannerTone { error, warn, ok, mute, info }
 /// Tones follow the design: error (red tint), warn (amber tint), ok (green
 /// tint), mute (soft grey) and info (accent tint).
 class Banner extends StatelessWidget {
-  const Banner({
+  Banner({
     required this.message,
     this.tone = BannerTone.error,
     this.icon,
@@ -32,7 +32,7 @@ class Banner extends StatelessWidget {
       case BannerTone.error:
         return AppColors.errorTint;
       case BannerTone.warn:
-        return const Color(0xFFFFFBEB);
+        return Color(0xFFFFFBEB);
       case BannerTone.ok:
         return AppColors.successTint;
       case BannerTone.mute:
@@ -45,9 +45,9 @@ class Banner extends StatelessWidget {
   Color get _border {
     switch (tone) {
       case BannerTone.error:
-        return const Color(0xFFFECACA);
+        return Color(0xFFFECACA);
       case BannerTone.warn:
-        return const Color(0xFFFDE68A);
+        return Color(0xFFFDE68A);
       case BannerTone.ok:
         return AppColors.successBorder;
       case BannerTone.mute:
@@ -60,9 +60,9 @@ class Banner extends StatelessWidget {
   Color get _ink {
     switch (tone) {
       case BannerTone.error:
-        return const Color(0xFFB91C1C);
+        return Color(0xFFB91C1C);
       case BannerTone.warn:
-        return const Color(0xFF92400E);
+        return Color(0xFF92400E);
       case BannerTone.ok:
         return AppColors.successDark;
       case BannerTone.mute:
@@ -126,7 +126,7 @@ class Banner extends StatelessWidget {
             ),
             child: Icon(_icon, size: 15, color: Colors.white),
           ),
-          const SizedBox(width: AppSpacing.sm),
+          SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +141,7 @@ class Banner extends StatelessWidget {
                   ),
                 ),
                 if (supporting != null) ...<Widget>[
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
                     supporting!,
                     style: TextStyle(
@@ -153,7 +153,7 @@ class Banner extends StatelessWidget {
                   ),
                 ],
                 if (actionLabel != null) ...<Widget>[
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   InkWell(
                     onTap: onTap,
                     child: Padding(

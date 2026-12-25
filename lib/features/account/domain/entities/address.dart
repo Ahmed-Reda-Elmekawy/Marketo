@@ -1,6 +1,6 @@
 /// A saved delivery address on the device.
 class Address {
-  const Address({
+  Address({
     required this.id,
     required this.labelKey,
     required this.governorateAr,

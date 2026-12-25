@@ -8,7 +8,7 @@ import 'api_order_data_source.dart';
 /// Submits the order through the API worker, or issues a local reference when
 /// the app runs in demo mode with no backend configured.
 class OrderRepositoryImpl implements OrderRepository {
-  const OrderRepositoryImpl({this.remote});
+  OrderRepositoryImpl({this.remote});
 
   final ApiOrderDataSource? remote;
 

@@ -6,7 +6,7 @@ import '../theme/app_spacing.dart';
 
 /// 40 × 40 rounded square icon button with the optional unread dot.
 class CircleIconButton extends StatelessWidget {
-  const CircleIconButton({
+  CircleIconButton({
     required this.icon,
     required this.onPressed,
     this.dot = false,
@@ -34,7 +34,7 @@ class CircleIconButton extends StatelessWidget {
         color: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(size <= 36 ? 10 : 12),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -53,7 +53,7 @@ class CircleIconButton extends StatelessWidget {
             top: -4,
             end: -4,
             child: Container(
-              constraints: const BoxConstraints(minWidth: 18),
+              constraints: BoxConstraints(minWidth: 18),
               height: 18,
               padding: const EdgeInsets.symmetric(horizontal: 5),
               decoration: BoxDecoration(
@@ -65,7 +65,7 @@ class CircleIconButton extends StatelessWidget {
               child: Text(
                 '$badgeCount',
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(
+                style: TextStyle(
                   color: Colors.white,
                   fontSize: 9.5,
                   fontWeight: FontWeight.w800,
@@ -94,7 +94,7 @@ class CircleIconButton extends StatelessWidget {
           child: Container(
             width: 9,
             height: 9,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.accent,
               shape: BoxShape.circle,
             ),
@@ -108,7 +108,7 @@ class CircleIconButton extends StatelessWidget {
 /// Shared 56 pt header row: optional circular back button, title and
 /// trailing widgets.
 class MarketoAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const MarketoAppBar({
+  MarketoAppBar({
     this.title,
     this.titleWidget,
     this.showBack = false,
@@ -139,7 +139,7 @@ class MarketoAppBar extends StatelessWidget implements PreferredSizeWidget {
                 title!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
@@ -187,7 +187,7 @@ class MarketoAppBar extends StatelessWidget implements PreferredSizeWidget {
             padding: const EdgeInsetsDirectional.only(end: AppSpacing.xl),
             child: trailing,
           ),
-        if (trailing == null) const SizedBox(width: AppSpacing.xl),
+        if (trailing == null) SizedBox(width: AppSpacing.xl),
       ],
     );
   }
@@ -195,7 +195,7 @@ class MarketoAppBar extends StatelessWidget implements PreferredSizeWidget {
 
 /// Section title with an optional accent action at the trailing edge.
 class SectionHeader extends StatelessWidget {
-  const SectionHeader({
+  SectionHeader({
     required this.title,
     this.actionLabel,
     this.onAction,
@@ -217,7 +217,7 @@ class SectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: AppColors.ink,
@@ -232,7 +232,7 @@ class SectionHeader extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                 child: Text(
                   actionLabel!,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.accent,
@@ -248,7 +248,7 @@ class SectionHeader extends StatelessWidget {
 
 /// Large page heading (H2 22/800) used under the status bar.
 class PageHeading extends StatelessWidget {
-  const PageHeading(this.text, {this.subtitle, this.trailing, super.key});
+  PageHeading(this.text, {this.subtitle, this.trailing, super.key});
 
   final String text;
   final String? subtitle;
@@ -272,7 +272,7 @@ class PageHeading extends StatelessWidget {
               children: <Widget>[
                 Text(
                   text,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: AppColors.ink,
@@ -280,10 +280,10 @@ class PageHeading extends StatelessWidget {
                   ),
                 ),
                 if (subtitle != null) ...<Widget>[
-                  const SizedBox(height: 4),
+                  SizedBox(height: 4),
                   Text(
                     subtitle!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -295,7 +295,7 @@ class PageHeading extends StatelessWidget {
             ),
           ),
           if (trailing != null) ...<Widget>[
-            const SizedBox(width: AppSpacing.md),
+            SizedBox(width: AppSpacing.md),
             trailing!,
           ],
         ],
@@ -306,7 +306,7 @@ class PageHeading extends StatelessWidget {
 
 /// Rounded pill chip used for category filters and quick filters.
 class FilterPill extends StatelessWidget {
-  const FilterPill({
+  FilterPill({
     required this.label,
     required this.selected,
     required this.onTap,
@@ -324,9 +324,9 @@ class FilterPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.ink : AppColors.card,
+      color: selected ? AppColors.solid : AppColors.card,
       shape: StadiumBorder(
-        side: BorderSide(color: selected ? AppColors.ink : AppColors.border),
+        side: BorderSide(color: selected ? AppColors.solid : AppColors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -344,7 +344,7 @@ class FilterPill extends StatelessWidget {
                   size: 15,
                   color: selected ? Colors.white : AppColors.muted,
                 ),
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
               ],
               Text(
                 label,
@@ -364,7 +364,7 @@ class FilterPill extends StatelessWidget {
 
 /// Form field label used above every input.
 class FieldLabel extends StatelessWidget {
-  const FieldLabel(this.text, {this.trailing, super.key});
+  FieldLabel(this.text, {this.trailing, super.key});
 
   final String text;
   final Widget? trailing;
@@ -378,7 +378,7 @@ class FieldLabel extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
                 color: AppColors.ink,
@@ -394,7 +394,7 @@ class FieldLabel extends StatelessWidget {
 
 /// White rounded card with the 1 pt border used across the app.
 class AppCard extends StatelessWidget {
-  const AppCard({
+  AppCard({
     required this.child,
     this.padding = const EdgeInsets.all(AppSpacing.md),
     this.onTap,
@@ -431,17 +431,17 @@ class AppCard extends StatelessWidget {
 
 /// Small status pill (24 pt high, radius 999).
 class StatusPill extends StatelessWidget {
-  const StatusPill({
+  StatusPill({
     required this.label,
-    this.fill = AppColors.accentTint,
-    this.foreground = AppColors.accentInk,
+    this.fill,
+    this.foreground,
     this.border,
     super.key,
   });
 
   final String label;
-  final Color fill;
-  final Color foreground;
+  final Color? fill;
+  final Color? foreground;
   final Color? border;
 
   @override
@@ -451,7 +451,7 @@ class StatusPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: fill,
+        color: fill ?? AppColors.accentTint,
         borderRadius: BorderRadius.circular(999),
         border: border == null ? null : Border.all(color: border!),
       ),
@@ -462,7 +462,7 @@ class StatusPill extends StatelessWidget {
         style: TextStyle(
           fontSize: 10.5,
           fontWeight: FontWeight.w800,
-          color: foreground,
+          color: foreground ?? AppColors.accentInk,
         ),
       ),
     );

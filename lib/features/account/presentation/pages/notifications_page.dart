@@ -11,7 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 /// Notifications (screen 29). No notification service exists in the app yet,
 /// so the screen shows the honest empty state and says so plainly.
 class NotificationsPage extends StatelessWidget {
-  const NotificationsPage({super.key});
+  NotificationsPage({super.key});
 
   @override
   Widget build(BuildContext context) {

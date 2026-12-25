@@ -17,7 +17,7 @@ import '../widgets/product_card.dart';
 /// Search results (frame 31): the query field, category chips, the result
 /// grid and the no-results state naming the term.
 class SearchPage extends StatefulWidget {
-  const SearchPage({this.initialQuery = '', super.key});
+  SearchPage({this.initialQuery = '', super.key});
 
   final String initialQuery;
 
@@ -95,13 +95,13 @@ class _SearchPageState extends State<SearchPage> {
                             }
                           },
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             l10n.t('search.title'),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
@@ -130,7 +130,7 @@ class _SearchPageState extends State<SearchPage> {
                           setState(() => _query = value),
                       decoration: InputDecoration(
                         hintText: l10n.t('search.placeholder'),
-                        prefixIcon: const Icon(
+                        prefixIcon: Icon(
                           Icons.search,
                           size: 20,
                           color: AppColors.muted,
@@ -140,17 +140,17 @@ class _SearchPageState extends State<SearchPage> {
                             : IconButton(
                                 tooltip: l10n.t('common.clear'),
                                 onPressed: _clear,
-                                icon: const Icon(Icons.close, size: 18),
+                                icon: Icon(Icons.close, size: 18),
                               ),
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: 12),
                 SizedBox(
                   height: 34,
                   child: ListView(
@@ -164,7 +164,7 @@ class _SearchPageState extends State<SearchPage> {
                         selected: _categoryId == null,
                         onTap: () => setState(() => _categoryId = null),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       for (final Category category in state.categories) ...<
                           Widget>[
                         FilterPill(
@@ -173,12 +173,12 @@ class _SearchPageState extends State<SearchPage> {
                           onTap: () =>
                               setState(() => _categoryId = category.id),
                         ),
-                        const SizedBox(width: 8),
+                        SizedBox(width: 8),
                       ],
                     ],
                   ),
                 ),
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 if (needle.isNotEmpty && results.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
@@ -194,7 +194,7 @@ class _SearchPageState extends State<SearchPage> {
                           'n': l10n.amount(results.length),
                         },
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: AppColors.muted,
@@ -246,7 +246,7 @@ class _SearchPageState extends State<SearchPage> {
         AppSpacing.xl,
         AppSpacing.xl,
       ),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,

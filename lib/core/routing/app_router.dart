@@ -44,12 +44,12 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.splash,
         builder: (BuildContext context, GoRouterState state) =>
-            const SplashPage(),
+            SplashPage(),
       ),
       GoRoute(
         path: AppRoutes.onboarding,
         builder: (BuildContext context, GoRouterState state) =>
-            const OnboardingPage(),
+            OnboardingPage(),
       ),
       ShellRoute(
         builder: (
@@ -62,34 +62,34 @@ abstract final class AppRouter {
           GoRoute(
             path: AppRoutes.catalog,
             builder: (BuildContext context, GoRouterState state) =>
-                const CatalogPage(),
+                CatalogPage(),
           ),
           GoRoute(
             path: AppRoutes.categories,
             builder: (BuildContext context, GoRouterState state) =>
-                const CategoriesPage(),
+                CategoriesPage(),
           ),
           GoRoute(
             path: AppRoutes.cart,
             builder: (BuildContext context, GoRouterState state) =>
-                const CartPage(),
+                CartPage(),
           ),
           GoRoute(
             path: AppRoutes.account,
             builder: (BuildContext context, GoRouterState state) =>
-                const AccountPage(),
+                AccountPage(),
           ),
         ],
       ),
       GoRoute(
         path: AppRoutes.signIn,
         builder: (BuildContext context, GoRouterState state) =>
-            const SignInPage(),
+            SignInPage(),
       ),
       GoRoute(
         path: AppRoutes.createAccount,
         builder: (BuildContext context, GoRouterState state) =>
-            const CreateAccountPage(),
+            CreateAccountPage(),
       ),
       GoRoute(
         path: AppRoutes.verificationCode,
@@ -130,7 +130,7 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.forgotPassword,
         builder: (BuildContext context, GoRouterState state) =>
-            const ForgotPasswordPage(),
+            ForgotPasswordPage(),
       ),
       GoRoute(
         path: AppRoutes.codeSent,
@@ -140,17 +140,17 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.confirmPassword,
         builder: (BuildContext context, GoRouterState state) =>
-            const ConfirmPasswordPage(),
+            ConfirmPasswordPage(),
       ),
       GoRoute(
         path: AppRoutes.newPassword,
         builder: (BuildContext context, GoRouterState state) =>
-            const NewPasswordPage(),
+            NewPasswordPage(),
       ),
       GoRoute(
         path: AppRoutes.passwordChanged,
         builder: (BuildContext context, GoRouterState state) =>
-            const PasswordChangedPage(),
+            PasswordChangedPage(),
       ),
       GoRoute(
         path: '${AppRoutes.product}/:id',
@@ -160,22 +160,22 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.filters,
         builder: (BuildContext context, GoRouterState state) =>
-            const FiltersPage(),
+            FiltersPage(),
       ),
       GoRoute(
         path: AppRoutes.search,
         builder: (BuildContext context, GoRouterState state) =>
-            const SearchPage(),
+            SearchPage(),
       ),
       GoRoute(
         path: AppRoutes.favourites,
         builder: (BuildContext context, GoRouterState state) =>
-            const FavouritesPage(),
+            FavouritesPage(),
       ),
       GoRoute(
         path: AppRoutes.checkout,
         builder: (BuildContext context, GoRouterState state) =>
-            const CheckoutPage(),
+            CheckoutPage(),
       ),
       GoRoute(
         path: AppRoutes.success,
@@ -210,12 +210,12 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.pickOnMap,
         builder: (BuildContext context, GoRouterState state) =>
-            const PickOnMapPage(),
+            PickOnMapPage(),
       ),
       GoRoute(
         path: AppRoutes.myOrders,
         builder: (BuildContext context, GoRouterState state) =>
-            const MyOrdersPage(),
+            MyOrdersPage(),
       ),
       GoRoute(
         path: '${AppRoutes.orderTracking}/:id',
@@ -225,27 +225,27 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutes.notifications,
         builder: (BuildContext context, GoRouterState state) =>
-            const NotificationsPage(),
+            NotificationsPage(),
       ),
       GoRoute(
         path: AppRoutes.help,
         builder: (BuildContext context, GoRouterState state) =>
-            const HelpPage(),
+            HelpPage(),
       ),
       GoRoute(
         path: AppRoutes.settings,
         builder: (BuildContext context, GoRouterState state) =>
-            const SettingsPage(),
+            SettingsPage(),
       ),
       GoRoute(
         path: AppRoutes.addresses,
         builder: (BuildContext context, GoRouterState state) =>
-            const AddressesPage(),
+            AddressesPage(),
         routes: <RouteBase>[
           GoRoute(
             path: 'select',
             builder: (BuildContext context, GoRouterState state) =>
-                const AddressesPage(selectMode: true),
+                AddressesPage(selectMode: true),
           ),
         ],
       ),

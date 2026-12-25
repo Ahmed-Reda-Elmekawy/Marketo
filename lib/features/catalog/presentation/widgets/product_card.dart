@@ -16,7 +16,7 @@ import 'product_image.dart';
 /// name, compact rating row, price row with struck price and the add control
 /// that turns into a stepper once the item is in the cart.
 class ProductCard extends StatelessWidget {
-  const ProductCard({
+  ProductCard({
     required this.product,
     required this.onTap,
     this.width,
@@ -66,7 +66,7 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                       if (hasDiscount)
-                        const Positioned(
+                        Positioned(
                           top: 10,
                           right: 10,
                           child: DiscountBadge(),
@@ -82,10 +82,10 @@ class ProductCard extends StatelessWidget {
                             final bool saved = favourites.contains(product.id);
                             return Material(
                               color: Colors.white,
-                              shape: const CircleBorder(),
+                              shape: CircleBorder(),
                               elevation: 0,
                               child: InkWell(
-                                customBorder: const CircleBorder(),
+                                customBorder: CircleBorder(),
                                 onTap: () => context
                                     .read<FavouritesCubit>()
                                     .toggle(product.id),
@@ -123,7 +123,7 @@ class ProductCard extends StatelessWidget {
                           product.name(language),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 12.5,
                             height: 1.28,
@@ -131,29 +131,30 @@ class ProductCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      SizedBox(height: 2),
+                      if (product.rating != null)
                       Row(
                         children: <Widget>[
-                          const Icon(
+                          Icon(
                             Icons.star_rounded,
                             size: 13,
                             color: AppColors.star,
                           ),
-                          const SizedBox(width: 2),
+                          SizedBox(width: 2),
                           Text(
-                            product.rating.toStringAsFixed(1),
+                            product.rating!.toStringAsFixed(1),
                             textDirection: TextDirection.ltr,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               color: AppColors.ink,
                             ),
                           ),
-                          const SizedBox(width: 3),
+                          SizedBox(width: 3),
                           Text(
                             '(${product.reviews})',
                             textDirection: TextDirection.ltr,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
@@ -161,7 +162,7 @@ class ProductCard extends StatelessWidget {
                           ),
                         ],
                       ),
-                      const Spacer(),
+                      Spacer(),
                       Row(
                         children: <Widget>[
                           Expanded(
@@ -175,7 +176,7 @@ class ProductCard extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: 4),
+                          SizedBox(width: 4),
                           _CartControl(product: product),
                         ],
                       ),
@@ -220,7 +221,7 @@ class _CartControl extends StatelessWidget {
             child: InkWell(
               borderRadius: BorderRadius.circular(10),
               onTap: () => context.read<CartCubit>().add(product),
-              child: const SizedBox(
+              child: SizedBox(
                 width: 34,
                 height: 34,
                 child: Icon(Icons.add, size: 20, color: AppColors.accent),

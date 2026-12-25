@@ -15,7 +15,7 @@ import '../widgets/resend_timer.dart';
 
 /// Verify phone (frame 10): six code boxes for the account's phone number.
 class VerifyPhonePage extends StatefulWidget {
-  const VerifyPhonePage({this.target = '', super.key});
+  VerifyPhonePage({this.target = '', super.key});
 
   final String target;
 
@@ -40,7 +40,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
       _submitting = true;
       _error = false;
     });
-    await Future<void>.delayed(const Duration(milliseconds: 250));
+    await Future<void>.delayed(Duration(milliseconds: 250));
     if (!mounted) {
       return;
     }
@@ -79,7 +79,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
       body: SafeArea(
         child: Column(
           children: <Widget>[
-            const MarketoAppBar(showBack: true),
+            MarketoAppBar(showBack: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -91,23 +91,23 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                 children: <Widget>[
                   Text(
                     l10n.t('verify-phone.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     l10n.t('verify-phone.02'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.7,
                     ),
                   ),
-                  const SizedBox(height: 26),
+                  SizedBox(height: 26),
                   CodeInput(
                     value: _code,
                     hasError: _error,
@@ -117,7 +117,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                       _error = false;
                     }),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Row(
                     children: <Widget>[
                       Expanded(
@@ -126,14 +126,14 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                           textDirection: TextDirection.ltr,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w800,
                             color: AppColors.ink,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       InkWell(
                         onTap: () => context.canPop()
                             ? context.pop()
@@ -142,7 +142,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                           padding: const EdgeInsets.symmetric(vertical: 4),
                           child: Text(
                             l10n.t('verify-phone.03'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.accent,
@@ -152,13 +152,13 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   if (_error) ...<Widget>[
                     Banner(
                       message: l10n.t('verify-email.04'),
                       tone: BannerTone.error,
                     ),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                   ],
                   ResendTimer(
                     key: _timerKey,
@@ -175,7 +175,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                               canResend
                                   ? l10n.t('verify-phone.05')
                                   : '${l10n.t('verify-phone.04')} ${formatCountdown(remaining)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,
@@ -212,7 +212,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                       );
                     },
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   Banner(
                     message: _locked
                         ? l10n.t('verify-phone.06')
@@ -227,7 +227,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                             },
                           ),
                   ),
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   PrimaryButton(
                     label: l10n.t('verify-phone.07'),
                     loading: _submitting,

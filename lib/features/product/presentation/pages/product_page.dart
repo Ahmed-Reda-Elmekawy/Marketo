@@ -20,7 +20,7 @@ import '../../../catalog/presentation/widgets/product_image.dart';
 /// Product (frame 20): gallery, name, price, honest optional variant rows,
 /// quantity, promises and the sticky add-to-cart bar.
 class ProductPage extends StatefulWidget {
-  const ProductPage({required this.productId, super.key});
+  ProductPage({required this.productId, super.key});
 
   final String productId;
 
@@ -31,7 +31,29 @@ class ProductPage extends StatefulWidget {
 class _ProductPageState extends State<ProductPage> {
   int _quantity = 1;
   String _colour = '';
+  String _size = '';
   int _attribute = 0;
+
+  /// Full detail from the API (long description, every image, sizes).
+  Product? _detail;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadDetail());
+  }
+
+  Future<void> _loadDetail() async {
+    if (!mounted) {
+      return;
+    }
+    final Product? detail =
+        await context.read<CatalogCubit>().loadProductDetail(widget.productId);
+    if (!mounted || detail == null) {
+      return;
+    }
+    setState(() => _detail = detail);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,15 +65,16 @@ class _ProductPageState extends State<ProductPage> {
         builder: (BuildContext context, CatalogState state) {
           if (state.status == CatalogStatus.loading ||
               state.status == CatalogStatus.initial) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(child: CircularProgressIndicator());
           }
-          final Product? product =
+          final Product? listProduct =
               context.read<CatalogCubit>().productById(widget.productId);
+          final Product? product = _detail ?? listProduct;
           if (product == null) {
             return SafeArea(
               child: Column(
                 children: <Widget>[
-                  const MarketoAppBar(showBack: true),
+                  MarketoAppBar(showBack: true),
                   Expanded(
                     child: ErrorState(
                       message: l10n.t('common.errorBody'),
@@ -81,7 +104,7 @@ class _ProductPageState extends State<ProductPage> {
                     child: Container(
                       transform: Matrix4.translationValues(0, -16, 0),
                       margin: const EdgeInsets.only(bottom: 110),
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: AppColors.card,
                         borderRadius: BorderRadius.vertical(
                           top: Radius.circular(20),
@@ -94,57 +117,60 @@ class _ProductPageState extends State<ProductPage> {
                           if (categoryName.isNotEmpty) ...<Widget>[
                             Text(
                               categoryName,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.accent,
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            SizedBox(height: 4),
                           ],
                           Text(
                             product.name(language),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 16.5,
                               fontWeight: FontWeight.w800,
                               height: 1.45,
                               color: AppColors.ink,
                             ),
                           ),
-                          const SizedBox(height: 8),
+                          SizedBox(height: 8),
                           Row(
                             children: <Widget>[
-                              const Icon(
-                                Icons.star_rounded,
-                                size: 14,
-                                color: AppColors.star,
-                              ),
-                              const SizedBox(width: 3),
-                              Text(
-                                product.rating.toStringAsFixed(1),
-                                textDirection: TextDirection.ltr,
-                                style: const TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.ink,
+                              if (product.rating != null) ...<Widget>[
+                                Icon(
+                                  Icons.star_rounded,
+                                  size: 14,
+                                  color: AppColors.star,
                                 ),
-                              ),
-                              const SizedBox(width: 4),
-                              Text(
-                                '· ${product.reviews}',
-                                textDirection: TextDirection.ltr,
-                                style: const TextStyle(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.muted,
+                                SizedBox(width: 3),
+                                Text(
+                                  product.rating!.toStringAsFixed(1),
+                                  textDirection: TextDirection.ltr,
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.ink,
+                                  ),
                                 ),
-                              ),
-                              const Spacer(),
+                                SizedBox(width: 4),
+                                if (product.reviews != null)
+                                  Text(
+                                    '· ${product.reviews}',
+                                    textDirection: TextDirection.ltr,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.muted,
+                                    ),
+                                  ),
+                              ],
+                              Spacer(),
                               Text(
                                 l10n.t('common.inStock'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.success,
@@ -152,38 +178,60 @@ class _ProductPageState extends State<ProductPage> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 14),
+                          SizedBox(height: 14),
                           PriceTag(
                             price: product.price,
                             oldPrice: product.oldPrice,
                             size: 24,
                             showBadge: product.hasDiscount,
                           ),
-                          const SizedBox(height: 14),
-                          const Divider(height: 1, color: AppColors.border),
-                          const SizedBox(height: 14),
+                          SizedBox(height: 14),
+                          Divider(height: 1, color: AppColors.border),
+                          SizedBox(height: 14),
                           Text(
                             product.description(language).trim().isEmpty
                                 ? l10n.t('product.noDescription')
                                 : product.description(language),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
                               height: 1.75,
                             ),
                           ),
-                          if (product.colors.isNotEmpty) ...<Widget>[
-                            const SizedBox(height: 16),
+                          if (_plainText(product.longDescription(language))
+                              .isNotEmpty) ...<Widget>[
+                            SizedBox(height: 16),
                             Text(
-                              l10n.t('product.colour'),
-                              style: const TextStyle(
+                              l10n.t('product.description'),
+                              style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.ink,
                               ),
                             ),
-                            const SizedBox(height: 8),
+                            SizedBox(height: 6),
+                            Text(
+                              _plainText(product.longDescription(language)),
+                              style: TextStyle(
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.muted,
+                                height: 1.75,
+                              ),
+                            ),
+                          ],
+                          if (product.colors.isNotEmpty) ...<Widget>[
+                            SizedBox(height: 16),
+                            Text(
+                              l10n.t('product.colour'),
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                            SizedBox(height: 8),
                             Wrap(
                               spacing: 8,
                               runSpacing: 8,
@@ -210,7 +258,54 @@ class _ProductPageState extends State<ProductPage> {
                                       ),
                                       child: Text(
                                         colour,
-                                        style: const TextStyle(
+                                        style: TextStyle(
+                                          fontSize: 11.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.ink,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ],
+                          if (product.sizes.isNotEmpty) ...<Widget>[
+                            SizedBox(height: 16),
+                            Text(
+                              l10n.t('product.size'),
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.ink,
+                              ),
+                            ),
+                            SizedBox(height: 8),
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 8,
+                              children: <Widget>[
+                                for (final String size in product.sizes)
+                                  GestureDetector(
+                                    onTap: () => setState(() => _size = size),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 7,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: _size == size
+                                            ? AppColors.accentTint
+                                            : AppColors.card,
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(
+                                          color: _size == size
+                                              ? AppColors.accent
+                                              : AppColors.border,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        size,
+                                        style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.ink,
@@ -222,13 +317,13 @@ class _ProductPageState extends State<ProductPage> {
                             ),
                           ],
                           if (product.attributes.isNotEmpty) ...<Widget>[
-                            const SizedBox(height: 16),
+                            SizedBox(height: 16),
                             Row(
                               children: <Widget>[
                                 for (int i = 0;
                                     i < product.attributes.length;
                                     i++) ...<Widget>[
-                                  if (i > 0) const SizedBox(width: 8),
+                                  if (i > 0) SizedBox(width: 8),
                                   Expanded(
                                     child: GestureDetector(
                                       onTap: () =>
@@ -252,7 +347,7 @@ class _ProductPageState extends State<ProductPage> {
                                           product.attributes[i],
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 11,
                                             fontWeight: FontWeight.w700,
                                             color: AppColors.ink,
@@ -265,18 +360,18 @@ class _ProductPageState extends State<ProductPage> {
                               ],
                             ),
                           ],
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
                           Row(
                             children: <Widget>[
                               Text(
                                 l10n.t('product.qty'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.ink,
                                 ),
                               ),
-                              const Spacer(),
+                              Spacer(),
                               QuantityStepper(
                                 value: _quantity,
                                 onIncrement: () =>
@@ -288,7 +383,7 @@ class _ProductPageState extends State<ProductPage> {
                             ],
                           ),
                           if (bullets.isNotEmpty) ...<Widget>[
-                            const SizedBox(height: 16),
+                            SizedBox(height: 16),
                             for (final String bullet in bullets)
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 8),
@@ -299,16 +394,16 @@ class _ProductPageState extends State<ProductPage> {
                                       width: 5,
                                       height: 5,
                                       margin: const EdgeInsets.only(top: 6),
-                                      decoration: const BoxDecoration(
+                                      decoration: BoxDecoration(
                                         color: AppColors.accent,
                                         shape: BoxShape.circle,
                                       ),
                                     ),
-                                    const SizedBox(width: 8),
+                                    SizedBox(width: 8),
                                     Expanded(
                                       child: Text(
                                         bullet,
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w600,
                                           color: AppColors.inkSoft,
@@ -320,14 +415,14 @@ class _ProductPageState extends State<ProductPage> {
                                 ),
                               ),
                           ],
-                          const SizedBox(height: 16),
-                          const Divider(height: 1, color: AppColors.border),
-                          const SizedBox(height: 14),
+                          SizedBox(height: 16),
+                          Divider(height: 1, color: AppColors.border),
+                          SizedBox(height: 14),
                           _PromiseLine(
                             icon: Icons.local_shipping_outlined,
                             text: l10n.t('product.shipping'),
                           ),
-                          const SizedBox(height: 8),
+                          SizedBox(height: 8),
                           _PromiseLine(
                             icon: Icons.assignment_return_outlined,
                             text: l10n.t('product.returns'),
@@ -355,34 +450,64 @@ class _ProductPageState extends State<ProductPage> {
   }
 }
 
-class _Gallery extends StatelessWidget {
+class _Gallery extends StatefulWidget {
   const _Gallery({required this.product});
 
   final Product product;
 
   @override
+  State<_Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<_Gallery> {
+  int _index = 0;
+
+  @override
   Widget build(BuildContext context) {
+    final Product product = widget.product;
+    final List<String> images = product.galleryImages;
+    final int count = images.isEmpty ? 1 : images.length;
+    final Widget fallback = ProductImage(product: product, fit: BoxFit.contain);
+
     return Container(
       height: 262,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: <Color>[Color(0xFFFFF7F2), Color(0xFFFFEDE3)],
+          colors: <Color>[AppColors.galleryTop, AppColors.galleryBottom],
         ),
       ),
       child: SafeArea(
         bottom: false,
         child: Stack(
           children: <Widget>[
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                child: Hero(
-                  tag: 'product-${product.id}',
-                  child: ProductImage(product: product, fit: BoxFit.contain),
-                ),
-              ),
+            PageView.builder(
+              itemCount: count,
+              onPageChanged: (int value) => setState(() => _index = value),
+              itemBuilder: (BuildContext context, int position) {
+                final Widget picture = images.isEmpty
+                    ? fallback
+                    : Image.network(
+                        images[position],
+                        fit: BoxFit.contain,
+                        width: double.infinity,
+                        height: double.infinity,
+                        errorBuilder: (BuildContext context, Object error,
+                                StackTrace? stack) =>
+                            fallback,
+                        loadingBuilder: (BuildContext context, Widget child,
+                                ImageChunkEvent? progress) =>
+                            progress == null ? child : fallback,
+                      );
+                final Widget padded = Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                  child: SizedBox.expand(child: picture),
+                );
+                return position == 0
+                    ? Hero(tag: 'product-${product.id}', child: padded)
+                    : padded;
+              },
             ),
             PositionedDirectional(
               top: 8,
@@ -420,25 +545,18 @@ class _Gallery extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: <Widget>[
-                  Container(
-                    width: 18,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: AppColors.accent,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                  ),
-                  const SizedBox(width: 5),
-                  for (int i = 0; i < 2; i++) ...<Widget>[
+                  for (int i = 0; i < count && i < 8; i++) ...<Widget>[
+                    if (i > 0) SizedBox(width: 5),
                     Container(
-                      width: 5,
+                      width: i == _index ? 18 : 5,
                       height: 5,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFFCBD5E1),
-                        shape: BoxShape.circle,
+                      decoration: BoxDecoration(
+                        color: i == _index
+                            ? AppColors.accent
+                            : Color(0xFFCBD5E1),
+                        borderRadius: BorderRadius.circular(999),
                       ),
                     ),
-                    if (i == 0) const SizedBox(width: 5),
                   ],
                 ],
               ),
@@ -461,11 +579,11 @@ class _PromiseLine extends StatelessWidget {
     return Row(
       children: <Widget>[
         Icon(icon, size: 16, color: AppColors.muted),
-        const SizedBox(width: 8),
+        SizedBox(width: 8),
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
               color: AppColors.inkSoft,
@@ -488,7 +606,7 @@ class _StickyBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.card,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -504,7 +622,7 @@ class _StickyBar extends StatelessWidget {
                 children: <Widget>[
                   Text(
                     l10n.t('product.total'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -517,7 +635,7 @@ class _StickyBar extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(width: 14),
+              SizedBox(width: 14),
               Expanded(
                 child: PrimaryButton(
                   label: l10n.t('product.addToCart'),
@@ -541,4 +659,20 @@ class _StickyBar extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Turns Odoo's small HTML description into plain text for the page.
+String _plainText(String value) {
+  return value
+      .replaceAll(RegExp(r'<br\s*/?>', caseSensitive: false), '\n')
+      .replaceAll(RegExp(r'</p>', caseSensitive: false), '\n')
+      .replaceAll(RegExp(r'<[^>]+>'), ' ')
+      .replaceAll('&nbsp;', ' ')
+      .replaceAll('&amp;', '&')
+      .replaceAll('&lt;', '<')
+      .replaceAll('&gt;', '>')
+      .replaceAll('&quot;', '"')
+      .replaceAll(RegExp(r'[ \t]+'), ' ')
+      .replaceAll(RegExp(r'\n{3,}'), '\n\n')
+      .trim();
 }

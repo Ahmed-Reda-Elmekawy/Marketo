@@ -15,7 +15,7 @@ import '../widgets/resend_timer.dart';
 
 /// Verify email (frame 09): six code boxes for the address added at sign-up.
 class VerifyEmailPage extends StatefulWidget {
-  const VerifyEmailPage({this.target = '', this.phone = '', super.key});
+  VerifyEmailPage({this.target = '', this.phone = '', super.key});
 
   final String target;
   final String phone;
@@ -38,7 +38,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
       _submitting = true;
       _error = false;
     });
-    await Future<void>.delayed(const Duration(milliseconds: 250));
+    await Future<void>.delayed(Duration(milliseconds: 250));
     if (!mounted) {
       return;
     }
@@ -77,7 +77,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
       body: SafeArea(
         child: Column(
           children: <Widget>[
-            const MarketoAppBar(showBack: true),
+            MarketoAppBar(showBack: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -89,23 +89,23 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('verify-email.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     l10n.t('verify-email.02'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.7,
                     ),
                   ),
-                  const SizedBox(height: 26),
+                  SizedBox(height: 26),
                   CodeInput(
                     value: _code,
                     hasError: _error,
@@ -114,7 +114,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                       _error = false;
                     }),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Row(
                     children: <Widget>[
                       Expanded(
@@ -123,14 +123,14 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                           textDirection: TextDirection.ltr,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.ink,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                       InkWell(
                         onTap: () => context.canPop()
                             ? context.pop()
@@ -139,7 +139,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                           padding: const EdgeInsets.symmetric(vertical: 4),
                           child: Text(
                             l10n.t('verify-email.03'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.accent,
@@ -150,13 +150,13 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                     ],
                   ),
                   if (_error) ...<Widget>[
-                    const SizedBox(height: 14),
+                    SizedBox(height: 14),
                     Banner(
                       message: l10n.t('verify-email.04'),
                       tone: BannerTone.error,
                     ),
                   ],
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   ResendTimer(
                     key: _timerKey,
                     seconds: 28,
@@ -173,7 +173,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                               canResend
                                   ? l10n.t('verify-email.06')
                                   : '${l10n.t('verify-email.05')} ${formatCountdown(remaining)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,
@@ -210,7 +210,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                       );
                     },
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   if (localCode != null) ...<Widget>[
                     Banner(
                       message: l10n.t('verification-code.info'),
@@ -220,14 +220,14 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                         args: <String, String>{'code': localCode},
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: 16),
                   ],
                   PrimaryButton(
                     label: l10n.t('verify-email.07'),
                     loading: _submitting,
                     onPressed: _code.length == 6 ? _confirm : null,
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   SecondaryButton(
                     label: l10n.t('verify-email.08'),
                     onPressed: () => context.go(AppRoutes.catalog),

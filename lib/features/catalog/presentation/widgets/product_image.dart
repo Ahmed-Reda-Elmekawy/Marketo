@@ -7,7 +7,7 @@ import '../../domain/entities/product.dart';
 /// bundled asset otherwise, and a neutral placeholder when the product has no
 /// usable image (missing or video-only).
 class ProductImage extends StatelessWidget {
-  const ProductImage({
+  ProductImage({
     required this.product,
     this.fit = BoxFit.cover,
     super.key,
@@ -48,7 +48,7 @@ class ProductImage extends StatelessWidget {
       width: double.infinity,
       height: double.infinity,
       errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
-          const ColoredBox(
+          ColoredBox(
             color: AppColors.soft,
             child: Center(
               child: Icon(Icons.image_outlined, color: AppColors.muted),

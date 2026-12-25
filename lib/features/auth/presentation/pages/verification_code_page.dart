@@ -17,7 +17,7 @@ import '../widgets/resend_timer.dart';
 /// phone or email is added. The code is generated on the device and shown
 /// here because no SMS/email service is connected.
 class VerificationCodePage extends StatefulWidget {
-  const VerificationCodePage({this.target = '', this.subtitleKey, super.key});
+  VerificationCodePage({this.target = '', this.subtitleKey, super.key});
 
   final String target;
   final String? subtitleKey;
@@ -40,7 +40,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
       _submitting = true;
       _error = false;
     });
-    await Future<void>.delayed(const Duration(milliseconds: 250));
+    await Future<void>.delayed(Duration(milliseconds: 250));
     if (!mounted) {
       return;
     }
@@ -75,7 +75,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
       body: SafeArea(
         child: Column(
           children: <Widget>[
-            const MarketoAppBar(showBack: true),
+            MarketoAppBar(showBack: true),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -87,16 +87,16 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                 children: <Widget>[
                   Text(
                     l10n.t('verification-code.title'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     l10n.t(widget.subtitleKey ?? 'verification-code.subtitlePhone'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -104,7 +104,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                     ),
                   ),
                   if (target.isNotEmpty) ...<Widget>[
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     Row(
                       children: <Widget>[
                         Expanded(
@@ -113,14 +113,14 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                             textDirection: TextDirection.ltr,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w800,
                               color: AppColors.ink,
                             ),
                           ),
                         ),
-                        const SizedBox(width: 8),
+                        SizedBox(width: 8),
                         InkWell(
                           onTap: () => context.canPop()
                               ? context.pop()
@@ -132,7 +132,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                             ),
                             child: Text(
                               l10n.t('verification-code.change'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.accent,
@@ -143,7 +143,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                       ],
                     ),
                   ],
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   CodeInput(
                     value: _code,
                     hasError: _error,
@@ -155,13 +155,13 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                     }),
                   ),
                   if (_error) ...<Widget>[
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     Banner(
                       message: l10n.t('verification-code.wrong'),
                       tone: BannerTone.error,
                     ),
                   ],
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   ResendTimer(
                     key: _timerKey,
                     onResend: () async => _resend(),
@@ -180,7 +180,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                               padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Text(
                                 l10n.t('verification-code.resend'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.accent,
@@ -192,7 +192,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                       }
                       return Text(
                         '${l10n.t('verification-code.resendIn')} ${formatCountdown(remaining)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,
                           color: AppColors.muted,
@@ -200,13 +200,13 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                       );
                     },
                   ),
-                  const SizedBox(height: 24),
+                  SizedBox(height: 24),
                   PrimaryButton(
                     label: l10n.t('verification-code.confirm'),
                     loading: _submitting,
                     onPressed: _code.length == 6 ? _confirm : null,
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   Banner(
                     message: l10n.t('verification-code.info'),
                     tone: BannerTone.info,

@@ -23,7 +23,7 @@ abstract final class Pricing {
 }
 
 class PricePair {
-  const PricePair({
+  PricePair({
     required this.cost,
     required this.base,
     required this.list,

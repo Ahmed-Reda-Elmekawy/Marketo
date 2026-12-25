@@ -6,11 +6,11 @@ import '../utils/formatters.dart';
 
 /// Money rendered as a bold amount plus the smaller currency word.
 class MoneyText extends StatelessWidget {
-  const MoneyText({
+  MoneyText({
     required this.value,
     this.size = 14,
     this.weight = FontWeight.w700,
-    this.color = AppColors.ink,
+    this.color,
     this.currencyScale = 0.78,
     this.strike = false,
     super.key,
@@ -19,7 +19,7 @@ class MoneyText extends StatelessWidget {
   final num value;
   final double size;
   final FontWeight weight;
-  final Color color;
+  final Color? color;
   final double currencyScale;
   final bool strike;
 
@@ -34,7 +34,7 @@ class MoneyText extends StatelessWidget {
             style: TextStyle(
               fontSize: size,
               fontWeight: weight,
-              color: color,
+              color: color ?? AppColors.ink,
               decoration: strike ? TextDecoration.lineThrough : null,
               decorationColor: color,
             ),
@@ -44,7 +44,7 @@ class MoneyText extends StatelessWidget {
             style: TextStyle(
               fontSize: (size * currencyScale).clamp(9.0, size),
               fontWeight: weight,
-              color: color,
+              color: color ?? AppColors.ink,
               decoration: strike ? TextDecoration.lineThrough : null,
               decorationColor: color,
             ),
@@ -60,7 +60,7 @@ class MoneyText extends StatelessWidget {
 
 /// The fixed 10% badge. Always drawn `10%` in LTR order in both languages.
 class DiscountBadge extends StatelessWidget {
-  const DiscountBadge({this.compact = false, super.key});
+  DiscountBadge({this.compact = false, super.key});
 
   final bool compact;
 
@@ -95,12 +95,12 @@ class DiscountBadge extends StatelessWidget {
 /// Final price with the struck list price beside it and an optional 10%
 /// badge (always LTR).
 class PriceTag extends StatelessWidget {
-  const PriceTag({
+  PriceTag({
     required this.price,
     this.oldPrice,
     this.size = 15,
     this.showBadge = false,
-    this.color = AppColors.ink,
+    this.color,
     super.key,
   });
 
@@ -108,7 +108,7 @@ class PriceTag extends StatelessWidget {
   final double? oldPrice;
   final double size;
   final bool showBadge;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -139,7 +139,7 @@ class PriceTag extends StatelessWidget {
               ),
             ),
           ),
-        if (showBadge) const DiscountBadge(),
+        if (showBadge) DiscountBadge(),
       ],
     );
   }

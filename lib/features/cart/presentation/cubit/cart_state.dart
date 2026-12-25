@@ -1,7 +1,7 @@
 import '../../domain/entities/cart_item.dart';
 
 class CartState {
-  const CartState({this.items = const <CartItem>[]});
+  CartState({this.items = const <CartItem>[]});
 
   final List<CartItem> items;
 

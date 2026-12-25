@@ -16,7 +16,7 @@ import '../../../account/presentation/cubit/account_cubit.dart';
 /// Sign in (frame 06, re-rendered to the settled rule): identifier (email or
 /// phone) + password, or continue as a guest. A code is never part of sign-in.
 class SignInPage extends StatefulWidget {
-  const SignInPage({super.key});
+  SignInPage({super.key});
 
   @override
   State<SignInPage> createState() => _SignInPageState();
@@ -101,7 +101,7 @@ class _SignInPageState extends State<SignInPage> {
                   ),
                   child: Text(
                     l10n.t('sign-in.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.muted,
@@ -121,24 +121,24 @@ class _SignInPageState extends State<SignInPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('sign-in.title'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 25,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
                       height: 1.35,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Text(
                     l10n.t('sign-in.subtitle'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.7,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  SizedBox(height: 20),
                   AppTextField(
                     controller: _identifier,
                     label: l10n.t('sign-in.identifier'),
@@ -153,7 +153,7 @@ class _SignInPageState extends State<SignInPage> {
                       setState(() => _error = null);
                     },
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   AppTextField(
                     controller: _password,
                     label: l10n.t('sign-in.password'),
@@ -171,13 +171,13 @@ class _SignInPageState extends State<SignInPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Row(
                     children: <Widget>[
                       Expanded(
                         child: Text(
                           l10n.t('sign-in.passwordHelper'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.muted,
@@ -194,7 +194,7 @@ class _SignInPageState extends State<SignInPage> {
                           ),
                           child: Text(
                             l10n.t('sign-in.forgot'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.accent,
@@ -205,7 +205,7 @@ class _SignInPageState extends State<SignInPage> {
                     ],
                   ),
                   if (_error != null) ...<Widget>[
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     Banner(
                       message: l10n.t(_error!),
                       tone: BannerTone.error,
@@ -218,55 +218,55 @@ class _SignInPageState extends State<SignInPage> {
                     ),
                   ],
                   if (_identifier.text.isNotEmpty && !_identifierValid) ...<Widget>[
-                    const SizedBox(height: 10),
+                    SizedBox(height: 10),
                     Banner(
                       message: l10n.t('sign-in.invalidIdentifier'),
                       tone: BannerTone.warn,
                     ),
                   ],
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   PrimaryButton(
                     label: l10n.t('sign-in.submit'),
                     loading: _submitting,
                     onPressed: _canSubmit ? _submit : null,
                   ),
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   Row(
                     children: <Widget>[
-                      const Expanded(child: Divider(color: AppColors.border)),
+                      Expanded(child: Divider(color: AppColors.border)),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: Text(
                           l10n.t('sign-in.07'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: AppColors.muted,
                           ),
                         ),
                       ),
-                      const Expanded(child: Divider(color: AppColors.border)),
+                      Expanded(child: Divider(color: AppColors.border)),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   SecondaryButton(
                     label: l10n.t('sign-in.guest'),
                     onPressed: () => context.go(AppRoutes.catalog),
                   ),
-                  const SizedBox(height: 12),
+                  SizedBox(height: 12),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      const Icon(
+                      Icon(
                         Icons.person_outline_rounded,
                         size: 16,
                         color: AppColors.muted,
                       ),
-                      const SizedBox(width: 6),
+                      SizedBox(width: 6),
                       Expanded(
                         child: Text(
                           l10n.t('sign-in.guestLine'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
                             color: AppColors.muted,
@@ -276,13 +276,13 @@ class _SignInPageState extends State<SignInPage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  SizedBox(height: 14),
                   Center(
                     child: TextButton(
                       onPressed: () => context.push(AppRoutes.createAccount),
                       child: Text(
                         l10n.t('sign-in.noAccount'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                           color: AppColors.accent,
@@ -290,7 +290,7 @@ class _SignInPageState extends State<SignInPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   Center(
                     child: InkWell(
                       onTap: () => showAppSheet<void>(
@@ -300,7 +300,7 @@ class _SignInPageState extends State<SignInPage> {
                           child: Text(
                             l10n.t('sign-in.10'),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: AppColors.inkSoft,
@@ -317,7 +317,7 @@ class _SignInPageState extends State<SignInPage> {
                         child: Text(
                           l10n.t('sign-in.10'),
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.subtle,

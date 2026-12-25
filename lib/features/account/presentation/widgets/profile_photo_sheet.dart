@@ -80,33 +80,33 @@ class _PhotoSheetState extends State<_PhotoSheet> {
               Container(
                 width: 62,
                 height: 62,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.accentTint,
                   shape: BoxShape.circle,
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: exists
                     ? Image.file(File(widget.currentPath), fit: BoxFit.cover)
-                    : const Icon(
+                    : Icon(
                         Icons.person_rounded,
                         size: 34,
                         color: AppColors.accent,
                       ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(
                 l10n.t('account.photoSheetTitle'),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w800,
                   color: AppColors.ink,
                 ),
               ),
-              const SizedBox(height: 2),
+              SizedBox(height: 2),
               Text(
                 l10n.t('account.photoSheetBody'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: AppColors.muted,
@@ -118,7 +118,7 @@ class _PhotoSheetState extends State<_PhotoSheet> {
         SheetRow(
           title: l10n.t('account.camera'),
           subtitle: l10n.t('account.cameraHint'),
-          leading: const IconTile(
+          leading: IconTile(
             icon: Icons.photo_camera_outlined,
             fill: AppColors.accentTint,
             color: AppColors.accent,
@@ -128,7 +128,7 @@ class _PhotoSheetState extends State<_PhotoSheet> {
         SheetRow(
           title: l10n.t('account.gallery'),
           subtitle: l10n.t('account.galleryHint'),
-          leading: const IconTile(icon: Icons.image_outlined),
+          leading: IconTile(icon: Icons.image_outlined),
           onTap: () => _pick(ImageSource.gallery, l10n),
         ),
         SheetRow(

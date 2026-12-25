@@ -29,11 +29,11 @@ class BundledCatalogDataSource implements CatalogRemoteDataSource {
     final String raw = await _loader();
     final Object? decoded = jsonDecode(raw);
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('Unexpected catalog payload');
+      throw FormatException('Unexpected catalog payload');
     }
     final Object? rows = decoded['products'];
     if (rows is! List) {
-      throw const FormatException('Catalog has no products list');
+      throw FormatException('Catalog has no products list');
     }
 
     final List<Product> products = <Product>[];

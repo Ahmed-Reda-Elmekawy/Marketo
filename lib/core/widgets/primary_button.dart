@@ -7,7 +7,7 @@ import '../theme/app_spacing.dart';
 ///
 /// [accent] uses the brand accent; the default is the ink fill.
 class PrimaryButton extends StatelessWidget {
-  const PrimaryButton({
+  PrimaryButton({
     required this.label,
     this.onPressed,
     this.icon,
@@ -28,7 +28,7 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool enabled = onPressed != null && !loading;
     final Widget child = loading
-        ? const SizedBox(
+        ? SizedBox(
             width: 22,
             height: 22,
             child: CircularProgressIndicator(
@@ -42,7 +42,7 @@ class PrimaryButton extends StatelessWidget {
             children: <Widget>[
               if (icon != null) ...<Widget>[
                 Icon(icon, size: 19),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
               ],
               Flexible(
                 child: Text(
@@ -60,12 +60,14 @@ class PrimaryButton extends StatelessWidget {
       child: FilledButton(
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
-          backgroundColor: accent ? AppColors.accent : AppColors.ink,
+          backgroundColor: (accent || AppColors.isDark)
+              ? AppColors.accent
+              : AppColors.ink,
           foregroundColor: Colors.white,
           disabledBackgroundColor: accent
               ? AppColors.accent.withValues(alpha: 0.45)
-              : const Color(0xFFCBD5E1),
-          disabledForegroundColor: Colors.white,
+              : AppColors.disabled,
+          disabledForegroundColor: accent ? Colors.white : AppColors.onDisabled,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radius),
@@ -79,7 +81,7 @@ class PrimaryButton extends StatelessWidget {
 
 /// The quiet companion to [PrimaryButton]: white fill, 1 pt border, ink text.
 class SecondaryButton extends StatelessWidget {
-  const SecondaryButton({
+  SecondaryButton({
     required this.label,
     this.onPressed,
     this.icon,
@@ -108,14 +110,14 @@ class SecondaryButton extends StatelessWidget {
           foregroundColor: foreground ?? AppColors.ink,
           backgroundColor: AppColors.card,
           disabledForegroundColor: AppColors.subtle,
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radius),
           ),
         ),
         child: loading
-            ? const SizedBox(
+            ? SizedBox(
                 width: 22,
                 height: 22,
                 child: CircularProgressIndicator(strokeWidth: 2.2),
@@ -126,7 +128,7 @@ class SecondaryButton extends StatelessWidget {
                 children: <Widget>[
                   if (icon != null) ...<Widget>[
                     Icon(icon, size: 19),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                   ],
                   Flexible(
                     child: Text(
@@ -144,7 +146,7 @@ class SecondaryButton extends StatelessWidget {
 
 /// Small accent text link used in section headers and cards.
 class AccentLink extends StatelessWidget {
-  const AccentLink({required this.label, required this.onTap, super.key});
+  AccentLink({required this.label, required this.onTap, super.key});
 
   final String label;
   final VoidCallback onTap;
@@ -158,7 +160,7 @@ class AccentLink extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
         child: Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.accent,
             fontWeight: FontWeight.w700,
             fontSize: 12.5,

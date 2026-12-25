@@ -6,7 +6,7 @@ import 'catalog_remote_data_source.dart';
 
 /// Reads the catalogue from the Marketo API worker.
 class ApiCatalogDataSource implements CatalogRemoteDataSource {
-  const ApiCatalogDataSource({required this.client});
+  ApiCatalogDataSource({required this.client});
 
   final ApiClient client;
 
@@ -14,15 +14,15 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
   Future<List<Category>> fetchCategories() async {
     final Object? payload = await client.get('/categories');
     if (payload is! List) {
-      throw const ParsingException('Unexpected categories payload');
+      throw ParsingException('Unexpected categories payload');
     }
     return payload
         .whereType<Map<String, dynamic>>()
         .map(
           (Map<String, dynamic> row) => Category(
             id: '${row['id']}',
-            nameEn: '${row['name'] ?? ''}'.trim(),
-            nameAr: '${row['name'] ?? ''}'.trim(),
+            nameEn: '${row['name_en'] ?? row['name'] ?? ''}'.trim(),
+            nameAr: '${row['name_ar'] ?? row['name'] ?? ''}'.trim(),
           ),
         )
         .toList(growable: false);
@@ -32,7 +32,7 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
   Future<Product?> fetchProduct(String id) async {
     final Object? payload = await client.get('/product?id=$id');
     if (payload is! Map<String, dynamic>) {
-      throw const ParsingException('Unexpected product payload');
+      throw ParsingException('Unexpected product payload');
     }
     return _toProduct(payload);
   }
@@ -41,7 +41,7 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
   Future<List<Product>> fetchProducts() async {
     final Object? payload = await client.get('/products');
     if (payload is! List) {
-      throw const ParsingException('Unexpected products payload');
+      throw ParsingException('Unexpected products payload');
     }
     return payload
         .whereType<Map<String, dynamic>>()

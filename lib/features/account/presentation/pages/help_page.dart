@@ -13,7 +13,7 @@ import '../../../../l10n/app_localizations.dart';
 /// Help and support (screen 30): searchable bundled FAQ, one answer open at
 /// a time, and the contact section (no store contact channels exist yet).
 class HelpPage extends StatefulWidget {
-  const HelpPage({super.key});
+  HelpPage({super.key});
 
   @override
   State<HelpPage> createState() => _HelpPageState();
@@ -59,18 +59,18 @@ class _HelpPageState extends State<HelpPage> {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             SheetTitle(title: l10n.t('help.contact')),
-            const SizedBox(height: 6),
+            SizedBox(height: 6),
             Text(
               l10n.t('help.noContact'),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: AppColors.muted,
                 height: 1.7,
               ),
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: 18),
             SecondaryButton(
               label: l10n.t('common.close'),
               onPressed: () => Navigator.of(sheetContext).pop(),
@@ -114,16 +114,16 @@ class _HelpPageState extends State<HelpPage> {
                       _openIndex = null;
                     }),
                   ),
-                  const SizedBox(height: 16),
+                  SizedBox(height: 16),
                   Text(
                     l10n.t('help.faq'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   if (visible.isEmpty)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 18),
@@ -132,13 +132,13 @@ class _HelpPageState extends State<HelpPage> {
                           Text(
                             l10n.t('help.noMatch'),
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
                             ),
                           ),
-                          const SizedBox(height: 10),
+                          SizedBox(height: 10),
                           ActionChip(
                             label: Text(l10n.t('help.clear')),
                             onPressed: () {
@@ -160,7 +160,7 @@ class _HelpPageState extends State<HelpPage> {
                         children: <Widget>[
                           for (int s = 0; s < visible.length; s++) ...<Widget>[
                             if (s > 0)
-                              const Divider(
+                              Divider(
                                 height: 1,
                                 indent: 14,
                                 endIndent: 14,
@@ -180,16 +180,16 @@ class _HelpPageState extends State<HelpPage> {
                         ],
                       ),
                     ),
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   Text(
                     l10n.t('help.contact'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
                       color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  SizedBox(height: 8),
                   AppCard(
                     radius: 16,
                     padding: EdgeInsets.zero,
@@ -200,7 +200,7 @@ class _HelpPageState extends State<HelpPage> {
                           label: l10n.t('help.whatsapp'),
                           onTap: () => _showUnavailable(l10n),
                         ),
-                        const Divider(
+                        Divider(
                           height: 1,
                           indent: 14,
                           endIndent: 14,
@@ -211,7 +211,7 @@ class _HelpPageState extends State<HelpPage> {
                           label: l10n.t('help.call'),
                           onTap: () => _showUnavailable(l10n),
                         ),
-                        const Divider(
+                        Divider(
                           height: 1,
                           indent: 14,
                           endIndent: 14,
@@ -225,7 +225,7 @@ class _HelpPageState extends State<HelpPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: 10),
                   Banner(
                     message: l10n.t('help.noContact'),
                     tone: BannerTone.mute,
@@ -262,14 +262,14 @@ class _FaqRow extends StatelessWidget {
           onTap: onTap,
           borderRadius: BorderRadius.circular(12),
           child: Container(
-            constraints: const BoxConstraints(minHeight: 52),
+            constraints: BoxConstraints(minHeight: 52),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             child: Row(
               children: <Widget>[
                 Expanded(
                   child: Text(
                     question,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.ink,
@@ -277,11 +277,11 @@ class _FaqRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
+                SizedBox(width: 8),
                 AnimatedRotation(
                   turns: open ? 0.5 : 0,
-                  duration: const Duration(milliseconds: 160),
-                  child: const Icon(
+                  duration: Duration(milliseconds: 160),
+                  child: Icon(
                     Icons.keyboard_arrow_down_rounded,
                     size: 20,
                     color: AppColors.muted,
@@ -294,11 +294,11 @@ class _FaqRow extends StatelessWidget {
         if (open)
           Container(
             width: double.infinity,
-            color: const Color(0xFFF8FAFC),
+            color: Color(0xFFF8FAFC),
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
             child: Text(
               answer,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
                 color: AppColors.muted,
@@ -327,7 +327,7 @@ class _ContactRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 52),
+        constraints: BoxConstraints(minHeight: 52),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         child: Row(
           children: <Widget>[
@@ -340,18 +340,18 @@ class _ContactRow extends StatelessWidget {
               ),
               child: Icon(icon, size: 18, color: AppColors.inkSoft),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: 12),
             Expanded(
               child: Text(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
                 ),
               ),
             ),
-            const Icon(
+            Icon(
               Icons.chevron_right_rounded,
               size: 18,
               color: AppColors.subtle,

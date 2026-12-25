@@ -7,7 +7,7 @@ import 'primary_button.dart';
 /// Designed empty state: 104 pt icon circle on the accent tint, a 19/800
 /// headline, one line of help and an optional 56 pt action.
 class EmptyState extends StatelessWidget {
-  const EmptyState({
+  EmptyState({
     required this.icon,
     required this.title,
     required this.message,
@@ -50,22 +50,22 @@ class EmptyState extends StatelessWidget {
                 color: tinted ? AppColors.accent : AppColors.muted,
               ),
             ),
-            const SizedBox(height: AppSpacing.xl),
+            SizedBox(height: AppSpacing.xl),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w800,
                 color: AppColors.ink,
                 height: 1.4,
               ),
             ),
-            const SizedBox(height: AppSpacing.sm),
+            SizedBox(height: AppSpacing.sm),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 color: AppColors.muted,
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
@@ -73,9 +73,9 @@ class EmptyState extends StatelessWidget {
               ),
             ),
             if (actionLabel != null && onAction != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.xl),
+              SizedBox(height: AppSpacing.xl),
               ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 260),
+                constraints: BoxConstraints(maxWidth: 260),
                 child: PrimaryButton(
                   label: actionLabel!,
                   accent: true,
@@ -84,11 +84,11 @@ class EmptyState extends StatelessWidget {
               ),
             ],
             if (footnote != null) ...<Widget>[
-              const SizedBox(height: AppSpacing.md),
+              SizedBox(height: AppSpacing.md),
               Text(
                 footnote!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppColors.muted,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w600,

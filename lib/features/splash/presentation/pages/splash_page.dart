@@ -11,7 +11,7 @@ import '../../../../l10n/app_localizations.dart';
 /// Splash (frame 01): brand lockup, tagline, progress track and version line
 /// on the navy field; leaves to onboarding on a first run or Home afterwards.
 class SplashPage extends StatefulWidget {
-  const SplashPage({super.key});
+  SplashPage({super.key});
 
   @override
   State<SplashPage> createState() => _SplashPageState();
@@ -21,7 +21,7 @@ class _SplashPageState extends State<SplashPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1500),
+    duration: Duration(milliseconds: 1500),
   )..forward();
 
   Timer? _timer;
@@ -29,7 +29,7 @@ class _SplashPageState extends State<SplashPage>
   @override
   void initState() {
     super.initState();
-    _timer = Timer(const Duration(milliseconds: 1500), () {
+    _timer = Timer(Duration(milliseconds: 1500), () {
       if (!mounted) {
         return;
       }
@@ -85,7 +85,7 @@ class _SplashPageState extends State<SplashPage>
             SafeArea(
               child: Column(
                 children: <Widget>[
-                  const Spacer(flex: 3),
+                  Spacer(flex: 3),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
@@ -97,8 +97,8 @@ class _SplashPageState extends State<SplashPage>
                           height: 60,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      const Text(
+                      SizedBox(width: 12),
+                      Text(
                         'Marketo',
                         style: TextStyle(
                           color: Colors.white,
@@ -109,20 +109,20 @@ class _SplashPageState extends State<SplashPage>
                       ),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  SizedBox(height: 18),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
                     child: Text(
                       l10n.t('splash.01'),
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.subtle,
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 26),
+                  SizedBox(height: 26),
                   AnimatedBuilder(
                     animation: _controller,
                     builder: (BuildContext context, Widget? child) {
@@ -131,7 +131,7 @@ class _SplashPageState extends State<SplashPage>
                         height: 4,
                         alignment: AlignmentDirectional.centerStart,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1E293B),
+                          color: Color(0xFF1E293B),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Container(
@@ -145,13 +145,13 @@ class _SplashPageState extends State<SplashPage>
                       );
                     },
                   ),
-                  const Spacer(flex: 4),
+                  Spacer(flex: 4),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 26),
                     child: Text(
                       l10n.t('splash.02'),
                       textDirection: TextDirection.ltr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.muted,
                         fontSize: 11,
                         fontWeight: FontWeight.w600,

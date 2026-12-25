@@ -28,7 +28,7 @@ import '../widgets/product_image.dart';
 /// Home tab (frame 17): address header, search, weekly banner, category
 /// chips and the product grid.
 class CatalogPage extends StatelessWidget {
-  const CatalogPage({super.key});
+  CatalogPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class CatalogPage extends StatelessWidget {
             children: <Widget>[
               _Header(l10n: l10n, language: language),
               if (state.offline) ...<Widget>[
-                const SizedBox(height: 10),
+                SizedBox(height: 10),
                 Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.xl,
@@ -55,22 +55,22 @@ class CatalogPage extends StatelessWidget {
                       vertical: 10,
                     ),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFF4E5),
+                      color: Color(0xFFFFF4E5),
                       borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFF2C48B)),
+                      border: Border.all(color: Color(0xFFF2C48B)),
                     ),
                     child: Row(
                       children: <Widget>[
-                        const Icon(
+                        Icon(
                           Icons.cloud_off_rounded,
                           size: 16,
                           color: Color(0xFFB45309),
                         ),
-                        const SizedBox(width: 8),
+                        SizedBox(width: 8),
                         Expanded(
                           child: Text(
                             l10n.t('catalog.offline'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: Color(0xFF92400E),
@@ -83,18 +83,18 @@ class CatalogPage extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: _SearchBar(l10n: l10n),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               _OffersStrip(
                 products: state.offers,
                 l10n: l10n,
                 language: language,
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: 12),
               SizedBox(
                 height: 34,
                 child: ListView(
@@ -109,7 +109,7 @@ class CatalogPage extends StatelessWidget {
                       onTap: () =>
                           context.read<CatalogCubit>().selectCategory(null),
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     for (final Category category in state.categories) ...<Widget>[
                       FilterPill(
                         label: category.name(language),
@@ -118,19 +118,19 @@ class CatalogPage extends StatelessWidget {
                             .read<CatalogCubit>()
                             .selectCategory(category.id),
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: 8),
                     ],
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
+              SizedBox(height: 14),
               SectionHeader(
                 title: l10n.t('home.14'),
                 actionLabel: l10n.t('home.15'),
                 onAction: () => context.go(AppRoutes.categories),
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               _Grid(state: state, l10n: l10n, language: language),
             ],
           );
@@ -175,13 +175,13 @@ class _Header extends StatelessWidget {
                       children: <Widget>[
                         Text(
                           l10n.t('home.deliverTo'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.muted,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        SizedBox(height: 2),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
@@ -190,15 +190,15 @@ class _Header extends StatelessWidget {
                                 line,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.ink,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 4),
-                            const Icon(
+                            SizedBox(width: 4),
+                            Icon(
                               Icons.keyboard_arrow_down_rounded,
                               size: 18,
                               color: AppColors.ink,
@@ -212,7 +212,7 @@ class _Header extends StatelessWidget {
               },
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           BlocBuilder<FavouritesCubit, List<String>>(
             builder: (BuildContext context, List<String> favourites) {
               return CircleIconButton(
@@ -223,13 +223,13 @@ class _Header extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           CircleIconButton(
             icon: Icons.notifications_none_rounded,
             tooltip: l10n.t('notifications.title'),
             onPressed: () => context.push(AppRoutes.notifications),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: 8),
           BlocBuilder<CartCubit, CartState>(
             builder: (BuildContext context, CartState cart) {
               return CircleIconButton(
@@ -271,18 +271,18 @@ class _SearchBar extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
                 child: Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.search,
                       size: 20,
                       color: AppColors.muted,
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         l10n.t('home.03'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
                           color: AppColors.muted,
@@ -297,7 +297,7 @@ class _SearchBar extends StatelessWidget {
           IconButton(
             tooltip: l10n.t('filters.title'),
             onPressed: () => context.push(AppRoutes.filters),
-            icon: const Icon(
+            icon: Icon(
               Icons.tune_rounded,
               size: 20,
               color: AppColors.inkSoft,
@@ -320,7 +320,7 @@ class _WeeklyBanner extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
           colors: <Color>[AppColors.ink, AppColors.inkSoft],
@@ -348,33 +348,33 @@ class _WeeklyBanner extends StatelessWidget {
               children: <Widget>[
                 Text(
                   l10n.t('home.04'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.accent,
                     fontSize: 10.5,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   l10n.t('home.05'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 2),
+                SizedBox(height: 2),
                 Text(
                   l10n.t('home.06'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: Color(0xFFCBD5E1),
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 GestureDetector(
                   onTap: () {
                     final CatalogCubit catalog = context.read<CatalogCubit>();
@@ -396,7 +396,7 @@ class _WeeklyBanner extends StatelessWidget {
                     ),
                     child: Text(
                       l10n.t('home.07'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: Colors.white,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -438,7 +438,7 @@ class _OffersStrip extends StatelessWidget {
           onAction: () => context.go(AppRoutes.categories),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
         ),
-        const SizedBox(height: 8),
+        SizedBox(height: 8),
         SizedBox(
           height: 214,
           child: ListView.separated(
@@ -446,7 +446,7 @@ class _OffersStrip extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
             itemCount: products.length,
             separatorBuilder: (BuildContext context, int index) =>
-                const SizedBox(width: 10),
+                SizedBox(width: 10),
             itemBuilder: (BuildContext context, int index) {
               final Product product = products[index];
               final double compare = product.comparePrice ?? product.price;
@@ -492,7 +492,7 @@ class _OffersStrip extends StatelessWidget {
                                   child: Text(
                                     '-$percent%',
                                     textDirection: TextDirection.ltr,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: Colors.white,
                                       fontSize: 10,
                                       fontWeight: FontWeight.w800,
@@ -512,14 +512,14 @@ class _OffersStrip extends StatelessWidget {
                               product.name(language),
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.ink,
                                 height: 1.4,
                               ),
                             ),
-                            const SizedBox(height: 4),
+                            SizedBox(height: 4),
                             PriceTag(
                               price: product.price,
                               oldPrice: product.comparePrice,
@@ -557,7 +557,7 @@ class _Grid extends StatelessWidget {
   Widget build(BuildContext context) {
     if (state.status == CatalogStatus.loading ||
         state.status == CatalogStatus.initial) {
-      return const ProductGridSkeleton();
+      return ProductGridSkeleton();
     }
     if (state.status == CatalogStatus.error) {
       return ErrorState(
@@ -597,14 +597,14 @@ class _Grid extends StatelessWidget {
 
     return GridView.builder(
       shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
+      physics: NeverScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.xl,
         0,
         AppSpacing.xl,
         AppSpacing.xl,
       ),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,

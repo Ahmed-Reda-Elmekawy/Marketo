@@ -88,6 +88,7 @@ abstract final class StoreKeys {
   static const String signedIn = 'marketo.signed_in';
   static const String favourites = 'marketo.favourites';
   static const String cart = 'marketo.cart';
+  static const String theme = 'marketo.theme';
   static const String addresses = 'marketo.addresses';
   static const String orders = 'marketo.orders';
   static const String orderNotifications = 'marketo.notif.orders';

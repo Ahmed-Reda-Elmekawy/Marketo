@@ -20,7 +20,7 @@ import '../cubit/cart_state.dart';
 /// Cart (frame 21): line items, free-shipping strip, coupon row, summary and
 /// the sticky checkout bar. Empty state follows frame 30.
 class CartPage extends StatelessWidget {
-  const CartPage({super.key});
+  CartPage({super.key});
 
   Future<void> _confirmClear(
     BuildContext context,
@@ -40,7 +40,7 @@ class CartPage extends StatelessWidget {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.t('cart.clearConfirm'),
-              style: const TextStyle(color: AppColors.error),
+              style: TextStyle(color: AppColors.error),
             ),
           ),
         ],
@@ -73,7 +73,7 @@ class CartPage extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.t('cart.title'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 19,
                       fontWeight: FontWeight.w700,
                       color: AppColors.ink,
@@ -112,20 +112,20 @@ class CartPage extends StatelessWidget {
                         children: <Widget>[
                           Text(
                             l10n.t('cart.title'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 19,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
                             ),
                           ),
-                          const SizedBox(height: 2),
+                          SizedBox(height: 2),
                           Text(
                             cart.itemCount == 1
                                 ? l10n.t('cart.itemCountOne')
                                 : l10n.t('cart.itemCount', args: <String, String>{
                                     'n': l10n.amount(cart.itemCount),
                                   }),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
@@ -153,13 +153,13 @@ class CartPage extends StatelessWidget {
                   children: <Widget>[
                     for (final CartItem item in cart.items) ...<Widget>[
                       _CartLine(item: item, language: language),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 10),
                     ],
-                    const SizedBox(height: 2),
+                    SizedBox(height: 2),
                     _FreeShippingStrip(cart: cart, l10n: l10n),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     _CouponRow(l10n: l10n),
-                    const SizedBox(height: 12),
+                    SizedBox(height: 12),
                     _SummaryCard(cart: cart, l10n: l10n),
                   ],
                 ),
@@ -197,7 +197,7 @@ class _CartLine extends StatelessWidget {
               child: ProductImage(product: product, fit: BoxFit.contain),
             ),
           ),
-          const SizedBox(width: 10),
+          SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -206,7 +206,7 @@ class _CartLine extends StatelessWidget {
                   product.name(language),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.ink,
@@ -214,20 +214,20 @@ class _CartLine extends StatelessWidget {
                   ),
                 ),
                 if (product.sku.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 2),
+                  SizedBox(height: 2),
                   Text(
                     product.sku,
                     textDirection: TextDirection.ltr,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                     ),
                   ),
                 ],
-                const SizedBox(height: 8),
+                SizedBox(height: 8),
                 Row(
                   children: <Widget>[
                     Expanded(
@@ -281,12 +281,12 @@ class _FreeShippingStrip extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              const Icon(
+              Icon(
                 Icons.check_circle_rounded,
                 size: 16,
                 color: AppColors.success,
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: 8),
               Expanded(
                 child: Text(
                   free
@@ -297,7 +297,7 @@ class _FreeShippingStrip extends StatelessWidget {
                             'amount': l10n.money(cart.remainingForFreeShipping),
                           },
                         ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.successDark,
@@ -307,14 +307,14 @@ class _FreeShippingStrip extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 8),
+          SizedBox(height: 8),
           ClipRRect(
             borderRadius: BorderRadius.circular(999),
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 4,
               backgroundColor: AppColors.successBorder,
-              valueColor: const AlwaysStoppedAnimation<Color>(
+              valueColor: AlwaysStoppedAnimation<Color>(
                 AppColors.success,
               ),
             ),
@@ -345,7 +345,7 @@ class _CouponRow extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.t('cart.coupon'),
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w600,
                 color: AppColors.muted,
@@ -365,7 +365,7 @@ class _CouponRow extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
               child: Text(
                 l10n.t('cart.apply'),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.accent,
@@ -400,13 +400,13 @@ class _SummaryCard extends StatelessWidget {
               weight: FontWeight.w700,
             ),
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: 10),
           _SummaryRow(
             label: l10n.t('cart.13'),
             value: free
                 ? Text(
                     l10n.t('cart.14'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.success,
@@ -418,12 +418,12 @@ class _SummaryCard extends StatelessWidget {
                     weight: FontWeight.w700,
                   ),
           ),
-          const SizedBox(height: 12),
-          const Divider(height: 1, color: AppColors.border),
-          const SizedBox(height: 12),
+          SizedBox(height: 12),
+          Divider(height: 1, color: AppColors.border),
+          SizedBox(height: 12),
           _SummaryRow(
             label: l10n.t('cart.15'),
-            labelStyle: const TextStyle(
+            labelStyle: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w800,
               color: AppColors.ink,
@@ -459,7 +459,7 @@ class _SummaryRow extends StatelessWidget {
           child: Text(
             label,
             style: labelStyle ??
-                const TextStyle(
+                TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
                   color: AppColors.muted,
@@ -482,7 +482,7 @@ class _StickyCheckout extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool free = cart.shipping == 0;
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.background,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -497,14 +497,14 @@ class _StickyCheckout extends StatelessWidget {
                 free ? l10n.t('cart.eta') : l10n.t('cart.etaPaid'),
                 maxLines: 2,
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.inkSoft,
                   height: 1.45,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               PrimaryButton(
                 label: l10n.t(
                   'cart.checkout',
