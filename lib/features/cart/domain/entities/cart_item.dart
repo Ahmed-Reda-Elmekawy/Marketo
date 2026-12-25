@@ -2,7 +2,7 @@ import '../../../catalog/domain/entities/product.dart';
 
 /// A product in the cart with its quantity.
 class CartItem {
-  CartItem({required this.product, required this.quantity});
+  const CartItem({required this.product, required this.quantity});
 
   final Product product;
   final int quantity;

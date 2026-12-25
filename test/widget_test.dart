@@ -9,6 +9,9 @@ import 'package:marketo/features/catalog/presentation/widgets/product_card.dart'
 
 class _FakeCatalogRepository implements CatalogRepository {
   @override
+  bool get isRemoteDown => false;
+
+  @override
   Future<List<Category>> getCategories() async => const <Category>[
         Category(id: 'electronics', nameEn: 'Electronics', nameAr: 'إلكترونيات'),
       ];

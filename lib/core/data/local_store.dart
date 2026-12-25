@@ -35,6 +35,12 @@ class LocalStore {
     return value is bool ? value : null;
   }
 
+  /// Wipes every stored value. Used by tests and by a full reset.
+  Future<void> clear() async {
+    _memory.clear();
+    await _prefs?.clear();
+  }
+
   Future<void> setString(String key, String value) async {
     _memory[key] = value;
     await _prefs?.setString(key, value);

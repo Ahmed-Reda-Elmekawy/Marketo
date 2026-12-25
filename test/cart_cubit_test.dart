@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketo/features/cart/presentation/cubit/cart_cubit.dart';
 import 'package:marketo/features/cart/presentation/cubit/cart_state.dart';
+import 'package:marketo/core/data/local_store.dart';
 import 'package:marketo/features/catalog/domain/entities/product.dart';
 
 const Product _product = Product(
@@ -15,6 +16,10 @@ const Product _product = Product(
 );
 
 void main() {
+  setUp(() async {
+    await LocalStore.instance.clear();
+  });
+
   group('CartCubit', () {
     test('adds a product and totals its price', () {
       final CartCubit cubit = CartCubit();

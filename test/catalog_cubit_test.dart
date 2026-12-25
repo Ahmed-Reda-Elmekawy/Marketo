@@ -7,6 +7,9 @@ import 'package:marketo/features/catalog/presentation/cubit/catalog_state.dart';
 
 class _FakeCatalogRepository implements CatalogRepository {
   @override
+  bool get isRemoteDown => false;
+
+  @override
   Future<List<Category>> getCategories() async => const <Category>[
         Category(id: 'electronics', nameEn: 'Electronics', nameAr: 'إلكترونيات'),
         Category(id: 'home', nameEn: 'Home', nameAr: 'المنزل'),

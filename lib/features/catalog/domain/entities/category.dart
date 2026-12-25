@@ -1,6 +1,6 @@
 /// A product category shown as a filter chip and a category tile.
 class Category {
-  Category({
+  const Category({
     required this.id,
     required this.nameEn,
     required this.nameAr,

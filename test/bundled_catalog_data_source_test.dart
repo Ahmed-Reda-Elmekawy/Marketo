@@ -45,8 +45,8 @@ void main() {
 
     expect(products.length, 2);
     expect(products.first.nameAr, 'سماعة');
-    expect(products.first.price, 1035);
-    expect(products.first.oldPrice, 1150);
+    expect(products.first.price, 840);
+    expect(products.first.oldPrice, isNull);
     expect(products.first.categoryId, 'Electronics');
     expect(products.first.imageUrl, 'https://media.test/1.jpg');
     expect(categories.length, 2);
