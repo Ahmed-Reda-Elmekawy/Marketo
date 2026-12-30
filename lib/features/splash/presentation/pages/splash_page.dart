@@ -1,18 +1,26 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/data/local_store.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../l10n/app_localizations.dart';
+import '../../../../core/theme/design_tokens.dart';
 
-/// Splash (frame 01): a calm, premium brand moment — rich deep-green
-/// gradient in dark mode (warm cream in light), soft emerald decorative
-/// shapes, the Marketo logo large on a soft cream card, a clear tagline,
-/// and an elegant three-dot loader. Spacing follows the 4/8/16/24 scale.
+/// Splash (Screen 01, approved): logo only in all four modes.
+///
+/// The realistic phone, golden cart and brush wordmark sit inside two
+/// concentric circles with a 5 dp amber dot at the top of the outer
+/// circle and a short amber accent near the bottom. There is no welcome,
+/// teaser or footer text. The wordmark is white at night and navy in
+/// daylight; layout and behavior are identical in Arabic and English.
+///
+/// Behavior: static by default. The amber dot fades in once over 220 ms
+/// (skipped when reduced motion is on). Loading copy appears only if
+/// startup work is still blocking navigation after about 700 ms.
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -20,232 +28,169 @@ class SplashPage extends StatefulWidget {
   State<SplashPage> createState() => _SplashPageState();
 }
 
-class _SplashPageState extends State<SplashPage>
-    with SingleTickerProviderStateMixin {
-  static const Duration _duration = Duration(milliseconds: 2000);
+class _SplashPageState extends State<SplashPage> {
+  /// Short brand moment so the approved lockup is actually seen; this is
+  /// presentation time, not loading, so no loading copy is tied to it.
+  static const Duration _brandHold = Duration(milliseconds: 1200);
 
-  late final AnimationController _controller = AnimationController(
-    vsync: this,
-    duration: _duration,
-  )..repeat();
-
-  Timer? _timer;
+  bool _dotVisible = false;
+  bool _showLoading = false;
+  bool _ready = false;
+  Timer? _loadingTimer;
+  Timer? _navigationTimer;
 
   @override
   void initState() {
     super.initState();
-    _timer = Timer(_duration, () {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() => _dotVisible = true);
+      }
+    });
+    _loadingTimer = Timer(MotionTokens.splashLoadingDelay, () {
+      if (mounted && !_ready) {
+        setState(() => _showLoading = true);
+      }
+    });
+    unawaited(_initialize());
+  }
+
+  /// Startup work that must finish before leaving the splash. Today this
+  /// is only the local onboarding flag; future async initialization
+  /// (session restore, remote config) belongs here so the loading copy
+  /// and navigation stay correct.
+  Future<void> _initialize() async {
+    final bool seen =
+        LocalStore.instance.getBool(StoreKeys.onboardingSeen) ?? false;
+    _ready = true;
+    _navigationTimer = Timer(_brandHold, () {
       if (!mounted) {
         return;
       }
-      final bool seen =
-          LocalStore.instance.getBool(StoreKeys.onboardingSeen) ?? false;
       context.go(seen ? AppRoutes.catalog : AppRoutes.onboarding);
     });
   }
 
   @override
   void dispose() {
-    _timer?.cancel();
-    _controller.dispose();
+    _loadingTimer?.cancel();
+    _navigationTimer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final AppLocalizations l10n = AppLocalizations.of(context);
     final bool dark = AppColors.isDark;
+    final bool reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final bool arabic = Localizations.localeOf(context).languageCode == 'ar';
+    final double width = MediaQuery.sizeOf(context).width;
+    final double logoWidth = math.min(280, width * 0.68);
+    final double outerCircle = logoWidth * 1.42;
+    final double innerCircle = logoWidth * 1.18;
+
     return PopScope(
       canPop: false,
       child: Scaffold(
         backgroundColor: AppColors.background,
-        body: Container(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: dark
-                  ? const <Color>[
-                      Color(0xFF1E4A3C),
-                      Color(0xFF0F2019),
-                      Color(0xFF14302A),
-                    ]
-                  : const <Color>[
-                      Color(0xFFFDFBF7),
-                      Color(0xFFFAF7F2),
-                      Color(0xFFF3EDE2),
-                    ],
-              stops: const <double>[0, 0.55, 1],
-            ),
-          ),
+        body: SafeArea(
           child: Stack(
             fit: StackFit.expand,
             children: <Widget>[
-              // Soft decorative shapes from the Figma identity.
-              Positioned(
-                top: -160,
-                left: -140,
-                child: Container(
-                  width: 420,
-                  height: 420,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.emerald.withValues(
-                      alpha: dark ? 0.16 : 0.10,
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                top: 96,
-                right: -90,
-                child: Container(
-                  width: 220,
-                  height: 220,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(
-                      color: AppColors.emerald.withValues(alpha: 0.28),
-                      width: 1.5,
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: -130,
-                right: -80,
-                child: Container(
-                  width: 300,
-                  height: 300,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.primary.withValues(
-                      alpha: dark ? 0.20 : 0.08,
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                bottom: 150,
-                left: 32,
-                child: Container(
-                  width: 10,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.accent.withValues(alpha: 0.85),
-                  ),
-                ),
-              ),
-              SafeArea(
+              Center(
                 child: Column(
+                  mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    const Spacer(flex: 3),
-                    // Logo card with a soft emerald glow.
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFAF7F2),
-                        borderRadius: BorderRadius.circular(40),
-                        border: Border.all(
-                          color: dark
-                              ? AppColors.emerald.withValues(alpha: 0.45)
-                              : AppColors.border,
-                        ),
-                        boxShadow: <BoxShadow>[
-                          BoxShadow(
-                            color: AppColors.emerald.withValues(
-                              alpha: dark ? 0.35 : 0.18,
-                            ),
-                            blurRadius: 48,
-                            spreadRadius: 4,
-                            offset: const Offset(0, 16),
-                          ),
-                          BoxShadow(
-                            color: Colors.black.withValues(
-                              alpha: dark ? 0.35 : 0.08,
-                            ),
-                            blurRadius: 24,
-                            offset: const Offset(0, 8),
-                          ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(28),
-                        child: Image.asset(
-                          'assets/branding/marketo_logo.png',
-                          width: 168,
-                          height: 168,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 32),
-                      child: Text(
-                        l10n.t('splash.01'),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: AppColors.ink,
-                          fontSize: 18,
-                          height: 1.4,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: AppColors.accent,
-                        borderRadius: BorderRadius.circular(999),
-                      ),
-                    ),
-                    const SizedBox(height: 32),
-                    AnimatedBuilder(
-                      animation: _controller,
-                      builder: (BuildContext context, Widget? child) {
-                        return Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: List<Widget>.generate(3, (int i) {
-                            final double phase =
-                                (_controller.value * 2 - i * 0.35) % 1.0;
-                            final double t =
-                                0.5 + 0.5 * math.sin(phase * math.pi * 2);
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 4,
+                    Semantics(
+                      label: 'Marketo',
+                      image: true,
+                      child: SizedBox(
+                        width: outerCircle,
+                        height: outerCircle,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: <Widget>[
+                            Container(
+                              width: outerCircle,
+                              height: outerCircle,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.tokens.actionAmber
+                                      .withValues(alpha: dark ? 0.35 : 0.55),
+                                  width: 1.2,
+                                ),
                               ),
-                              child: Container(
-                                width: 8 + 3 * t,
-                                height: 8 + 3 * t,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.emerald.withValues(
-                                    alpha: 0.35 + 0.65 * t,
+                            ),
+                            Container(
+                              width: innerCircle,
+                              height: innerCircle,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: AppColors.border,
+                                  width: 1,
+                                ),
+                              ),
+                            ),
+                            SvgPicture.asset(
+                              BrandAssets.logoFor(
+                                dark ? Brightness.dark : Brightness.light,
+                              ),
+                              width: logoWidth,
+                            ),
+                            Positioned(
+                              top: -2.5,
+                              child: AnimatedOpacity(
+                                opacity: reducedMotion || _dotVisible ? 1 : 0,
+                                duration: reducedMotion
+                                    ? Duration.zero
+                                    : MotionTokens.splashDotFade,
+                                curve: MotionTokens.easeOut,
+                                child: Container(
+                                  width: 5,
+                                  height: 5,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: AppColors.tokens.actionAmber,
                                   ),
                                 ),
                               ),
-                            );
-                          }),
-                        );
-                      },
-                    ),
-                    const Spacer(flex: 4),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 24),
-                      child: Text(
-                        l10n.t('splash.02'),
-                        textDirection: TextDirection.ltr,
-                        style: TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                            ),
+                          ],
                         ),
                       ),
                     ),
+                    const SizedBox(height: SpacingTokens.s24),
+                    // Reserved height: loading copy never shifts the lockup.
+                    SizedBox(
+                      height: 24,
+                      child: _showLoading
+                          ? Text(
+                              arabic ? 'جارٍ التحميل…' : 'Loading…',
+                              style: TextStyle(
+                                color: AppColors.muted,
+                                fontSize: TypographyTokens.captionSize,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            )
+                          : null,
+                    ),
                   ],
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: SpacingTokens.s48,
+                child: Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: AppColors.tokens.actionAmber,
+                      borderRadius: BorderRadius.circular(RadiusTokens.pill),
+                    ),
+                  ),
                 ),
               ),
             ],
