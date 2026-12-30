@@ -261,6 +261,30 @@ abstract final class BrandAssets {
       'assets/branding/splash_phone_home_button.svg';
 }
 
+/// Product photos for the approved three-step onboarding guide.
+///
+/// Real catalog photos, bundled as assets so the guide renders instantly
+/// offline on first run: the Bazooka Giant Bubble Gun
+/// (product.template 1838), the Astronaut Projector (2723) and the LED
+/// Star Curtain Lights (2000), downloaded from
+/// `marketo.odoo.com/web/image/product.template/<id>/image_1024`.
+/// The photos carry no prices or offers, so they can be swapped
+/// periodically without copy changes. They are never mirrored in RTL.
+abstract final class OnboardingAssets {
+  static const String discoverBubbleGun =
+      'assets/onboarding/discover_bubble_gun.webp';
+  static const String detailsAstronautProjector =
+      'assets/onboarding/details_astronaut_projector.webp';
+  static const String basketStarCurtain =
+      'assets/onboarding/basket_star_curtain.webp';
+
+  static const List<String> all = <String>[
+    discoverBubbleGun,
+    detailsAstronautProjector,
+    basketStarCurtain,
+  ];
+}
+
 /// Motion tokens. The app is calm by default: short, single, ease-out
 /// transitions, and nothing loops or blocks navigation.
 abstract final class MotionTokens {
@@ -275,6 +299,10 @@ abstract final class MotionTokens {
   /// this hold or real startup work, never for the two added together,
   /// so a slow startup is never delayed further by the hold.
   static const Duration splashBrandHold = Duration(milliseconds: 2200);
+
+  /// One calm cross-fade/slide between onboarding steps. Skipped when
+  /// reduced motion is on.
+  static const Duration onboardingStepTransition = Duration(milliseconds: 280);
 
   static const Curve easeOut = Cubic(0.2, 0, 0, 1);
 }
