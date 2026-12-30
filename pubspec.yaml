@@ -35,6 +35,7 @@ flutter:
     - assets/catalog/
     - assets/products/
     - assets/branding/
+    - assets/onboarding/
   fonts:
     - family: Cairo
       fonts:
