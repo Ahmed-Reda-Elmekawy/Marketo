@@ -148,3 +148,45 @@ Notes:
 - Copy lives in the string table under `onboarding.*` keys
   (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
   approved; the step counter reads `1 من 3` / `1 of 3`.
+
+## Login behavior (Proposal 1 alternative, approved)
+
+- Wordmark only: the brush MARKETO wordmark alone (white at night,
+  navy in daylight, `BrandAssets.wordmarkFor`), never the full
+  phone-and-cart lockup. Frames 2037:1067/1118/1169/1220.
+- Exact approved geometry on the 412 x 915 frame, all four modes
+  (Arabic Night RTL base): 24 dp side padding; a 48 x 48 back button
+  at the start edge (surface fill, subtle outline, radius 16) with
+  its vector chevron centered inside the frame, pointing right in
+  RTL and left in LTR; the 234 x 94 wordmark centered above the
+  title; centered title (`مرحبًا بعودتك` / `Welcome back`) and
+  subtitle; start-aligned field labels; 56 dp fields, radius 16,
+  surface fill; 60 dp amber primary button, radius 16, dark
+  `onAmber` label; 60 dp guest button (surface, subtle outline);
+  then `أو` / `or` and the create-account line, whose link is bold
+  underlined amber (`accentInk`, so daylight stays readable).
+- Field states: a valid email earns a success check at the end of
+  its field with a success border; the focused field takes the
+  `focus` border; invalid email / password under 8 characters show
+  inline errors once the field has been left or a submit was
+  attempted; the eye at the end of the password field toggles
+  visibility and the helper line under it follows
+  (`اضغط أيقونة العين لإظهار كلمة المرور` / `Tap the eye icon to show
+  your password`). Suffix icons reserve their own space and never
+  overlap the typed text, in either direction.
+- Button and flow states: the primary button is disabled (amber at
+  45%) until both fields are valid, shows a spinner with its label
+  while signing in, and a failed sign-in shows an error banner
+  (with a create-account action when no account is stored on the
+  device yet). Success routes to the shopping home.
+- Behavior is the existing local account flow, unchanged:
+  `AccountCubit.signIn` against the account stored on the device
+  (the cubit still accepts a phone identifier; this screen asks for
+  email only, as approved), Continue as guest goes to the shopping
+  home, and Forgot password / Create new account push their
+  existing screens. Back pops when possible and otherwise returns
+  to onboarding.
+- Copy lives in the string table under `login.*` keys
+  (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
+  approved. Large-font layouts scroll instead of overflowing, and
+  real system insets apply (`SafeArea`).
