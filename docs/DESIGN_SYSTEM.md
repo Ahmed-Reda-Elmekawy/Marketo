@@ -89,10 +89,15 @@ Notes:
   uses the night navy #0B1426 background with the phone-and-cart mark
   in both system modes, so it blends into the approved splash.
 - Static by default. The amber dot may fade in once over 220 ms
-  (ease-out) when the brand screen is shown; there is no minimum
-  display time, and reduced-motion settings skip the fade.
+  (ease-out) when the brand screen is shown, and reduced-motion
+  settings skip the fade.
+- The lockup is held for 2.2 s (`MotionTokens.splashBrandHold`) so the
+  MARKETO wordmark can be read clearly. Navigation waits for whichever
+  finishes last, the hold or real startup work, never the two added
+  together, so a slow startup is not delayed further.
 - Loading copy (`جارٍ التحميل…` / `Loading…`) appears only if startup
-  is still blocked after about 700 ms.
+  is still blocked after about 700 ms; it is not tied to the brand
+  hold.
 - On Android 12+ the system splash (app icon on the theme background)
   shows first; the in-app splash follows without a color flash because
   the launch background matches the Night/Daylight tokens.

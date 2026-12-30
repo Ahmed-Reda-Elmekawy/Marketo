@@ -270,5 +270,11 @@ abstract final class MotionTokens {
   /// Loading copy appears only when startup is still blocked after this.
   static const Duration splashLoadingDelay = Duration(milliseconds: 700);
 
+  /// Brand moment on the splash: long enough to read the MARKETO
+  /// wordmark clearly. Navigation waits for whichever finishes last,
+  /// this hold or real startup work, never for the two added together,
+  /// so a slow startup is never delayed further by the hold.
+  static const Duration splashBrandHold = Duration(milliseconds: 2200);
+
   static const Curve easeOut = Cubic(0.2, 0, 0, 1);
 }

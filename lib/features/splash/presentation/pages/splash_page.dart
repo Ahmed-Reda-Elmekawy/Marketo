@@ -20,8 +20,11 @@ import '../../../../core/theme/design_tokens.dart';
 /// gesture bar. No welcome, teaser or footer text in any mode.
 ///
 /// Behavior: static by default. The amber dot fades in once over 220 ms
-/// (skipped when reduced motion is on). Loading copy appears only if
-/// startup work is still blocking navigation after about 700 ms.
+/// (skipped when reduced motion is on). The lockup is held for 2.2 s so
+/// the MARKETO wordmark can be read clearly; if real startup work takes
+/// longer than that, navigation follows startup immediately and the hold
+/// is never added on top. Loading copy appears only if startup work is
+/// still blocking navigation after about 700 ms.
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
 
@@ -30,13 +33,16 @@ class SplashPage extends StatefulWidget {
 }
 
 class _SplashPageState extends State<SplashPage> {
-  /// Short brand moment so the approved lockup is actually seen; this is
-  /// presentation time, not loading, so no loading copy is tied to it.
-  static const Duration _brandHold = Duration(milliseconds: 1200);
-
   bool _dotVisible = false;
   bool _showLoading = false;
-  bool _ready = false;
+
+  /// Startup work finished; until then the loading copy may appear.
+  bool _startupDone = false;
+
+  /// The 2.2 s brand hold elapsed. Navigation needs both this and
+  /// [_startupDone], so total splash time is the longer of the two.
+  bool _brandHoldElapsed = false;
+  bool _onboardingSeen = false;
   Timer? _loadingTimer;
   Timer? _navigationTimer;
 
@@ -49,9 +55,13 @@ class _SplashPageState extends State<SplashPage> {
       }
     });
     _loadingTimer = Timer(MotionTokens.splashLoadingDelay, () {
-      if (mounted && !_ready) {
+      if (mounted && !_startupDone) {
         setState(() => _showLoading = true);
       }
+    });
+    _navigationTimer = Timer(MotionTokens.splashBrandHold, () {
+      _brandHoldElapsed = true;
+      _maybeNavigate();
     });
     unawaited(_initialize());
   }
@@ -61,15 +71,19 @@ class _SplashPageState extends State<SplashPage> {
   /// (session restore, remote config) belongs here so the loading copy
   /// and navigation stay correct.
   Future<void> _initialize() async {
-    final bool seen =
+    _onboardingSeen =
         LocalStore.instance.getBool(StoreKeys.onboardingSeen) ?? false;
-    _ready = true;
-    _navigationTimer = Timer(_brandHold, () {
-      if (!mounted) {
-        return;
-      }
-      context.go(seen ? AppRoutes.catalog : AppRoutes.onboarding);
-    });
+    _startupDone = true;
+    _maybeNavigate();
+  }
+
+  /// Leaves the splash once startup is done and the brand hold has
+  /// elapsed, whichever happens last.
+  void _maybeNavigate() {
+    if (!mounted || !_startupDone || !_brandHoldElapsed) {
+      return;
+    }
+    context.go(_onboardingSeen ? AppRoutes.catalog : AppRoutes.onboarding);
   }
 
   @override

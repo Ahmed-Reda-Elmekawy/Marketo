@@ -30,5 +30,6 @@ void main() {
     );
     expect(MotionTokens.splashDotFade.inMilliseconds, 220);
     expect(MotionTokens.splashLoadingDelay.inMilliseconds, 700);
+    expect(MotionTokens.splashBrandHold.inMilliseconds, 2200);
   });
 }
