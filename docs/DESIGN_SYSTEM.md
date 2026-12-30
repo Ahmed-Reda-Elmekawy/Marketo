@@ -496,3 +496,11 @@ Notes:
   Arabic and English exactly as approved. Large-font layouts
   scroll instead of overflowing, and real system insets apply
   (`SafeArea`).
+
+
+## Home header
+
+- The home header carries the brand mark and wordmark with the
+  favourites, notifications and cart actions only. It has no
+  delivery-address selector: the delivery address is chosen on
+  the checkout/order page only, never on Home.

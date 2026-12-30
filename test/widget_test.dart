@@ -10,8 +10,8 @@ import 'package:marketo/features/catalog/presentation/widgets/product_card.dart'
 class _FakeCatalogRepository implements CatalogRepository {
   @override
   Future<List<Category>> getCategories() async => const <Category>[
-        Category(id: 'electronics', nameEn: 'Electronics', nameAr: 'إلكترونيات'),
-      ];
+    Category(id: 'electronics', nameEn: 'Electronics', nameAr: 'إلكترونيات'),
+  ];
 
   @override
   Future<Product?> getProductById(String id) async => null;
@@ -49,5 +49,7 @@ void main() {
     expect(find.byType(ProductCard), findsOneWidget);
     expect(find.text('سماعات بلوتوث برو'), findsOneWidget);
     expect(find.text('الرئيسية'), findsOneWidget);
+    expect(find.text('التوصيل إلى'), findsNothing);
+    expect(find.text('اختر عنوانًا'), findsNothing);
   });
 }

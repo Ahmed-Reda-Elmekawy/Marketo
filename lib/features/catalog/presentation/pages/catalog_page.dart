@@ -12,9 +12,6 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../account/domain/entities/address.dart';
-import '../../../account/presentation/cubit/account_cubit.dart';
-import '../../../account/presentation/cubit/account_state.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../../cart/presentation/cubit/cart_state.dart';
 import '../../../favourites/presentation/cubit/favourites_cubit.dart';
@@ -25,7 +22,7 @@ import '../cubit/catalog_state.dart';
 import '../widgets/category_style.dart';
 import '../widgets/product_card.dart';
 
-/// Home tab (frame 17): address header, search, weekly banner, category
+/// Home tab: brand header, search, weekly banner, category
 /// chips and the product grid.
 class CatalogPage extends StatelessWidget {
   const CatalogPage({super.key});
@@ -42,7 +39,7 @@ class CatalogPage extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              _Header(l10n: l10n, language: language),
+              _Header(l10n: l10n),
               const SizedBox(height: 12),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
@@ -109,10 +106,9 @@ class CatalogPage extends StatelessWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.l10n, required this.language});
+  const _Header({required this.l10n});
 
   final AppLocalizations l10n;
-  final String language;
 
   @override
   Widget build(BuildContext context) {
@@ -129,61 +125,7 @@ class _Header extends StatelessWidget {
             ),
             width: 92,
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: BlocBuilder<AccountCubit, AccountState>(
-              builder: (BuildContext context, AccountState account) {
-                final Address? address = account.selectedAddress;
-                final String line = address == null
-                    ? l10n.t('home.defaultShortAddress')
-                    : '${address.city(language)}، ${address.governorate(language)}';
-                return InkWell(
-                  borderRadius: BorderRadius.circular(8),
-                  onTap: () => context.push(AppRoutes.addressesSelect),
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          l10n.t('home.deliverTo'),
-                          style: TextStyle(
-                            fontSize: 10.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.muted,
-                          ),
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: <Widget>[
-                            Flexible(
-                              child: Text(
-                                line,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.ink,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                            Icon(
-                              Icons.keyboard_arrow_down_rounded,
-                              size: 18,
-                              color: AppColors.ink,
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
+          const Spacer(),
           const SizedBox(width: 8),
           BlocBuilder<FavouritesCubit, List<String>>(
             builder: (BuildContext context, List<String> favourites) {
