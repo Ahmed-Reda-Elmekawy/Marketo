@@ -84,9 +84,10 @@ Notes:
   218 and 174 halo rings, phone 91.6 x 175.6, wordmark 234 x 94,
   5 dp amber dot at the top of the outer ring, and a 24 x 2 amber
   accent 64 dp above the gesture bar.
-- The launcher icon is the phone-and-cart mark alone on the night
-  navy `#0B1426` (adaptive and legacy); the Android 12+ system splash
-  shows that icon, so no earlier logo appears at first open.
+- The launcher icon is the phone-and-cart mark alone on
+  white #FFFFFF (adaptive and legacy); the Android 12+ system splash
+  uses the night navy #0B1426 background with the phone-and-cart mark
+  in both system modes, so it blends into the approved splash.
 - Static by default. The amber dot may fade in once over 220 ms
   (ease-out) when the brand screen is shown; there is no minimum
   display time, and reduced-motion settings skip the fade.
