@@ -262,3 +262,68 @@ Notes:
 - Copy lives in the string table under `signup.*` keys
   (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
   approved.
+
+## Verify Email behavior (approved)
+
+- Wordmark only: the brush MARKETO wordmark alone (white at night,
+  navy in daylight, `BrandAssets.wordmarkFor`), never the full
+  phone-and-cart lockup. Section 2030:1280, frames
+  2030:1282/1296/1310/1324, Flow A 2047:14, Flow B 2047:41.
+- Exact approved geometry on the 412 x 915 frame, all four modes
+  (Arabic Night RTL base): 24 dp side padding; a 48 x 48 back
+  button at the start edge (surface fill, subtle outline, radius
+  16) with its vector chevron centered inside the frame, pointing
+  right in RTL and left in LTR; the 168 x 68 wordmark centered
+  above the start-aligned title (`تأكيد البريد الإلكتروني` /
+  `Verify your email`); the 364 x 224 delivery-parcel artwork at
+  radius 20 (`VerifyEmailAssets.parcel`, bundled WebP, never
+  mirrored in RTL); the body (`أرسلنا رمز تأكيد إلى {email}. أدخل
+  الرمز لتفعيل حسابك.`) with the address shown in full and kept
+  LTR inside the Arabic sentence; a 60 dp amber primary button,
+  radius 16, dark `onAmber` label (`إدخال رمز التأكيد` / `Enter
+  verification code`); a 60 dp secondary resend button (surface,
+  subtle outline); the centered underlined amber change-email
+  link (`تغيير البريد الإلكتروني` / `Change email address`,
+  `accentInk` so daylight stays readable); and the 10-minute note
+  (`الرمز صالح لمدة 10 دقائق. إذا لم يصلك، تحقق من مجلد الرسائل
+  غير المرغوب فيها.`).
+- Resend starts enabled, as approved. Tapping it issues a new
+  code and disables the button behind a live mm:ss countdown
+  (`إعادة إرسال الرمز خلال 00:45` / `Resend code in 00:45`),
+  re-enabling at 00:00. The countdown lives in the page state, so
+  it keeps running across the landing, edit and code states.
+- Change email switches in place to Flow A on the same screen —
+  never back to sign up, no data lost: title `تغيير البريد
+  الإلكتروني`, the explanatory body, the `البريد الإلكتروني
+  الجديد` label and a 56 dp LTR field prefilled with the current
+  address (selected, status mark at the LTR end), the helper
+  `تأكد من صحة البريد الإلكتروني قبل الحفظ.`, the amber
+  `حفظ وإعادة إرسال الرمز` button, the secondary `إلغاء` button
+  and the note `لن يتم تغيير أي بيانات أخرى في حسابك.`. Invalid
+  format shows `يرجى إدخال بريد إلكتروني صحيح` and an
+  already-used address `هذا البريد الإلكتروني مستخدم بالفعل`,
+  inline under the field; cancel returns unchanged (address,
+  typed code and countdown intact). Saving updates only the
+  account email, invalidates the old code, issues a new one and
+  lands on Flow B: the solid success banner `تم تحديث البريد
+  وإعادة إرسال الرمز` with a check mark, the new address in the
+  body (`أرسلنا رمز تأكيد جديدًا إلى {email}…`) and the 00:45
+  resend countdown running.
+- Behavior is the existing local verification flow, unchanged:
+  codes are issued and checked through `AccountCubit`
+  (`issueVerificationCode` / `verifyCode`, shown on the device
+  because no email service is connected); Enter code reveals the
+  six-box code entry in place on this screen (wrong-code error,
+  resend countdown and change-email link included) until the
+  separate Email OTP screen lands, and a correct code continues
+  to phone verification when a phone was given, otherwise to the
+  shopping home. Back returns from edit/code to the landing
+  state, then pops when possible and otherwise returns to login.
+  Shared auth chrome (back button, wordmark, primary/secondary
+  buttons) lives in
+  `lib/features/auth/presentation/widgets/auth_chrome.dart` on
+  the central tokens. Large-font layouts scroll instead of
+  overflowing, and real system insets apply (`SafeArea`).
+- Copy lives in the string table under `verify.*` keys
+  (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
+  approved.
