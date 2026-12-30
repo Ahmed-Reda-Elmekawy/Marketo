@@ -84,9 +84,9 @@ class _SplashPageState extends State<SplashPage> {
     final bool reducedMotion = MediaQuery.disableAnimationsOf(context);
     final bool arabic = Localizations.localeOf(context).languageCode == 'ar';
     final double width = MediaQuery.sizeOf(context).width;
-    final double logoWidth = math.min(280, width * 0.68);
-    final double outerCircle = logoWidth * 1.42;
-    final double innerCircle = logoWidth * 1.18;
+    final double logoWidth = math.min(240, width * 0.58);
+    final double outerCircle = logoWidth * 1.38;
+    final double innerCircle = logoWidth * 1.16;
 
     return PopScope(
       canPop: false,
@@ -108,6 +108,7 @@ class _SplashPageState extends State<SplashPage> {
                         height: outerCircle,
                         child: Stack(
                           alignment: Alignment.center,
+                          clipBehavior: Clip.none,
                           children: <Widget>[
                             Container(
                               width: outerCircle,
