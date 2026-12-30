@@ -42,7 +42,7 @@ void main() {
       MarketoApp(catalogRepository: _FakeCatalogRepository()),
     );
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1600));
+    await tester.pump(const Duration(milliseconds: 2100));
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pump(const Duration(milliseconds: 300));
 
