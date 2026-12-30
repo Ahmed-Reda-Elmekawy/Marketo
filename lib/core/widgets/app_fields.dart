@@ -68,7 +68,7 @@ class AppTextField extends StatelessWidget {
       inputFormatters: formatters,
       textDirection: ltr ? TextDirection.ltr : null,
       textAlign: ltr ? TextAlign.left : TextAlign.start,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 14,
         fontWeight: FontWeight.w700,
         color: AppColors.ink,
@@ -82,7 +82,7 @@ class AppTextField extends StatelessWidget {
             ? null
             : Icon(prefixIcon, size: 20, color: AppColors.muted),
         prefixText: prefixText,
-        prefixStyle: const TextStyle(
+        prefixStyle: TextStyle(
           fontSize: 14,
           fontWeight: FontWeight.w800,
           color: AppColors.ink,
@@ -103,7 +103,7 @@ class AppTextField extends StatelessWidget {
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
@@ -114,7 +114,7 @@ class AppTextField extends StatelessWidget {
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+          borderSide: BorderSide(color: AppColors.error, width: 1.5),
         ),
       ),
     );
@@ -136,7 +136,7 @@ class AppTextField extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             error!,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.error,
               fontSize: 10.5,
               fontWeight: FontWeight.w700,

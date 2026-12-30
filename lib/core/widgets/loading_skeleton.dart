@@ -89,9 +89,9 @@ class ProductGridSkeleton extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     SkeletonBox(height: 12, radius: 4),
-                    SizedBox(height: 6),
+                    SizedBox(height: 4),
                     SkeletonBox(height: 12, width: 90, radius: 4),
-                    SizedBox(height: 14),
+                    SizedBox(height: 16),
                     SkeletonBox(height: 10, width: 70, radius: 4),
                     SizedBox(height: 12),
                     SkeletonBox(height: 16, width: 120, radius: 6),

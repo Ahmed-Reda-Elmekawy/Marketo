@@ -91,7 +91,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                 children: <Widget>[
                   Text(
                     l10n.t('verify-phone.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
@@ -100,14 +100,14 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                   const SizedBox(height: 8),
                   Text(
                     l10n.t('verify-phone.02'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.7,
                     ),
                   ),
-                  const SizedBox(height: 26),
+                  const SizedBox(height: 24),
                   CodeInput(
                     value: _code,
                     hasError: _error,
@@ -126,7 +126,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                           textDirection: TextDirection.ltr,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w800,
                             color: AppColors.ink,
@@ -142,7 +142,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                           padding: const EdgeInsets.symmetric(vertical: 4),
                           child: Text(
                             l10n.t('verify-phone.03'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.accent,
@@ -152,7 +152,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   if (_error) ...<Widget>[
                     Banner(
                       message: l10n.t('verify-email.04'),
@@ -175,7 +175,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                               canResend
                                   ? l10n.t('verify-phone.05')
                                   : '${l10n.t('verify-phone.04')} ${formatCountdown(remaining)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,
@@ -212,7 +212,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                       );
                     },
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   Banner(
                     message: _locked
                         ? l10n.t('verify-phone.06')
@@ -227,7 +227,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                             },
                           ),
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
                   PrimaryButton(
                     label: l10n.t('verify-phone.07'),
                     loading: _submitting,

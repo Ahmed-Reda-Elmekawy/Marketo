@@ -60,7 +60,7 @@ class AppShell extends StatelessWidget {
     return Scaffold(
       body: child,
       bottomNavigationBar: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.card,
           border: Border(top: BorderSide(color: AppColors.border)),
         ),
@@ -169,7 +169,7 @@ class _TabButton extends StatelessWidget {
                 color: color,
               ),
             ),
-            const SizedBox(height: 3),
+            const SizedBox(height: 4),
             Container(
               width: 4,
               height: 4,

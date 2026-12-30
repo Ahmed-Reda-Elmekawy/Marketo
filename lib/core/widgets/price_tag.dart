@@ -10,7 +10,7 @@ class MoneyText extends StatelessWidget {
     required this.value,
     this.size = 14,
     this.weight = FontWeight.w700,
-    this.color = AppColors.ink,
+    this.color,
     this.currencyScale = 0.78,
     this.strike = false,
     super.key,
@@ -19,7 +19,7 @@ class MoneyText extends StatelessWidget {
   final num value;
   final double size;
   final FontWeight weight;
-  final Color color;
+  final Color? color;
   final double currencyScale;
   final bool strike;
 
@@ -34,9 +34,9 @@ class MoneyText extends StatelessWidget {
             style: TextStyle(
               fontSize: size,
               fontWeight: weight,
-              color: color,
+              color: color ?? AppColors.ink,
               decoration: strike ? TextDecoration.lineThrough : null,
-              decorationColor: color,
+              decorationColor: color ?? AppColors.ink,
             ),
           ),
           TextSpan(
@@ -44,9 +44,9 @@ class MoneyText extends StatelessWidget {
             style: TextStyle(
               fontSize: (size * currencyScale).clamp(9.0, size),
               fontWeight: weight,
-              color: color,
+              color: color ?? AppColors.ink,
               decoration: strike ? TextDecoration.lineThrough : null,
-              decorationColor: color,
+              decorationColor: color ?? AppColors.ink,
             ),
           ),
         ],
@@ -100,7 +100,7 @@ class PriceTag extends StatelessWidget {
     this.oldPrice,
     this.size = 15,
     this.showBadge = false,
-    this.color = AppColors.ink,
+    this.color,
     super.key,
   });
 
@@ -108,7 +108,7 @@ class PriceTag extends StatelessWidget {
   final double? oldPrice;
   final double size;
   final bool showBadge;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +122,7 @@ class PriceTag extends StatelessWidget {
           value: price,
           size: size,
           weight: FontWeight.w800,
-          color: color,
+          color: color ?? AppColors.ink,
         ),
         if (hasOld)
           Directionality(

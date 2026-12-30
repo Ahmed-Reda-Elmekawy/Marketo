@@ -294,14 +294,14 @@ class _NewAddressPageState extends State<NewAddressPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('new-address.intro'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.6,
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   _SelectField(
                     label: l10n.t('new-address.country'),
                     value: l10n.t('new-address.egypt'),
@@ -342,7 +342,7 @@ class _NewAddressPageState extends State<NewAddressPage> {
                           onChanged: (_) => setState(() => _buildingError = null),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: AppTextField(
                           controller: _floor,
@@ -389,7 +389,7 @@ class _NewAddressPageState extends State<NewAddressPage> {
                     ],
                     onChanged: (_) => setState(() => _phoneError = null),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   Material(
                     color: AppColors.soft,
                     borderRadius: BorderRadius.circular(12),
@@ -403,17 +403,17 @@ class _NewAddressPageState extends State<NewAddressPage> {
                         ),
                         child: Row(
                           children: <Widget>[
-                            const IconTile(
+                            IconTile(
                               icon: Icons.map_outlined,
                               size: 30,
                               fill: AppColors.ink,
                               color: Colors.white,
                             ),
-                            const SizedBox(width: 10),
+                            const SizedBox(width: 12),
                             Expanded(
                               child: Text(
                                 _resolvedText ?? l10n.t('new-address.mapHint'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.inkSoft,
@@ -424,7 +424,7 @@ class _NewAddressPageState extends State<NewAddressPage> {
                             const SizedBox(width: 8),
                             Text(
                               l10n.t('new-address.open'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.accent,
@@ -442,14 +442,14 @@ class _NewAddressPageState extends State<NewAddressPage> {
         ),
       ),
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.card,
           border: Border(top: BorderSide(color: AppColors.border)),
         ),
         child: SafeArea(
           top: false,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+            padding: const EdgeInsets.fromLTRB(16, 12, 20, 12),
             child: PrimaryButton(
               label: l10n.t('new-address.save'),
               loading: _saving,
@@ -530,7 +530,7 @@ class _SelectField extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             error!,
-            style: const TextStyle(
+            style: TextStyle(
               color: AppColors.error,
               fontSize: 10.5,
               fontWeight: FontWeight.w700,
@@ -564,11 +564,11 @@ class _OptionSheet<T> extends StatelessWidget {
             shrinkWrap: true,
             padding: const EdgeInsets.only(bottom: 24),
             itemCount: options.length,
-            separatorBuilder: (_, _) => const Divider(
+            separatorBuilder: (_, _) => Divider(
               height: 1,
               indent: AppSpacing.xl,
               endIndent: AppSpacing.xl,
-              color: Color(0xFF22332B),
+              color: AppColors.plate,
             ),
             itemBuilder: (BuildContext context, int index) {
               final T option = options[index];
@@ -580,7 +580,7 @@ class _OptionSheet<T> extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                   child: Text(
                     labelOf(option),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.ink,

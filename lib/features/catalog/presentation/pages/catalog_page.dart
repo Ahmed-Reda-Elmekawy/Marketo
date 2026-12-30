@@ -42,7 +42,7 @@ class CatalogPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               _Header(l10n: l10n, language: language),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: _SearchBar(l10n: l10n),
@@ -52,7 +52,7 @@ class CatalogPage extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: _WeeklyBanner(),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: _TrustStrip(),
@@ -87,7 +87,7 @@ class CatalogPage extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 16),
               SectionHeader(
                 title: l10n.t('home.14'),
                 actionLabel: l10n.t('home.15'),
@@ -132,7 +132,7 @@ class _Header extends StatelessWidget {
               height: 46,
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: BlocBuilder<AccountCubit, AccountState>(
               builder: (BuildContext context, AccountState account) {
@@ -150,13 +150,13 @@ class _Header extends StatelessWidget {
                       children: <Widget>[
                         Text(
                           l10n.t('home.deliverTo'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.muted,
                           ),
                         ),
-                        const SizedBox(height: 2),
+                        const SizedBox(height: 4),
                         Row(
                           mainAxisSize: MainAxisSize.min,
                           children: <Widget>[
@@ -165,7 +165,7 @@ class _Header extends StatelessWidget {
                                 line,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.ink,
@@ -173,7 +173,7 @@ class _Header extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 4),
-                            const Icon(
+                            Icon(
                               Icons.keyboard_arrow_down_rounded,
                               size: 18,
                               color: AppColors.ink,
@@ -246,7 +246,7 @@ class _SearchBar extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
                 child: Row(
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.search,
                       size: 20,
                       color: AppColors.muted,
@@ -257,7 +257,7 @@ class _SearchBar extends StatelessWidget {
                         l10n.t('home.03'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w500,
                           color: AppColors.muted,
@@ -272,7 +272,7 @@ class _SearchBar extends StatelessWidget {
           IconButton(
             tooltip: l10n.t('filters.title'),
             onPressed: () => context.push(AppRoutes.filters),
-            icon: const Icon(
+            icon: Icon(
               Icons.tune_rounded,
               size: 20,
               color: AppColors.inkSoft,
@@ -295,7 +295,7 @@ class _WeeklyBanner extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
           colors: <Color>[AppColors.primary, AppColors.emerald],
@@ -323,13 +323,13 @@ class _WeeklyBanner extends StatelessWidget {
               children: <Widget>[
                 Text(
                   l10n.t('home.04'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: AppColors.accent,
                     fontSize: 10.5,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   l10n.t('home.05'),
                   maxLines: 1,
@@ -340,7 +340,7 @@ class _WeeklyBanner extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   l10n.t('home.06'),
                   style: const TextStyle(
@@ -526,7 +526,7 @@ class _TrustItem extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: AppColors.ink,

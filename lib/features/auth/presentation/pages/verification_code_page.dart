@@ -87,7 +87,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                 children: <Widget>[
                   Text(
                     l10n.t('verification-code.title'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
@@ -96,7 +96,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                   const SizedBox(height: 8),
                   Text(
                     l10n.t(widget.subtitleKey ?? 'verification-code.subtitlePhone'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -113,7 +113,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                             textDirection: TextDirection.ltr,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w800,
                               color: AppColors.ink,
@@ -132,7 +132,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                             ),
                             child: Text(
                               l10n.t('verification-code.change'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.accent,
@@ -180,7 +180,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                               padding: const EdgeInsets.symmetric(vertical: 4),
                               child: Text(
                                 l10n.t('verification-code.resend'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w800,
                                   color: AppColors.accent,
@@ -192,7 +192,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                       }
                       return Text(
                         '${l10n.t('verification-code.resendIn')} ${formatCountdown(remaining)}',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w600,
                           color: AppColors.muted,
@@ -206,7 +206,7 @@ class _VerificationCodePageState extends State<VerificationCodePage> {
                     loading: _submitting,
                     onPressed: _code.length == 6 ? _confirm : null,
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   Banner(
                     message: l10n.t('verification-code.info'),
                     tone: BannerTone.info,

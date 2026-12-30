@@ -70,7 +70,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('forgot-password.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
@@ -79,7 +79,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   const SizedBox(height: 8),
                   Text(
                     l10n.t('forgot-password.subtitle'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -96,7 +96,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     onChanged: (_) => setState(() {}),
                     onSubmitted: (_) => _send(),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   Banner(
                     message: l10n.t('forgot-password.note'),
                     tone: BannerTone.mute,

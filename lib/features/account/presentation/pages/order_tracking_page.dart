@@ -61,7 +61,7 @@ class OrderTrackingPage extends StatelessWidget {
                       : Text(
                           '#${order.orderNumber}',
                           textDirection: TextDirection.ltr,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.muted,
@@ -78,7 +78,7 @@ class OrderTrackingPage extends StatelessWidget {
                           onAction: () => context.go(AppRoutes.catalog),
                         )
                       : ListView(
-                          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                          padding: const EdgeInsets.fromLTRB(16, 4, 20, 24),
                           children: <Widget>[
                             if (order.status == 'cancelled')
                               Banner(
@@ -111,7 +111,7 @@ class OrderTrackingPage extends StatelessWidget {
                                   Expanded(
                                     child: Text(
                                       l10n.t('order-tracking.help'),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.ink,
@@ -128,7 +128,7 @@ class OrderTrackingPage extends StatelessWidget {
                                       ),
                                       child: Text(
                                         l10n.t('order-tracking.helpAction'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w800,
                                           color: AppColors.accent,
@@ -196,10 +196,10 @@ class _TimelineCard extends StatelessWidget {
                   : null,
               showConnector: i < steps.length - 1,
             ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
             l10n.t('order-tracking.timelineNote'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10,
               fontWeight: FontWeight.w600,
               color: AppColors.subtle,
@@ -285,11 +285,11 @@ class _TimelineStep extends StatelessWidget {
                     ),
                   ),
                   if (timestamp != null) ...<Widget>[
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 4),
                     Text(
                       timestamp!,
                       textDirection: TextDirection.ltr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.muted,
@@ -328,7 +328,7 @@ class _EtaCard extends StatelessWidget {
               color: AppColors.accentTint,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.local_shipping_outlined,
               size: 19,
               color: AppColors.accent,
@@ -343,17 +343,17 @@ class _EtaCard extends StatelessWidget {
                   l10n.t(
                     delivered ? 'order-tracking.deliveredOn' : 'order-tracking.eta',
                   ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.muted,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
                   l10n.date(delivered ? order.createdAt : eta),
                   textDirection: TextDirection.ltr,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.ink,
@@ -389,15 +389,15 @@ class _ItemsCard extends StatelessWidget {
         children: <Widget>[
           Text(
             l10n.t('order-tracking.items'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13.5,
               fontWeight: FontWeight.w700,
               color: AppColors.ink,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           for (int i = 0; i < order.lines.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(height: 10),
+            if (i > 0) const SizedBox(height: 12),
             _ItemRow(line: order.lines[i], language: language),
           ],
         ],
@@ -418,7 +418,7 @@ class _ItemRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         OrderThumb(source: line.imageUrl, size: 64),
-        const SizedBox(width: 10),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -427,7 +427,7 @@ class _ItemRow extends StatelessWidget {
                 line.name(language),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
@@ -440,7 +440,7 @@ class _ItemRow extends StatelessWidget {
                   Text(
                     '× ${line.quantity}',
                     textDirection: TextDirection.ltr,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -483,29 +483,29 @@ class _AddressCard extends StatelessWidget {
               color: AppColors.accentTint,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.location_on_outlined,
               size: 18,
               color: AppColors.accent,
             ),
           ),
-          const SizedBox(width: 10),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
                   l10n.t('order-tracking.address'),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.ink,
                   ),
                 ),
-                const SizedBox(height: 3),
+                const SizedBox(height: 4),
                 Text(
                   order.addressText,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.muted,
@@ -516,7 +516,7 @@ class _AddressCard extends StatelessWidget {
                 Text(
                   order.phone,
                   textDirection: TextDirection.ltr,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: AppColors.inkSoft,
@@ -549,17 +549,17 @@ class _MoneyCard extends StatelessWidget {
             label: l10n.t('checkout.subtotal'),
             value: l10n.money(order.subtotal),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           _MoneyRow(
             label: l10n.t('order-tracking.payment'),
             value: l10n.t('order-tracking.cod'),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           _MoneyRow(
             label: l10n.t('checkout.coupon'),
             value: l10n.t('checkout.none'),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           _MoneyRow(
             label: l10n.t('checkout.shipping'),
             value: free
@@ -568,7 +568,7 @@ class _MoneyCard extends StatelessWidget {
             valueColor: free ? AppColors.success : AppColors.ink,
           ),
           const SizedBox(height: 12),
-          const Divider(height: 1, color: AppColors.border),
+          Divider(height: 1, color: AppColors.border),
           const SizedBox(height: 12),
           _MoneyRow(
             label: l10n.t('checkout.total'),

@@ -101,7 +101,7 @@ class _SearchPageState extends State<SearchPage> {
                             l10n.t('search.title'),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
@@ -130,7 +130,7 @@ class _SearchPageState extends State<SearchPage> {
                           setState(() => _query = value),
                       decoration: InputDecoration(
                         hintText: l10n.t('search.placeholder'),
-                        prefixIcon: const Icon(
+                        prefixIcon: Icon(
                           Icons.search,
                           size: 20,
                           color: AppColors.muted,
@@ -178,7 +178,7 @@ class _SearchPageState extends State<SearchPage> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 if (needle.isNotEmpty && results.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(
@@ -194,7 +194,7 @@ class _SearchPageState extends State<SearchPage> {
                           'n': l10n.amount(results.length),
                         },
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: AppColors.muted,

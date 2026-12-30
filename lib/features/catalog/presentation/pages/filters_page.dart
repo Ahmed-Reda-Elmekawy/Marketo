@@ -163,7 +163,7 @@ class _FiltersPageState extends State<FiltersPage> {
                   Navigator.of(sheetContext).pop();
                 },
               ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 24),
           ],
         );
       },
@@ -210,7 +210,7 @@ class _FiltersPageState extends State<FiltersPage> {
                       ),
                       child: Text(
                         l10n.t('filters.clearAll'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
                           color: AppColors.accent,
@@ -234,7 +234,7 @@ class _FiltersPageState extends State<FiltersPage> {
                             'filters.applied',
                             args: <String, String>{'n': '$applied'},
                           ),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             color: AppColors.muted,
@@ -281,7 +281,7 @@ class _FiltersPageState extends State<FiltersPage> {
                               ),
                           ],
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 16),
                       ],
                       AppCard(
                         padding: const EdgeInsets.all(14),
@@ -290,13 +290,13 @@ class _FiltersPageState extends State<FiltersPage> {
                           children: <Widget>[
                             Text(
                               l10n.t('filters.priceRange'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.ink,
                               ),
                             ),
-                            const SizedBox(height: 10),
+                            const SizedBox(height: 12),
                             Row(
                               children: <Widget>[
                                 Expanded(
@@ -306,7 +306,7 @@ class _FiltersPageState extends State<FiltersPage> {
                                     onChanged: _onMinChanged,
                                   ),
                                 ),
-                                const SizedBox(width: 10),
+                                const SizedBox(width: 12),
                                 Expanded(
                                   child: _PriceField(
                                     label: l10n.t('filters.to'),
@@ -348,7 +348,7 @@ class _FiltersPageState extends State<FiltersPage> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: <Widget>[
-                                const Text(
+                                Text(
                                   '0',
                                   textDirection: TextDirection.ltr,
                                   style: TextStyle(
@@ -360,7 +360,7 @@ class _FiltersPageState extends State<FiltersPage> {
                                 Text(
                                   l10n.amount(top),
                                   textDirection: TextDirection.ltr,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.muted,
@@ -374,13 +374,13 @@ class _FiltersPageState extends State<FiltersPage> {
                       const SizedBox(height: 16),
                       Text(
                         l10n.t('filters.category'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink,
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
@@ -439,7 +439,7 @@ class _FiltersPageState extends State<FiltersPage> {
             ),
           ),
           bottomNavigationBar: Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.background,
               border: Border(top: BorderSide(color: AppColors.border)),
             ),
@@ -505,7 +505,7 @@ class _AppliedChip extends StatelessWidget {
         children: <Widget>[
           Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
               color: AppColors.accentInk,
@@ -515,8 +515,8 @@ class _AppliedChip extends StatelessWidget {
           InkWell(
             onTap: onRemove,
             borderRadius: BorderRadius.circular(999),
-            child: const Padding(
-              padding: EdgeInsets.all(3),
+            child: Padding(
+              padding: const EdgeInsets.all(3),
               child: Icon(Icons.close, size: 13, color: AppColors.accent),
             ),
           ),
@@ -583,7 +583,7 @@ class _ToggleRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w700,
               color: AppColors.ink,
@@ -596,7 +596,7 @@ class _ToggleRow extends StatelessWidget {
           activeThumbColor: Colors.white,
           activeTrackColor: AppColors.accent,
           inactiveThumbColor: Colors.white,
-          inactiveTrackColor: const Color(0xFF2C3E35),
+          inactiveTrackColor: AppColors.border,
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
       ],
@@ -622,7 +622,7 @@ class _OptionRow extends StatelessWidget {
       leading: const SizedBox(width: 0),
       onTap: onTap,
       trailing: selected
-          ? const Icon(Icons.check_circle_rounded, color: AppColors.accent, size: 20)
+          ? Icon(Icons.check_circle_rounded, color: AppColors.accent, size: 20)
           : null,
     );
   }

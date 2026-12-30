@@ -21,9 +21,9 @@ Future<T?> showAppSheet<T>({
           bottom: MediaQuery.viewInsetsOf(sheetContext).bottom,
         ),
         child: Container(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.card,
-            borderRadius: BorderRadius.vertical(
+            borderRadius: const BorderRadius.vertical(
               top: Radius.circular(AppSpacing.radiusSheet),
             ),
           ),
@@ -32,7 +32,7 @@ Future<T?> showAppSheet<T>({
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Container(
                   width: 40,
                   height: 4,
@@ -82,7 +82,7 @@ class SheetTitle extends StatelessWidget {
               children: <Widget>[
                 Text(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
                     color: AppColors.ink,
@@ -92,7 +92,7 @@ class SheetTitle extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     subtitle!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -170,10 +170,10 @@ class SheetRow extends StatelessWidget {
                           ),
                         ),
                         if (subtitle != null) ...<Widget>[
-                          const SizedBox(height: 2),
+                          const SizedBox(height: 4),
                           Text(
                             subtitle!,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
@@ -193,9 +193,9 @@ class SheetRow extends StatelessWidget {
           ),
         ),
         if (showDivider)
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-            child: Divider(height: 1, color: Color(0xFF22332B)),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+            child: Divider(height: 1, color: AppColors.plate),
           ),
       ],
     );
@@ -207,8 +207,8 @@ class IconTile extends StatelessWidget {
   const IconTile({
     required this.icon,
     this.size = 30,
-    this.fill = const Color(0xFF22332B),
-    this.color = AppColors.inkSoft,
+    this.fill,
+    this.color,
     this.radius = 9,
     this.iconSize,
     super.key,
@@ -216,8 +216,8 @@ class IconTile extends StatelessWidget {
 
   final IconData icon;
   final double size;
-  final Color fill;
-  final Color color;
+  final Color? fill;
+  final Color? color;
   final double radius;
   final double? iconSize;
 
@@ -227,11 +227,11 @@ class IconTile extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: fill,
+        color: fill ?? AppColors.plate,
         borderRadius: BorderRadius.circular(radius),
       ),
       alignment: Alignment.center,
-      child: Icon(icon, size: iconSize ?? size * 0.55, color: color),
+      child: Icon(icon, size: iconSize ?? size * 0.55, color: color ?? AppColors.inkSoft),
     );
   }
 }

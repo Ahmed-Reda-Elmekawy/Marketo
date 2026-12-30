@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 
-/// Dark base theme (Figma AR Dark): Cairo for Arabic, Inter for English, radii and button sizes
-/// from the design tokens.
+/// Light (warm cream) and dark (deep green) themes from Figma tokens:
+/// Cairo for Arabic, Inter for English. Dark Arabic is the base mode.
 abstract final class AppTheme {
   static const String _cairo = 'Cairo';
   static const String _inter = 'Inter';
@@ -16,7 +16,7 @@ abstract final class AppTheme {
     Locale locale, {
     double size = 13,
     FontWeight weight = FontWeight.w600,
-    Color color = AppColors.ink,
+    Color? color,
     double? height,
     double? letterSpacing,
   }) {
@@ -24,33 +24,42 @@ abstract final class AppTheme {
       fontFamily: fontFamilyFor(locale),
       fontSize: size,
       fontWeight: weight,
-      color: color,
+      color: color ?? AppColors.ink,
       height: height,
       letterSpacing: letterSpacing,
     );
   }
 
-  static ThemeData light(Locale locale) {
-    final String family = fontFamilyFor(locale);
-    final ColorScheme scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: Brightness.dark,
-    ).copyWith(
-      primary: AppColors.primary,
-      onPrimary: Colors.white,
-      secondary: AppColors.accent,
-      onSecondary: Colors.white,
-      surface: AppColors.background,
-      onSurface: AppColors.ink,
-      error: AppColors.error,
-      outline: AppColors.border,
-    );
+  static ThemeData light(Locale locale) => _build(locale, Brightness.light);
 
-    final TextTheme apply = Typography.material2021().white.apply(
-          fontFamily: family,
-          bodyColor: AppColors.ink,
-          displayColor: AppColors.ink,
+  static ThemeData dark(Locale locale) => _build(locale, Brightness.dark);
+
+  static ThemeData _build(Locale locale, Brightness brightness) {
+    final String family = fontFamilyFor(locale);
+    final ColorScheme scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          brightness: brightness,
+        ).copyWith(
+          primary: AppColors.primary,
+          onPrimary: Colors.white,
+          secondary: AppColors.accent,
+          onSecondary: Colors.white,
+          surface: AppColors.background,
+          onSurface: AppColors.ink,
+          error: AppColors.error,
+          outline: AppColors.border,
         );
+
+    final TextTheme apply =
+        (brightness == Brightness.dark
+                ? Typography.material2021().white
+                : Typography.material2021().black)
+            .apply(
+              fontFamily: family,
+              bodyColor: AppColors.ink,
+              displayColor: AppColors.ink,
+            );
 
     final TextTheme textTheme = apply.copyWith(
       displayLarge: apply.displayLarge?.copyWith(
@@ -116,7 +125,7 @@ abstract final class AppTheme {
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusCard),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -143,7 +152,7 @@ abstract final class AppTheme {
           foregroundColor: AppColors.ink,
           backgroundColor: AppColors.card,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
-          side: const BorderSide(color: AppColors.border, width: 1),
+          side: BorderSide(color: AppColors.border, width: 1),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radius),
           ),
@@ -178,27 +187,28 @@ abstract final class AppTheme {
         ),
         prefixIconColor: AppColors.muted,
         suffixIconColor: AppColors.muted,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14)
-            .copyWith(top: 12, bottom: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+        ).copyWith(top: 12, bottom: 12),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.accent, width: 1.5),
+          borderSide: BorderSide(color: AppColors.emerald, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.2),
+          borderSide: BorderSide(color: AppColors.error, width: 1.2),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.5),
+          borderSide: BorderSide(color: AppColors.error, width: 1.5),
         ),
         errorStyle: text(
           locale,
@@ -207,7 +217,7 @@ abstract final class AppTheme {
           color: AppColors.error,
         ),
       ),
-      dividerTheme: const DividerThemeData(
+      dividerTheme: DividerThemeData(
         color: AppColors.border,
         space: 1,
         thickness: 1,
@@ -225,10 +235,10 @@ abstract final class AppTheme {
           borderRadius: BorderRadius.circular(AppSpacing.radius),
         ),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: AppColors.card,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
+        shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(
             top: Radius.circular(AppSpacing.radiusSheet),
           ),
@@ -237,9 +247,7 @@ abstract final class AppTheme {
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.card,
         surfaceTintColor: Colors.transparent,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         titleTextStyle: text(locale, size: 16, weight: FontWeight.w800),
         contentTextStyle: text(
           locale,

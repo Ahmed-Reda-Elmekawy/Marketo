@@ -99,7 +99,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('new-password.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
@@ -108,13 +108,13 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                   const SizedBox(height: 8),
                   Text(
                     l10n.t('new-password.subtitle'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                     ),
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   AppTextField(
                     controller: _password,
                     label: l10n.t('new-password.03'),
@@ -135,7 +135,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                   Row(
                     children: <Widget>[
                       for (int i = 0; i < 3; i++) ...<Widget>[
-                        if (i > 0) const SizedBox(width: 6),
+                        if (i > 0) const SizedBox(width: 4),
                         Expanded(
                           child: AnimatedContainer(
                             duration: const Duration(milliseconds: 160),
@@ -153,16 +153,16 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                       ],
                     ],
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
                   Text(
                     levelLabel,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w700,
                       color: AppColors.muted,
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   AppTextField(
                     controller: _confirm,
                     label: l10n.t('new-password.05'),
@@ -172,7 +172,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                         : null,
                     onChanged: (_) => setState(() {}),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   Banner(
                     message: l10n.t(
                       _ruleOk ? 'new-password.ruleOk' : 'new-password.ruleFail',
@@ -181,7 +181,7 @@ class _NewPasswordPageState extends State<NewPasswordPage> {
                         ? BannerTone.mute
                         : BannerTone.error,
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   PrimaryButton(
                     label: l10n.t('new-password.save'),
                     loading: _saving,

@@ -124,7 +124,7 @@ class ProductCard extends StatelessWidget {
                           product.name(language),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 12.5,
                             height: 1.28,
@@ -132,29 +132,29 @@ class ProductCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 4),
                       Row(
                         children: <Widget>[
-                          const Icon(
+                          Icon(
                             Icons.star_rounded,
                             size: 13,
                             color: AppColors.star,
                           ),
-                          const SizedBox(width: 2),
+                          const SizedBox(width: 4),
                           Text(
                             product.rating.toStringAsFixed(1),
                             textDirection: TextDirection.ltr,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               color: AppColors.ink,
                             ),
                           ),
-                          const SizedBox(width: 3),
+                          const SizedBox(width: 4),
                           Text(
                             '(${product.reviews})',
                             textDirection: TextDirection.ltr,
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 10.5,
                               fontWeight: FontWeight.w600,
                               color: AppColors.muted,
@@ -225,7 +225,7 @@ class _CartControl extends StatelessWidget {
                       size: 16,
                       color: Colors.white,
                     ),
-                    const SizedBox(width: 6),
+                    const SizedBox(width: 4),
                     Flexible(
                       child: Text(
                         AppLocalizations.of(context).t('home.addToCart'),

@@ -34,7 +34,7 @@ class CircleIconButton extends StatelessWidget {
         color: AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(size <= 36 ? 10 : 12),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
@@ -94,7 +94,7 @@ class CircleIconButton extends StatelessWidget {
           child: Container(
             width: 9,
             height: 9,
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.accent,
               shape: BoxShape.circle,
             ),
@@ -139,7 +139,7 @@ class MarketoAppBar extends StatelessWidget implements PreferredSizeWidget {
                 title!,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,
@@ -217,7 +217,7 @@ class SectionHeader extends StatelessWidget {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 color: AppColors.ink,
@@ -232,7 +232,7 @@ class SectionHeader extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
                 child: Text(
                   actionLabel!,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.accent,
@@ -272,7 +272,7 @@ class PageHeading extends StatelessWidget {
               children: <Widget>[
                 Text(
                   text,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
                     color: AppColors.ink,
@@ -283,7 +283,7 @@ class PageHeading extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     subtitle!,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -344,7 +344,7 @@ class FilterPill extends StatelessWidget {
                   size: 15,
                   color: selected ? Colors.white : AppColors.muted,
                 ),
-                const SizedBox(width: 6),
+                const SizedBox(width: 4),
               ],
               Text(
                 label,
@@ -378,7 +378,7 @@ class FieldLabel extends StatelessWidget {
           Expanded(
             child: Text(
               text,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w700,
                 color: AppColors.ink,
@@ -433,15 +433,15 @@ class AppCard extends StatelessWidget {
 class StatusPill extends StatelessWidget {
   const StatusPill({
     required this.label,
-    this.fill = AppColors.accentTint,
-    this.foreground = AppColors.accentInk,
+    this.fill,
+    this.foreground,
     this.border,
     super.key,
   });
 
   final String label;
-  final Color fill;
-  final Color foreground;
+  final Color? fill;
+  final Color? foreground;
   final Color? border;
 
   @override
@@ -451,7 +451,7 @@ class StatusPill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: fill,
+        color: fill ?? AppColors.accentTint,
         borderRadius: BorderRadius.circular(999),
         border: border == null ? null : Border.all(color: border!),
       ),
@@ -462,7 +462,7 @@ class StatusPill extends StatelessWidget {
         style: TextStyle(
           fontSize: 10.5,
           fontWeight: FontWeight.w800,
-          color: foreground,
+          color: foreground ?? AppColors.accentInk,
         ),
       ),
     );

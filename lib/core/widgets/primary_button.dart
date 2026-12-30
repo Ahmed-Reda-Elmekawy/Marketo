@@ -108,7 +108,7 @@ class SecondaryButton extends StatelessWidget {
           foregroundColor: foreground ?? AppColors.ink,
           backgroundColor: AppColors.card,
           disabledForegroundColor: AppColors.subtle,
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radius),
@@ -158,7 +158,7 @@ class AccentLink extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
         child: Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             color: AppColors.accent,
             fontWeight: FontWeight.w700,
             fontSize: 12.5,

@@ -170,7 +170,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
         child: Column(
           children: <Widget>[
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 6, 20, 6),
+              padding: const EdgeInsets.fromLTRB(16, 6, 20, 6),
               child: Row(
                 children: <Widget>[
                   CircleIconButton(
@@ -191,7 +191,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   Expanded(
                     child: Text(
                       l10n.t('checkout.title'),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink,
@@ -210,11 +210,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
                       final Address? address = account.selectedAddress;
                       final bool free = cart.shipping == 0;
                       return ListView(
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                        padding: const EdgeInsets.fromLTRB(16, 8, 20, 24),
                         children: <Widget>[
                           Text(
                             l10n.t('checkout.address'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
@@ -229,18 +229,18 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                   const _Tile(
                                     icon: Icons.location_on_outlined,
                                   ),
-                                  const SizedBox(width: 10),
+                                  const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       l10n.t('checkout.addAddress'),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: FontWeight.w700,
                                         color: AppColors.accent,
                                       ),
                                     ),
                                   ),
-                                  const Icon(
+                                  Icon(
                                     Icons.add_circle_outline_rounded,
                                     size: 18,
                                     color: AppColors.accent,
@@ -256,7 +256,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                   const _Tile(
                                     icon: Icons.location_on_outlined,
                                   ),
-                                  const SizedBox(width: 10),
+                                  const SizedBox(width: 12),
                                   Expanded(
                                     child: Column(
                                       crossAxisAlignment:
@@ -264,18 +264,18 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                       children: <Widget>[
                                         Text(
                                           l10n.t(address.labelKey),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 12.5,
                                             fontWeight: FontWeight.w700,
                                             color: AppColors.ink,
                                           ),
                                         ),
-                                        const SizedBox(height: 3),
+                                        const SizedBox(height: 4),
                                         Text(
                                           '${address.lineOne(language)}، ${address.lineTwo(language)}',
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 10.5,
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.muted,
@@ -296,7 +296,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                       ),
                                       child: Text(
                                         l10n.t('checkout.05'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.accent,
@@ -310,7 +310,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                           const SizedBox(height: 16),
                           Text(
                             l10n.t('checkout.contact'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
@@ -323,7 +323,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                             textInputAction: TextInputAction.next,
                             onChanged: (_) => setState(() => _error = null),
                           ),
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 12),
                           AppTextField(
                             controller: _phone,
                             label: l10n.t('checkout.phone'),
@@ -339,7 +339,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                           const SizedBox(height: 16),
                           Text(
                             l10n.t('checkout.deliveryMethod'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
@@ -352,7 +352,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                 const _Tile(
                                   icon: Icons.local_shipping_outlined,
                                 ),
-                                const SizedBox(width: 10),
+                                const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
@@ -360,16 +360,16 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                     children: <Widget>[
                                       Text(
                                         l10n.t('checkout.standard'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.ink,
                                         ),
                                       ),
-                                      const SizedBox(height: 2),
+                                      const SizedBox(height: 4),
                                       Text(
                                         l10n.t('checkout.standardLine'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w600,
                                           color: AppColors.muted,
@@ -383,7 +383,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                 free
                                     ? Text(
                                         l10n.t('checkout.09'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w800,
                                           color: AppColors.success,
@@ -400,7 +400,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                           const SizedBox(height: 16),
                           Text(
                             l10n.t('checkout.payment'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.ink,
@@ -422,7 +422,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                 Container(
                                   width: 18,
                                   height: 18,
-                                  decoration: const BoxDecoration(
+                                  decoration: BoxDecoration(
                                     color: AppColors.accent,
                                     shape: BoxShape.circle,
                                   ),
@@ -432,8 +432,8 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                     color: Colors.white,
                                   ),
                                 ),
-                                const SizedBox(width: 10),
-                                const Icon(
+                                const SizedBox(width: 12),
+                                Icon(
                                   Icons.payments_outlined,
                                   size: 18,
                                   color: AppColors.ink,
@@ -446,7 +446,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                     children: <Widget>[
                                       Text(
                                         l10n.t('checkout.cod'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.ink,
@@ -454,7 +454,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                       ),
                                       Text(
                                         l10n.t('checkout.payCourier'),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 10.5,
                                           fontWeight: FontWeight.w600,
                                           color: AppColors.muted,
@@ -478,25 +478,25 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                     size: 12.5,
                                   ),
                                 ),
-                                const SizedBox(height: 10),
+                                const SizedBox(height: 12),
                                 _RowLine(
                                   label: l10n.t('checkout.coupon'),
                                   child: Text(
                                     l10n.t('checkout.none'),
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w600,
                                       color: AppColors.muted,
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 10),
+                                const SizedBox(height: 12),
                                 _RowLine(
                                   label: l10n.t('checkout.shipping'),
                                   child: free
                                       ? Text(
                                           l10n.t('checkout.09'),
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 12.5,
                                             fontWeight: FontWeight.w700,
                                             color: AppColors.success,
@@ -508,14 +508,14 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                         ),
                                 ),
                                 const SizedBox(height: 12),
-                                const Divider(
+                                Divider(
                                   height: 1,
                                   color: AppColors.border,
                                 ),
                                 const SizedBox(height: 12),
                                 _RowLine(
                                   label: l10n.t('checkout.total'),
-                                  labelStyle: const TextStyle(
+                                  labelStyle: TextStyle(
                                     fontSize: 13.5,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.ink,
@@ -547,20 +547,20 @@ class _CheckoutPageState extends State<CheckoutPage> {
                   .selectedAddress !=
               null;
           return Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               color: AppColors.background,
               border: Border(top: BorderSide(color: AppColors.border)),
             ),
             child: SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                padding: const EdgeInsets.fromLTRB(16, 12, 20, 12),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
                     if (_error != null) ...<Widget>[
                       Banner(message: _error!, tone: BannerTone.error),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                     ],
                     PrimaryButton(
                       label: l10n.t(
@@ -595,11 +595,11 @@ class _StepIndicator extends StatelessWidget {
         Container(
           width: 18,
           height: 18,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.successTint,
             shape: BoxShape.circle,
           ),
-          child: const Icon(
+          child: Icon(
             Icons.check_rounded,
             size: 12,
             color: AppColors.success,
@@ -610,7 +610,7 @@ class _StepIndicator extends StatelessWidget {
           width: 18,
           height: 18,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.accent,
             shape: BoxShape.circle,
           ),
@@ -629,11 +629,11 @@ class _StepIndicator extends StatelessWidget {
           width: 18,
           height: 18,
           alignment: Alignment.center,
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             color: AppColors.soft,
             shape: BoxShape.circle,
           ),
-          child: const Text(
+          child: Text(
             '3',
             textDirection: TextDirection.ltr,
             style: TextStyle(
@@ -686,7 +686,7 @@ class _RowLine extends StatelessWidget {
           child: Text(
             label,
             style: labelStyle ??
-                const TextStyle(
+                TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,
                   color: AppColors.muted,

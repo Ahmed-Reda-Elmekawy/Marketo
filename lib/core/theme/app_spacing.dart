@@ -1,4 +1,6 @@
-/// Spacing scale, radii and the frame dimensions from the design spec.
+/// Unified spacing system (4/8/12/16/24/32 scale): 16 screen padding,
+/// 24 between sections, 12-16 inside cards, 12 product-grid gutter,
+/// touch targets at least 44-48. Radii and frame dimensions from Figma.
 abstract final class AppSpacing {
   static const double xxs = 4;
   static const double xs = 6;
@@ -14,7 +16,7 @@ abstract final class AppSpacing {
   static const double huge = 48;
 
   /// Side margin used on every block.
-  static const double margin = 20;
+  static const double margin = 16;
 
   /// Radius tokens.
   static const double radius = 12;
@@ -27,7 +29,7 @@ abstract final class AppSpacing {
   static const double buttonHeight = 56;
   static const double inputHeight = 48;
   static const double headerHeight = 56;
-  static const double chipHeight = 34;
+  static const double chipHeight = 40;
   static const double tabBarHeight = 92;
   static const double statusBarHeight = 44;
   static const double bottomSafe = 34;

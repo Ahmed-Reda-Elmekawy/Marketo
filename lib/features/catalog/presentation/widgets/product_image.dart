@@ -48,7 +48,7 @@ class ProductImage extends StatelessWidget {
       width: double.infinity,
       height: double.infinity,
       errorBuilder: (BuildContext context, Object error, StackTrace? stack) =>
-          const ColoredBox(
+          ColoredBox(
             color: AppColors.soft,
             child: Center(
               child: Icon(Icons.image_outlined, color: AppColors.muted),

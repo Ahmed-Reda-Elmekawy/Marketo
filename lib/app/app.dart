@@ -8,7 +8,9 @@ import 'package:material_ui/material_ui.dart';
 import '../core/config/app_config.dart';
 import '../core/network/api_client.dart';
 import '../core/routing/app_router.dart';
+import '../core/theme/app_colors.dart';
 import '../core/theme/app_theme.dart';
+import '../core/theme/theme_cubit.dart';
 import '../features/account/presentation/cubit/account_cubit.dart';
 import '../features/cart/presentation/cubit/cart_cubit.dart';
 import '../features/catalog/data/datasources/api_catalog_data_source.dart';
@@ -34,23 +36,26 @@ class MarketoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ApiClient? apiClient =
-        AppConfig.hasApi ? ApiClient(baseUrl: AppConfig.apiBaseUrl) : null;
+    final ApiClient? apiClient = AppConfig.hasApi
+        ? ApiClient(baseUrl: AppConfig.apiBaseUrl)
+        : null;
 
     final CatalogRepository catalog =
         catalogRepository ??
         CatalogRepositoryImpl(
           demoDataSource: const DemoCatalogDataSource(),
           bundledDataSource: BundledCatalogDataSource(),
-          remoteDataSource:
-              apiClient == null ? null : ApiCatalogDataSource(client: apiClient),
+          remoteDataSource: apiClient == null
+              ? null
+              : ApiCatalogDataSource(client: apiClient),
         );
 
     final OrderRepository orders =
         orderRepository ??
         OrderRepositoryImpl(
-          remote:
-              apiClient == null ? null : ApiOrderDataSource(client: apiClient),
+          remote: apiClient == null
+              ? null
+              : ApiOrderDataSource(client: apiClient),
         );
 
     return RepositoryProvider<OrderRepository>.value(
@@ -58,6 +63,7 @@ class MarketoApp extends StatelessWidget {
       child: MultiBlocProvider(
         providers: <BlocProvider<dynamic>>[
           BlocProvider<LocaleCubit>(create: (_) => LocaleCubit()),
+          BlocProvider<ThemeCubit>(create: (_) => ThemeCubit()),
           BlocProvider<CatalogCubit>(
             create: (_) => CatalogCubit(catalog)..loadCatalog(),
           ),
@@ -67,19 +73,35 @@ class MarketoApp extends StatelessWidget {
         ],
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (BuildContext context, Locale locale) {
-            return MaterialApp.router(
-              title: 'Marketo',
-              debugShowCheckedModeBanner: false,
-              theme: AppTheme.light(locale),
-              locale: locale,
-              supportedLocales: AppLocalizations.supportedLocales,
-              localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              routerConfig: AppRouter.router,
+            return BlocBuilder<ThemeCubit, ThemeMode>(
+              builder: (BuildContext context, ThemeMode mode) {
+                final Brightness platform = MediaQuery.platformBrightnessOf(
+                  context,
+                );
+                final Brightness effective = switch (mode) {
+                  ThemeMode.dark => Brightness.dark,
+                  ThemeMode.light => Brightness.light,
+                  ThemeMode.system => platform,
+                };
+                AppColors.applyBrightness(effective);
+                return MaterialApp.router(
+                  title: 'Marketo',
+                  debugShowCheckedModeBanner: false,
+                  theme: AppTheme.light(locale),
+                  darkTheme: AppTheme.dark(locale),
+                  themeMode: mode,
+                  locale: locale,
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  localizationsDelegates:
+                      const <LocalizationsDelegate<dynamic>>[
+                        AppLocalizations.delegate,
+                        GlobalMaterialLocalizations.delegate,
+                        GlobalWidgetsLocalizations.delegate,
+                        GlobalCupertinoLocalizations.delegate,
+                      ],
+                  routerConfig: AppRouter.router,
+                );
+              },
             );
           },
         ),

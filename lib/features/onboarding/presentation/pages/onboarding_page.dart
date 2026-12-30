@@ -72,7 +72,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       ),
                       child: Text(
                         l10n.t('onboarding-1.01'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
                           color: AppColors.muted,
@@ -161,23 +161,23 @@ class _Slide extends StatelessWidget {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(AppSpacing.radiusSheet),
               child: DecoratedBox(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: <Color>[Color(0xFF173A2E), Color(0xFF15211C)],
+                    colors: <Color>[AppColors.emeraldSoft, AppColors.card],
                   ),
                 ),
                 child: Center(child: art),
               ),
             ),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 24),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               for (int i = 0; i < 4; i++) ...<Widget>[
-                if (i > 0) const SizedBox(width: 6),
+                if (i > 0) const SizedBox(width: 4),
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
                   width: i == index ? 22 : 6,
@@ -185,7 +185,7 @@ class _Slide extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: i == index
                         ? AppColors.accent
-                        : const Color(0xFF2C3E35),
+                        : AppColors.border,
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
@@ -196,18 +196,18 @@ class _Slide extends StatelessWidget {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
               height: 1.55,
               color: AppColors.ink,
             ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Text(
             body,
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w600,
               color: AppColors.muted,
@@ -241,7 +241,7 @@ class _ArtOne extends StatelessWidget {
             color: Colors.white,
           ),
         ),
-        const SizedBox(height: 26),
+        const SizedBox(height: 24),
         Row(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
@@ -266,7 +266,7 @@ class _ArtOne extends StatelessWidget {
                 ),
                 child: Icon(icon, size: 21, color: AppColors.ink),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 12),
             ],
           ],
         ),
@@ -297,8 +297,8 @@ class _ArtTwo extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.circular(18),
-        boxShadow: const <BoxShadow>[
-          BoxShadow(
+        boxShadow: <BoxShadow>[
+          const BoxShadow(
             color: Color(0x220F172A),
             blurRadius: 24,
             offset: Offset(0, 10),
@@ -331,17 +331,17 @@ class _ArtTwo extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Text(
             l10n.t('onboarding-2.02'),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w700,
               color: AppColors.accent,
             ),
           ),
-          const SizedBox(height: 2),
-          const Text(
+          const SizedBox(height: 4),
+          Text(
             '01MSSS99',
             style: TextStyle(
               fontSize: 12.5,
@@ -386,11 +386,11 @@ class _ArtThree extends StatelessWidget {
               Container(
                 width: 44,
                 height: 44,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.accent,
                   shape: BoxShape.circle,
                   boxShadow: <BoxShadow>[
-                    BoxShadow(
+                    const BoxShadow(
                       color: Color(0x400F172A),
                       blurRadius: 12,
                       offset: Offset(0, 6),
@@ -403,7 +403,7 @@ class _ArtThree extends StatelessWidget {
                   size: 24,
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 16),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 6,
@@ -421,7 +421,7 @@ class _ArtThree extends StatelessWidget {
                       ),
                       child: Text(
                         name,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           color: AppColors.ink,
@@ -441,7 +441,7 @@ class _ArtThree extends StatelessWidget {
 class _MapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint ground = Paint()..color = const Color(0xFF173A2E);
+    final Paint ground = Paint()..color = AppColors.emeraldSoft;
     canvas.drawRect(Offset.zero & size, ground);
     final Paint road = Paint()
       ..color = AppColors.border
@@ -482,7 +482,7 @@ class _ArtFour extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        const Icon(
+        Icon(
           Icons.shopping_cart_rounded,
           size: 86,
           color: AppColors.accent,
@@ -493,7 +493,7 @@ class _ArtFour extends StatelessWidget {
           child: Text(
             l10n.t('onboarding-4.02'),
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w700,
               color: AppColors.inkSoft,

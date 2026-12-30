@@ -49,29 +49,29 @@ class CodeSentPage extends StatelessWidget {
                             width: 1.5,
                           ),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.check_rounded,
                           size: 34,
                           color: AppColors.success,
                         ),
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 16),
                       Text(
                         l10n.t('code-sent.01'),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 21,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink,
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       Text.rich(
                         TextSpan(
                           children: <InlineSpan>[
                             TextSpan(
                               text: '${l10n.t('code-sent.02')} ',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,
@@ -80,7 +80,7 @@ class CodeSentPage extends StatelessWidget {
                             ),
                             TextSpan(
                               text: target,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.ink,
@@ -88,7 +88,7 @@ class CodeSentPage extends StatelessWidget {
                             ),
                             TextSpan(
                               text: ' ${l10n.t('code-sent.03')}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,
@@ -105,13 +105,13 @@ class CodeSentPage extends StatelessWidget {
                         l10n.t('code-sent.englishLine'),
                         textAlign: TextAlign.center,
                         textDirection: TextDirection.ltr,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
                           color: AppColors.subtle,
                         ),
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 24),
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 260),
                         child: PrimaryButton(
@@ -120,14 +120,14 @@ class CodeSentPage extends StatelessWidget {
                               context.pushReplacement(AppRoutes.confirmPassword),
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       TextButton(
                         onPressed: () => context.canPop()
                             ? context.pop()
                             : context.go(AppRoutes.forgotPassword),
                         child: Text(
                           l10n.t('code-sent.change'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.accent,

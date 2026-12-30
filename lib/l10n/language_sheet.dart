@@ -38,7 +38,7 @@ Future<void> showLanguageSheet(BuildContext context) {
             },
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+            padding: const EdgeInsets.fromLTRB(16, 14, 20, 24),
             child: SecondaryButton(
               label: l10n.t('language.cancel'),
               onPressed: () => Navigator.of(sheetContext).pop(),
@@ -70,7 +70,7 @@ class _LanguageRow extends StatelessWidget {
       leading: const SizedBox(width: 0),
       onTap: onTap,
       trailing: selected
-          ? const Icon(
+          ? Icon(
               Icons.check_rounded,
               size: 20,
               color: AppColors.accent,

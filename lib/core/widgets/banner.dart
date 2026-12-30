@@ -141,7 +141,7 @@ class Banner extends StatelessWidget {
                   ),
                 ),
                 if (supporting != null) ...<Widget>[
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 4),
                   Text(
                     supporting!,
                     style: TextStyle(

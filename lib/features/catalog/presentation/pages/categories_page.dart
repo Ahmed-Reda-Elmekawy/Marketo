@@ -70,7 +70,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     Expanded(
                       child: Text(
                         l10n.t('categories.01'),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.w800,
                           color: AppColors.ink,
@@ -99,7 +99,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     onChanged: (String value) => setState(() => _query = value),
                     decoration: InputDecoration(
                       hintText: l10n.t('categories.02'),
-                      prefixIcon: const Icon(
+                      prefixIcon: Icon(
                         Icons.search,
                         size: 20,
                         color: AppColors.muted,
@@ -223,14 +223,14 @@ class _CategoriesPageState extends State<CategoriesPage> {
                       category.name(language),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: AppColors.ink,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 2),
+                  const SizedBox(height: 4),
                   Text(
                     category.productCount == 1
                         ? l10n.t('categories.productCountOne')
@@ -240,7 +240,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                               'n': l10n.amount(category.productCount),
                             },
                           ),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,

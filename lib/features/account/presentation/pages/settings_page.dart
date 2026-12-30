@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/widgets/app_header.dart';
 import '../../../../core/widgets/app_sheet.dart';
 import '../../../../core/widgets/primary_button.dart';
@@ -12,32 +13,36 @@ import '../../../../l10n/language_sheet.dart';
 import '../cubit/account_cubit.dart';
 import '../cubit/account_state.dart';
 
-/// Settings (screen 31): notification toggles (saved on device), language
-/// row opening the language sheet, and about rows. No dark-mode switch.
+/// Settings (screen 31): appearance switch (system/light/dark, dark is the
+/// base), notification toggles, language row, and about rows.
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
-  void _showDocument(BuildContext context, AppLocalizations l10n, String title) {
+  void _showDocument(
+    BuildContext context,
+    AppLocalizations l10n,
+    String title,
+  ) {
     showAppSheet<void>(
       context: context,
       builder: (BuildContext sheetContext) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: const EdgeInsets.fromLTRB(16, 0, 20, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             SheetTitle(title: title),
-            const SizedBox(height: 6),
+            const SizedBox(height: 4),
             Text(
               l10n.t('settings.unavailable'),
               textAlign: TextAlign.center,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: AppColors.muted,
                 height: 1.7,
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 16),
             SecondaryButton(
               label: l10n.t('common.close'),
               onPressed: () => Navigator.of(sheetContext).pop(),
@@ -73,7 +78,7 @@ class SettingsPage extends StatelessWidget {
                 builder: (BuildContext context, AccountState state) {
                   final AccountCubit cubit = context.read<AccountCubit>();
                   return ListView(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 20, 24),
                     children: <Widget>[
                       _SectionLabel(l10n.t('settings.notifications')),
                       AppCard(
@@ -86,7 +91,7 @@ class SettingsPage extends StatelessWidget {
                               value: state.notifyOrders,
                               onChanged: cubit.setNotifyOrders,
                             ),
-                            const Divider(
+                            Divider(
                               height: 1,
                               indent: 14,
                               endIndent: 14,
@@ -106,12 +111,50 @@ class SettingsPage extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: Text(
                           l10n.t('settings.notificationsOff'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 10.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.subtle,
                             height: 1.5,
                           ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      _SectionLabel(l10n.t('settings.appearance')),
+                      AppCard(
+                        radius: 16,
+                        padding: const EdgeInsets.all(8),
+                        child: BlocBuilder<ThemeCubit, ThemeMode>(
+                          builder: (BuildContext context, ThemeMode mode) {
+                            return Row(
+                              children: <Widget>[
+                                _ModeOption(
+                                  label: l10n.t('settings.appearanceSystem'),
+                                  icon: Icons.brightness_auto_rounded,
+                                  selected: mode == ThemeMode.system,
+                                  onTap: () => context
+                                      .read<ThemeCubit>()
+                                      .setMode(ThemeMode.system),
+                                ),
+                                _ModeOption(
+                                  label: l10n.t('settings.appearanceLight'),
+                                  icon: Icons.light_mode_rounded,
+                                  selected: mode == ThemeMode.light,
+                                  onTap: () => context
+                                      .read<ThemeCubit>()
+                                      .setMode(ThemeMode.light),
+                                ),
+                                _ModeOption(
+                                  label: l10n.t('settings.appearanceDark'),
+                                  icon: Icons.dark_mode_rounded,
+                                  selected: mode == ThemeMode.dark,
+                                  onTap: () => context
+                                      .read<ThemeCubit>()
+                                      .setMode(ThemeMode.dark),
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -182,7 +225,7 @@ class _SectionLabel extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
       child: Text(
         text,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w700,
           color: AppColors.muted,
@@ -218,7 +261,7 @@ class _ToggleRow extends StatelessWidget {
                 Expanded(
                   child: Text(
                     label,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.ink,
@@ -229,18 +272,19 @@ class _ToggleRow extends StatelessWidget {
                   value: value,
                   onChanged: onChanged,
                   activeThumbColor: Colors.white,
-                  activeTrackColor: AppColors.accent,
+                  activeTrackColor: AppColors.emerald,
                   inactiveThumbColor: Colors.white,
-                  inactiveTrackColor: const Color(0xFF2C3E35),
-                  trackOutlineColor:
-                      const WidgetStatePropertyAll<Color>(Colors.transparent),
+                  inactiveTrackColor: AppColors.border,
+                  trackOutlineColor: const WidgetStatePropertyAll<Color>(
+                    Colors.transparent,
+                  ),
                 ),
               ],
             ),
           ),
         ),
         if (showDivider)
-          const Divider(
+          Divider(
             height: 1,
             indent: 14,
             endIndent: 14,
@@ -281,7 +325,7 @@ class _LinkRow extends StatelessWidget {
                   Expanded(
                     child: Text(
                       label,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
                         fontWeight: FontWeight.w600,
                         color: AppColors.ink,
@@ -291,9 +335,8 @@ class _LinkRow extends StatelessWidget {
                   if (value != null) ...<Widget>[
                     Text(
                       value!,
-                      textDirection:
-                          ltrValue ? TextDirection.ltr : null,
-                      style: const TextStyle(
+                      textDirection: ltrValue ? TextDirection.ltr : null,
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
                         color: AppColors.muted,
@@ -315,13 +358,63 @@ class _LinkRow extends StatelessWidget {
           ),
         ),
         if (showDivider)
-          const Divider(
+          Divider(
             height: 1,
             indent: 14,
             endIndent: 14,
             color: AppColors.border,
           ),
       ],
+    );
+  }
+}
+
+class _ModeOption extends StatelessWidget {
+  const _ModeOption({
+    required this.label,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          height: 52,
+          decoration: BoxDecoration(
+            color: selected ? AppColors.primary : Colors.transparent,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              Icon(
+                icon,
+                size: 18,
+                color: selected ? Colors.white : AppColors.muted,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w700,
+                  color: selected ? Colors.white : AppColors.muted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

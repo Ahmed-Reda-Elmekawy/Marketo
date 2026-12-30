@@ -89,7 +89,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('verify-email.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
@@ -98,14 +98,14 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                   const SizedBox(height: 8),
                   Text(
                     l10n.t('verify-email.02'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.7,
                     ),
                   ),
-                  const SizedBox(height: 26),
+                  const SizedBox(height: 24),
                   CodeInput(
                     value: _code,
                     hasError: _error,
@@ -123,7 +123,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                           textDirection: TextDirection.ltr,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.ink,
@@ -139,7 +139,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                           padding: const EdgeInsets.symmetric(vertical: 4),
                           child: Text(
                             l10n.t('verify-email.03'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
                               color: AppColors.accent,
@@ -150,13 +150,13 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                     ],
                   ),
                   if (_error) ...<Widget>[
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 16),
                     Banner(
                       message: l10n.t('verify-email.04'),
                       tone: BannerTone.error,
                     ),
                   ],
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   ResendTimer(
                     key: _timerKey,
                     seconds: 28,
@@ -173,7 +173,7 @@ class _VerifyEmailPageState extends State<VerifyEmailPage> {
                               canResend
                                   ? l10n.t('verify-email.06')
                                   : '${l10n.t('verify-email.05')} ${formatCountdown(remaining)}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.muted,

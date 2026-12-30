@@ -65,7 +65,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                           : l10n.t('favourites.itemCount', args: <String, String>{
                               'n': l10n.amount(count),
                             }),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11.5,
                         fontWeight: FontWeight.w700,
                         color: AppColors.muted,
@@ -80,7 +80,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
               height: 34,
               child: ListView(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(horizontal: 16),
                 children: <Widget>[
                   FilterPill(
                     label: l10n.t('favourites.03'),
@@ -150,7 +150,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                         );
                       }
                       return GridView.builder(
-                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                        padding: const EdgeInsets.fromLTRB(16, 0, 20, 20),
                         gridDelegate:
                             const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,

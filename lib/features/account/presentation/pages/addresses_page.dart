@@ -39,7 +39,7 @@ class AddressesPage extends StatelessWidget {
             onPressed: () => Navigator.of(dialogContext).pop(true),
             child: Text(
               l10n.t('addresses.delete'),
-              style: const TextStyle(color: AppColors.error),
+              style: TextStyle(color: AppColors.error),
             ),
           ),
         ],
@@ -82,7 +82,7 @@ class AddressesPage extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.t('addresses.add'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
                       color: AppColors.accent,
@@ -157,14 +157,14 @@ class AddressesPage extends StatelessWidget {
       bottomNavigationBar: selectMode
           ? null
           : Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.card,
                 border: Border(top: BorderSide(color: AppColors.border)),
               ),
               child: SafeArea(
                 top: false,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 20, 12),
                   child: PrimaryButton(
                     label: l10n.t('addresses.new'),
                     onPressed: () => context.push(AppRoutes.newAddress),
@@ -215,7 +215,7 @@ class _AddressCard extends StatelessWidget {
                   l10n.t(address.labelKey),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
                     color: AppColors.ink,
@@ -258,18 +258,18 @@ class _AddressCard extends StatelessWidget {
             '${address.lineOne(language)}\n$secondLine',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w600,
               color: AppColors.muted,
               height: 1.6,
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
             address.phone,
             textDirection: TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: AppColors.inkSoft,
@@ -288,7 +288,7 @@ class _AddressCard extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.t('addresses.edit'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
                       color: AppColors.accent,
@@ -296,7 +296,7 @@ class _AddressCard extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 16),
               InkWell(
                 onTap: onDelete,
                 borderRadius: BorderRadius.circular(6),
@@ -307,7 +307,7 @@ class _AddressCard extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.t('addresses.delete'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w800,
                       color: AppColors.error,

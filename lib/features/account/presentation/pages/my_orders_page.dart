@@ -130,7 +130,7 @@ class MyOrdersPage extends StatelessWidget {
                     );
                   }
                   return ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 20, 24),
                     itemCount: orders.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
                     itemBuilder: (BuildContext context, int index) {
@@ -186,7 +186,7 @@ class _OrderCard extends StatelessWidget {
                   textDirection: TextDirection.ltr,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
                     color: AppColors.ink,
@@ -205,19 +205,19 @@ class _OrderCard extends StatelessWidget {
           Text(
             l10n.date(order.createdAt),
             textDirection: TextDirection.ltr,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 10.5,
               fontWeight: FontWeight.w600,
               color: AppColors.muted,
             ),
           ),
           if (lines.isNotEmpty) ...<Widget>[
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             Row(
               children: <Widget>[
                 for (final OrderLine line in lines.take(3)) ...<Widget>[
                   OrderThumb(source: line.imageUrl),
-                  const SizedBox(width: 6),
+                  const SizedBox(width: 4),
                 ],
                 if (extras > 0)
                   Container(
@@ -231,7 +231,7 @@ class _OrderCard extends StatelessWidget {
                     child: Text(
                       '+$extras',
                       textDirection: TextDirection.ltr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,
                         color: AppColors.inkSoft,
@@ -241,7 +241,7 @@ class _OrderCard extends StatelessWidget {
               ],
             ),
           ],
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           Row(
             children: <Widget>[
               Expanded(
@@ -254,7 +254,7 @@ class _OrderCard extends StatelessWidget {
                             'n': l10n.amount(order.itemCount),
                           },
                         ),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: FontWeight.w600,
                     color: AppColors.muted,
@@ -262,7 +262,7 @@ class _OrderCard extends StatelessWidget {
                 ),
               ),
               MoneyText(value: order.total, size: 13, weight: FontWeight.w800),
-              const SizedBox(width: 6),
+              const SizedBox(width: 4),
               Icon(
                 Directionality.of(context) == TextDirection.rtl
                     ? Icons.chevron_left_rounded

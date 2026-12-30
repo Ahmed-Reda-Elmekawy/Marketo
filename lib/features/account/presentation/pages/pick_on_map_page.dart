@@ -422,19 +422,19 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                           controller: _search,
                           textInputAction: TextInputAction.search,
                           onSubmitted: (_) => _runSearch(),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
                             color: AppColors.ink,
                           ),
                           decoration: InputDecoration(
                             hintText: l10n.t('pick-on-map.search'),
-                            hintStyle: const TextStyle(
+                            hintStyle: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: AppColors.subtle,
                             ),
-                            prefixIcon: const Icon(
+                            prefixIcon: Icon(
                               Icons.search_rounded,
                               size: 19,
                               color: AppColors.muted,
@@ -495,7 +495,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                         child: Text(
                           l10n.t('pick-on-map.attribution'),
                           textDirection: TextDirection.ltr,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 8.5,
                             fontWeight: FontWeight.w600,
                             color: AppColors.inkSoft,
@@ -508,14 +508,14 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
               ),
             ),
             Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColors.card,
                 border: Border(top: BorderSide(color: AppColors.border)),
               ),
               child: SafeArea(
                 top: false,
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 14, 20, 12),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -530,13 +530,13 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                               color: AppColors.accentTint,
                               borderRadius: BorderRadius.circular(10),
                             ),
-                            child: const Icon(
+                            child: Icon(
                               Icons.location_on_rounded,
                               size: 19,
                               color: AppColors.accent,
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -551,14 +551,14 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                                               : l10n.t('pick-on-map.noFix'))),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12.5,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.ink,
                                     height: 1.4,
                                   ),
                                 ),
-                                const SizedBox(height: 2),
+                                const SizedBox(height: 4),
                                 Text(
                                   resolved != null
                                       ? resolved.meta(l10n)
@@ -573,7 +573,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                                         ),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w600,
                                     color: AppColors.muted,
@@ -595,7 +595,7 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                                 ),
                                 child: Text(
                                   l10n.t('pick-on-map.edit'),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.accent,
@@ -607,14 +607,14 @@ class _PickOnMapPageState extends State<PickOnMapPage> {
                         ],
                       ),
                       if (_offline) ...<Widget>[
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         Banner(
                           message: l10n.t('pick-on-map.offline'),
                           tone: BannerTone.warn,
                         ),
                       ],
                       if (_geocodeFailed) ...<Widget>[
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         Banner(
                           message: l10n.t('pick-on-map.geocodeFailed'),
                           tone: BannerTone.error,
@@ -658,8 +658,8 @@ class _PinWithBubble extends StatelessWidget {
           decoration: BoxDecoration(
             color: AppColors.ink,
             borderRadius: BorderRadius.circular(8),
-            boxShadow: const <BoxShadow>[
-              BoxShadow(
+            boxShadow: <BoxShadow>[
+              const BoxShadow(
                 color: Color(0x330F172A),
                 blurRadius: 12,
                 offset: Offset(0, 4),
@@ -690,7 +690,7 @@ class _PinWithBubble extends StatelessWidget {
                   child: Container(
                     width: 34,
                     height: 34,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.accent,
                       shape: BoxShape.circle,
                     ),
@@ -705,8 +705,8 @@ class _PinWithBubble extends StatelessWidget {
                     ),
                   ),
                 ),
-                const Padding(
-                  padding: EdgeInsets.only(top: 24),
+                Padding(
+                  padding: const EdgeInsets.only(top: 24),
                   child: Icon(
                     Icons.location_on_rounded,
                     size: 38,

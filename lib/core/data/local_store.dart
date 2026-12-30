@@ -83,6 +83,7 @@ class LocalStore {
 
 abstract final class StoreKeys {
   static const String locale = 'marketo.locale';
+  static const String themeMode = 'marketo.theme_mode';
   static const String onboardingSeen = 'marketo.onboarding_seen';
   static const String profile = 'marketo.profile';
   static const String signedIn = 'marketo.signed_in';

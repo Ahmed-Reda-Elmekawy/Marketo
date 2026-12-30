@@ -150,16 +150,16 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('create-account.02'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
                   Text(
                     l10n.t('create-account.subtitle'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
@@ -187,7 +187,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                             Container(
                               width: 40,
                               height: 40,
-                              decoration: const BoxDecoration(
+                              decoration: BoxDecoration(
                                 color: AppColors.accentTint,
                                 shape: BoxShape.circle,
                               ),
@@ -197,7 +197,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                                       File(_avatarPath),
                                       fit: BoxFit.cover,
                                     )
-                                  : const Icon(
+                                  : Icon(
                                       Icons.person_rounded,
                                       size: 22,
                                       color: AppColors.accent,
@@ -226,14 +226,14 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                             ),
                           ],
                         ),
-                        const SizedBox(width: 10),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
                               Text(
                                 l10n.t('create-account.04'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
                                   color: AppColors.ink,
@@ -241,7 +241,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                               ),
                               Text(
                                 l10n.t('create-account.05'),
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 10.5,
                                   fontWeight: FontWeight.w600,
                                   color: AppColors.muted,
@@ -252,7 +252,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                         ),
                         Text(
                           l10n.t('create-account.06'),
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w800,
                             color: AppColors.accent,
@@ -261,7 +261,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   AppTextField(
                     controller: _name,
                     label: l10n.t('create-account.07'),
@@ -269,7 +269,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     error: _nameError,
                     textInputAction: TextInputAction.next,
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   AppTextField(
                     controller: _phone,
                     label: l10n.t('create-account.09'),
@@ -284,7 +284,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                       LengthLimitingTextInputFormatter(10),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   AppTextField(
                     controller: _email,
                     label: l10n.t('create-account.10'),
@@ -294,7 +294,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     error: _emailError,
                     textInputAction: TextInputAction.next,
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   AppTextField(
                     controller: _password,
                     label: l10n.t('create-account.password'),
@@ -312,7 +312,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   AppTextField(
                     controller: _confirm,
                     label: l10n.t('create-account.confirmPassword'),
@@ -321,7 +321,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     textInputAction: TextInputAction.done,
                     onSubmitted: (_) => _submit(),
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 16),
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
@@ -331,7 +331,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        const Icon(
+                        Icon(
                           Icons.info_outline_rounded,
                           size: 16,
                           color: AppColors.muted,
@@ -340,7 +340,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                         Expanded(
                           child: Text(
                             l10n.t('create-account.info'),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: AppColors.inkSoft,
@@ -388,11 +388,11 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                                   )
                                 : null,
                           ),
-                          const SizedBox(width: 10),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: Text(
                               l10n.t('create-account.13'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.inkSoft,
@@ -408,7 +408,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     const SizedBox(height: 8),
                     Banner(message: _consentError!, tone: BannerTone.warn),
                   ],
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 16),
                   PrimaryButton(
                     label: l10n.t('create-account.14'),
                     loading: _submitting,

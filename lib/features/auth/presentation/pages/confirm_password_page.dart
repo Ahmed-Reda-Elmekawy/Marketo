@@ -54,7 +54,7 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                 children: <Widget>[
                   Text(
                     l10n.t('confirm-password.01'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
                       color: AppColors.ink,
@@ -63,14 +63,14 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                   const SizedBox(height: 8),
                   Text(
                     l10n.t('confirm-password.subtitle'),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w600,
                       color: AppColors.muted,
                       height: 1.7,
                     ),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: 24),
                   AppTextField(
                     controller: _password,
                     label: l10n.t('confirm-password.03'),
@@ -104,7 +104,7 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 12),
                   if (_matches)
                     Container(
                       padding: const EdgeInsets.all(12),
@@ -115,7 +115,7 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                       ),
                       child: Row(
                         children: <Widget>[
-                          const Icon(
+                          Icon(
                             Icons.check_circle_rounded,
                             size: 18,
                             color: AppColors.success,
@@ -124,14 +124,14 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                           Expanded(
                             child: Text(
                               l10n.t('confirm-password.04'),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,
                                 color: AppColors.successInk,
                               ),
                             ),
                           ),
-                          const Text(
+                          Text(
                             'Passwords match',
                             textDirection: TextDirection.ltr,
                             style: TextStyle(
@@ -148,7 +148,7 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
                       message: l10n.t('confirm-password.mismatch'),
                       tone: BannerTone.error,
                     ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 24),
                   PrimaryButton(
                     label: l10n.t('confirm-password.continue'),
                     onPressed: _matches

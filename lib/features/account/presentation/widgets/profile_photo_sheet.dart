@@ -74,39 +74,39 @@ class _PhotoSheetState extends State<_PhotoSheet> {
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
+          padding: const EdgeInsets.fromLTRB(16, 12, 20, 8),
           child: Column(
             children: <Widget>[
               Container(
                 width: 62,
                 height: 62,
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   color: AppColors.accentTint,
                   shape: BoxShape.circle,
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: exists
                     ? Image.file(File(widget.currentPath), fit: BoxFit.cover)
-                    : const Icon(
+                    : Icon(
                         Icons.person_rounded,
                         size: 34,
                         color: AppColors.accent,
                       ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Text(
                 l10n.t('account.photoSheetTitle'),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w800,
                   color: AppColors.ink,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 l10n.t('account.photoSheetBody'),
                 textAlign: TextAlign.center,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: AppColors.muted,
@@ -118,7 +118,7 @@ class _PhotoSheetState extends State<_PhotoSheet> {
         SheetRow(
           title: l10n.t('account.camera'),
           subtitle: l10n.t('account.cameraHint'),
-          leading: const IconTile(
+          leading: IconTile(
             icon: Icons.photo_camera_outlined,
             fill: AppColors.accentTint,
             color: AppColors.accent,
@@ -146,7 +146,7 @@ class _PhotoSheetState extends State<_PhotoSheet> {
               : null,
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+          padding: const EdgeInsets.fromLTRB(16, 14, 20, 24),
           child: SecondaryButton(
             label: l10n.t('common.cancel'),
             onPressed: () => Navigator.of(context).pop(),

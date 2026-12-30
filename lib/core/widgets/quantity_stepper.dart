@@ -41,7 +41,7 @@ class QuantityStepper extends StatelessWidget {
               '$value',
               textAlign: TextAlign.center,
               textDirection: TextDirection.ltr,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
                 fontSize: 13.5,
                 color: AppColors.ink,
