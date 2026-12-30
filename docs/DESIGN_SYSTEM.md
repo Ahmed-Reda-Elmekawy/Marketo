@@ -190,3 +190,75 @@ Notes:
   (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
   approved. Large-font layouts scroll instead of overflowing, and
   real system insets apply (`SafeArea`).
+
+## Sign Up behavior (Proposal 1, approved)
+
+- Wordmark only: the brush MARKETO wordmark alone (white at night,
+  navy in daylight, `BrandAssets.wordmarkFor`), never the full
+  phone-and-cart lockup. Section 2030:1117, frames
+  2030:1119/1145/1171/1197.
+- Exact approved geometry on the 412 x 915 frame, all four modes
+  (Arabic Night RTL base): 24 dp side padding; a 48 x 48 back button
+  at the start edge (surface fill, subtle outline, radius 16) with
+  its vector chevron centered inside the frame, pointing right in
+  RTL and left in LTR; the 168 x 68 wordmark centered above the
+  title; centered title (`إنشاء حساب جديد` / `Create your account`)
+  and subtitle (`أنشئ حسابك لمتابعة طلباتك وإتمام مشترياتك` /
+  `Track orders and check out faster`); start-aligned field labels;
+  52 dp fields, radius 16, surface fill, with a uniform 12 dp gap
+  between field blocks; a 56 dp amber primary button, radius 16,
+  dark `onAmber` label (`إنشاء الحساب` / `Create account`); then
+  `لديك حساب بالفعل؟` / `Already have an account?` with the sign-in
+  link in bold underlined amber (`accentInk`, so daylight stays
+  readable), pushing the login screen; and the consent line pinned
+  at the very bottom, whose one connected link is
+  `الشروط والأحكام وسياسة الخصوصية` / `Terms & Privacy Policy`.
+- Clean start: the approved examples (`أحمد رضا المكاوي` /
+  `Ahmed Reda El-Mekawy`, `ahmed.reda.elmekawy@gmail.com`,
+  `0109 459 7301`) are hints, not values, and no errors or password
+  rules are visible before the user types. The mobile field groups
+  digits as `0109 459 7301` while typing (a pasted +20 number folds
+  back to the local form) and validates as an Egyptian 11-digit
+  number starting with 01; name and email validate the same way.
+  Errors appear only once a field has been left with content or a
+  submit was attempted — the mobile error reads
+  `يرجى إدخال رقم هاتف محمول مصري صحيح مكوّن من 11 رقمًا` /
+  `Please enter a valid 11-digit Egyptian mobile number`.
+- Password rules expand with a 240 ms ease-out `AnimatedSize` only
+  while the password field is focused, taking no space before that
+  (skipped with reduced motion): `8 أحرف على الأقل`, `حرف`, `رقم`,
+  `رمز (!@#)` (`At least 8 characters`, `A letter`, `A number`,
+  `A symbol (!@#)`), each with a live indicator that fills with a
+  success check as the rule passes. On blur the rules collapse when
+  every rule passes, and a short error
+  (`كلمة المرور لا تحقق جميع القواعد`) replaces them when they do
+  not. Confirm password checks the match as it is typed and on
+  blur: `كلمتا المرور متطابقتان` in success green, or
+  `كلمتا المرور غير متطابقتين` in error red, with matching border
+  and status mark.
+- Email, phone and both password fields are LTR inside the RTL
+  screen: text starts at the left, and the status marks (success
+  check / error mark) and password eyes sit at the LTR end — the
+  right of the field — reserving their own space so they never
+  overlap the typed text. Each eye carries its own TalkBack label
+  (`إظهار كلمة المرور` / `إخفاء تأكيد كلمة المرور`, `Show password` /
+  `Hide confirm password`). Field borders follow error, then
+  success, then focus, then the resting border.
+- Button and flow states: the primary button is disabled (amber at
+  45%) until the name, email and mobile are valid, every password
+  rule passes and the passwords match; it shows a spinner with its
+  label while creating the account, and a failure shows an error
+  banner. A keyboard submit with invalid fields surfaces every
+  error and focuses the first field that needs attention. Behavior
+  is the existing local account flow, unchanged:
+  `AccountCubit.createAccount`, then a verification code is issued
+  for the email and the verify-email screen replaces this one. Back
+  pops when possible and otherwise returns to login. The terms link
+  opens the same document sheet as settings until the document
+  itself is available in the app. The slack above the terms line
+  shrinks first when rules or errors expand, so the consent line
+  stays at the bottom; large-font layouts scroll instead of
+  overflowing, and real system insets apply (`SafeArea`).
+- Copy lives in the string table under `signup.*` keys
+  (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
+  approved.
