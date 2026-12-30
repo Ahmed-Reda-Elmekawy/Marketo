@@ -125,11 +125,11 @@ class _Header extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
           ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(12),
             child: Image.asset(
-              'assets/branding/app_icon.png',
-              width: 38,
-              height: 38,
+              'assets/branding/marketo_logo.png',
+              width: 46,
+              height: 46,
             ),
           ),
           const SizedBox(width: 10),

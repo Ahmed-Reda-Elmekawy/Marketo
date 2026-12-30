@@ -86,28 +86,13 @@ class _SplashPageState extends State<SplashPage>
               child: Column(
                 children: <Widget>[
                   const Spacer(flex: 3),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: Image.asset(
-                          'assets/branding/app_icon.png',
-                          width: 60,
-                          height: 60,
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      const Text(
-                        'Marketo',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                    ],
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(28),
+                    child: Image.asset(
+                      'assets/branding/marketo_logo.png',
+                      width: 132,
+                      height: 132,
+                    ),
                   ),
                   const SizedBox(height: 18),
                   Padding(
