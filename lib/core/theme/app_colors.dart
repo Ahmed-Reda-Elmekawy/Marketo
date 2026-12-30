@@ -10,7 +10,7 @@ abstract final class AppColors {
 
   static Color primary = const Color(0xFF146B50);
   static Color emerald = const Color(0xFF12805F);
-  static Color emeraldSoft = const Color(0xFF173A2E);
+  static Color emeraldSoft = const Color(0xFF1E4A3C);
   static Color ink = const Color(0xFFF2F5F0);
   static Color inkSoft = const Color(0xFFD8E2DA);
   static Color accent = const Color(0xFFFF8A5C);
@@ -18,14 +18,14 @@ abstract final class AppColors {
   static Color accentTint = const Color(0xFF3A241B);
   static Color accentTintBorder = const Color(0xFF5A3626);
   static Color accentInk = const Color(0xFFFFB894);
-  static Color background = const Color(0xFF0C1512);
-  static Color card = const Color(0xFF15211C);
-  static Color raised = const Color(0xFF1B2A23);
-  static Color border = const Color(0xFF2C3E35);
-  static Color muted = const Color(0xFFA8B8AE);
-  static Color subtle = const Color(0xFF7E9185);
-  static Color soft = const Color(0xFF1B2A23);
-  static Color plate = const Color(0xFF22332B);
+  static Color background = const Color(0xFF14302A);
+  static Color card = const Color(0xFF1C3E35);
+  static Color raised = const Color(0xFF23493E);
+  static Color border = const Color(0xFF356354);
+  static Color muted = const Color(0xFFB7C9BE);
+  static Color subtle = const Color(0xFF93AC9E);
+  static Color soft = const Color(0xFF23493E);
+  static Color plate = const Color(0xFF2A5548);
   static Color success = const Color(0xFF1E8A57);
   static Color successDark = const Color(0xFF2FA866);
   static Color successTint = const Color(0xFF123527);
@@ -44,7 +44,7 @@ abstract final class AppColors {
     if (isDark) {
       primary = const Color(0xFF146B50);
       emerald = const Color(0xFF12805F);
-      emeraldSoft = const Color(0xFF173A2E);
+      emeraldSoft = const Color(0xFF1E4A3C);
       ink = const Color(0xFFF2F5F0);
       inkSoft = const Color(0xFFD8E2DA);
       accent = const Color(0xFFFF8A5C);
@@ -52,14 +52,14 @@ abstract final class AppColors {
       accentTint = const Color(0xFF3A241B);
       accentTintBorder = const Color(0xFF5A3626);
       accentInk = const Color(0xFFFFB894);
-      background = const Color(0xFF0C1512);
-      card = const Color(0xFF15211C);
-      raised = const Color(0xFF1B2A23);
-      border = const Color(0xFF2C3E35);
-      muted = const Color(0xFFA8B8AE);
-      subtle = const Color(0xFF7E9185);
-      soft = const Color(0xFF1B2A23);
-      plate = const Color(0xFF22332B);
+      background = const Color(0xFF14302A);
+      card = const Color(0xFF1C3E35);
+      raised = const Color(0xFF23493E);
+      border = const Color(0xFF356354);
+      muted = const Color(0xFFB7C9BE);
+      subtle = const Color(0xFF93AC9E);
+      soft = const Color(0xFF23493E);
+      plate = const Color(0xFF2A5548);
       success = const Color(0xFF1E8A57);
       successDark = const Color(0xFF2FA866);
       successTint = const Color(0xFF123527);

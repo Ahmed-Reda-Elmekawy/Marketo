@@ -7,7 +7,7 @@ void main() {
   test('dark is the base mode and palette switches to warm cream light', () {
     expect(ThemeCubit(initial: ThemeMode.dark).state, ThemeMode.dark);
     AppColors.applyBrightness(Brightness.dark);
-    expect(AppColors.background, const Color(0xFF0C1512));
+    expect(AppColors.background, const Color(0xFF14302A));
     expect(AppColors.ink, const Color(0xFFF2F5F0));
     AppColors.applyBrightness(Brightness.light);
     expect(AppColors.background, const Color(0xFFFAF7F2));

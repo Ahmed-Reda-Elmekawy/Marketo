@@ -66,9 +66,9 @@ class _SplashPageState extends State<SplashPage>
               end: Alignment.bottomCenter,
               colors: dark
                   ? const <Color>[
-                      Color(0xFF173A2E),
+                      Color(0xFF1E4A3C),
                       Color(0xFF0F2019),
-                      Color(0xFF0C1512),
+                      Color(0xFF14302A),
                     ]
                   : const <Color>[
                       Color(0xFFFDFBF7),
