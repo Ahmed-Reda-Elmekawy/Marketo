@@ -1,155 +1,197 @@
-# Marketo
+<p align="center">
+  <img src="docs/readme/cover.png" alt="Marketo" width="100%">
+</p>
 
-A Flutter shopping app for Marketo customers: browse the catalog, open a
-product, build a cart and place an order. The app ships with a bundled demo
-catalog so it runs with no backend and no internet.
+<h1 align="center">Marketo — Egyptian Shopping App</h1>
 
-> Marketo is a personal project. It is not affiliated with, endorsed by or
-> operated by any company.
+<p align="center">
+  <strong>Developed by Eng. Ahmed Reda El-Mekawy</strong><br>
+  Creativa Mansoura — Flutter Mobile App Development graduation project
+</p>
 
-## Requirements
+<p align="center">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.3-02569B?logo=flutter&logoColor=white">
+  <img alt="Dart" src="https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white">
+  <img alt="Android" src="https://img.shields.io/badge/Android-first-3DDC84?logo=android&logoColor=white">
+  <img alt="Modes" src="https://img.shields.io/badge/Modes-AR%2FEN%20%C3%97%20Night%2FDaylight-FFB44A">
+  <img alt="Currency" src="https://img.shields.io/badge/Currency-EGP-0B1426">
+</p>
 
-- Flutter 3.24 or newer (stable channel) with the Dart SDK it ships with
-- Chrome for the fastest run, or an Android emulator / device
+## What is Marketo?
 
-## Run it
+Marketo is my Egyptian e-commerce app: I sell real products without holding
+stock. Products come from Taager into my Odoo store, a Cloudflare Worker
+exposes a small, safe API, and the Flutter app is the customer storefront —
+Arabic RTL first, English LTR fully supported, prices in Egyptian pounds,
+cash on delivery to every governorate.
 
-Generate the platform folders once (the repository ships the Dart code and
-config only):
+The catalog is live: **994 products** across five departments — Home (377),
+Entertainment (292), Health & Beauty (200), Electronics (87) and
+Clothing (37).
 
-```bash
-flutter create --platforms=android,ios,web --org com.elmekawy .
+## Offers and store rules
+
+- **10% launch offer** until 6 January 2027.
+- **Shipping 25 EGP** to all Egyptian governorates.
+- **Free shipping** on orders over **1,000 EGP**.
+- **Cash on delivery** — the customer pays when the order arrives.
+- Offers and changing numbers live on Home only; onboarding simply explains
+  how the app works, so it never goes stale when an offer changes.
+
+## Preview — the full user journey
+
+### 1. Getting in
+
+| Splash | Onboarding | Login | Sign up | Verify email |
+|---|---|---|---|---|
+| <img src="docs/readme/screens/01-splash.png" width="160"> | <img src="docs/readme/screens/02-onboarding.png" width="160"> | <img src="docs/readme/screens/03-login.png" width="160"> | <img src="docs/readme/screens/04-signup.png" width="160"> | <img src="docs/readme/screens/05-verify-email.png" width="160"> |
+
+### 2. Account recovery
+
+| Change email | Email code | Forgot password | Reset code | New password |
+|---|---|---|---|---|
+| <img src="docs/readme/screens/06-change-email.png" width="160"> | <img src="docs/readme/screens/07-email-otp.png" width="160"> | <img src="docs/readme/screens/08-forgot-password.png" width="160"> | <img src="docs/readme/screens/09-reset-otp.png" width="160"> | <img src="docs/readme/screens/10-new-password.png" width="160"> |
+
+### 3. Shopping
+
+| Home | Categories | Category products | Product details | Cart |
+|---|---|---|---|---|
+| <img src="docs/readme/screens/11-home.png" width="160"> | <img src="docs/readme/screens/12-categories.png" width="160"> | <img src="docs/readme/screens/13-category-products.png" width="160"> | <img src="docs/readme/screens/14-product-details.png" width="160"> | <img src="docs/readme/screens/15-cart.png" width="160"> |
+
+### 4. Personal
+
+| Favourites | Profile | Settings | Drawer |
+|---|---|---|---|
+| <img src="docs/readme/screens/16-favourites.png" width="160"> | <img src="docs/readme/screens/17-profile.png" width="160"> | <img src="docs/readme/screens/18-settings.png" width="160"> | <img src="docs/readme/screens/19-drawer.png" width="160"> |
+
+## One identity, four modes
+
+Language and theme are independent, giving four complete modes:
+**Arabic Night (RTL base)**, **Arabic Daylight**, **English Night** and
+**English Daylight**. The identity is deep navy night, warm daylight, an
+amber action colour and a gold basket — designed first in Figma with a full
+design system (variables, components, states and developer handoff), then
+implemented to match. Design tokens live in one place in the app
+(`lib/core/theme/design_tokens.dart`), so the whole identity can be retuned
+from a single file. See [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
+
+Details I care about: back arrows are vector icons centred in their 48dp
+targets, field icons sit at the end of the field (email and password values
+are always LTR, even on Arabic screens), password rules appear only while
+the password field is focused, links look like links, and every screen is
+checked in all four modes with golden tests.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    T[Taager<br/>supplier & fulfilment] --> O[Odoo<br/>catalog, prices, orders]
+    O --> W[Cloudflare Worker<br/>holds the API key]
+    W --> F[Flutter app<br/>customer storefront]
+    F -->|POST /orders| W
+    W -->|draft sale order| O
 ```
 
-Then, to run against the live catalog and orders:
+- **Taager** supplies the products, ships orders and collects cash on
+  delivery. I set the selling price; profit is price minus Taager cost.
+- **Odoo** is my store backend: catalog, categories, prices and sale orders.
+- **Cloudflare Worker** is the only bridge the app talks to. It holds the
+  Odoo API key server-side, so no credential ever ships inside the app.
+  The app-facing API is just four endpoints: `GET /health`,
+  `GET /categories`, `GET /products`, `POST /orders`.
+- **Flutter** renders the storefront, keeps cart/favourites/account state
+  locally, and submits COD orders through the Worker. An end-to-end order
+  (sale order **S00017**) verified the full path from the app into Odoo.
+
+Without an API URL the app falls back to a bundled catalog snapshot, so it
+still opens with real products offline.
+
+## Technologies
+
+| Area | Choice |
+|---|---|
+| App | Flutter 3.50.3 · Dart 3.14.3 |
+| State | `flutter_bloc` Cubits (catalog, cart, favourites, account, language, theme) |
+| Navigation | `go_router` |
+| Networking | `http` against the Worker API |
+| Local storage | `shared_preferences` |
+| Maps | `flutter_map` + OpenStreetMap |
+| Backend | Odoo (eCommerce) behind a Cloudflare Worker |
+| Design | Figma design system, four modes, WCAG-checked contrast |
+| Fonts | Cairo (Arabic) · Inter (English and numbers) |
+
+## Getting started
+
+Requirements: Flutter stable (3.50.3 used here) and an Android emulator or
+device — or Chrome for a quick look.
 
 ```bash
 flutter pub get
-flutter run -d chrome --dart-define=API_BASE_URL=https://<worker-url>
+
+# Live catalog and orders through the Worker:
+flutter run --dart-define=API_BASE_URL=https://marketo-api.ahmed-reda-elmekawy.workers.dev
+
+# Or simply run it — bundled catalog, works offline:
+flutter run
 ```
 
-Without `API_BASE_URL` the app runs on the bundled demo catalog and issues
-local order references.
-
-Otherwise:
+Build an APK:
 
 ```bash
-flutter pub get
-flutter run -d chrome        # fastest
-flutter run                  # Android emulator or connected device
+flutter build apk --release --dart-define=API_BASE_URL=https://marketo-api.ahmed-reda-elmekawy.workers.dev
 ```
 
-Analyze and test:
+The Worker lives in [`worker/`](worker/) — see its README for deployment.
+Its Odoo API key is a Worker secret, never committed.
+
+## Project structure
+
+```
+lib/
+  app/            app widget, providers, theme wiring
+  core/
+    config/       runtime configuration (API base URL)
+    data/         bundled catalog and local data sources
+    error/        failures and exceptions
+    network/      transport contracts
+    routing/      go_router configuration
+    theme/        design tokens — the single source of truth
+    widgets/      shared widgets
+  features/
+    splash/  onboarding/  auth/  account/
+    catalog/  product/  cart/  checkout/  favourites/
+  l10n/           Arabic and English strings
+test/             unit, widget and four-mode golden tests
+docs/             architecture and design-system documentation
+worker/           Cloudflare Worker (app ⇄ Odoo bridge)
+```
+
+Features follow a presentation / domain / data split where it pays off, and
+repositories hide whether data comes from the Worker or the bundled catalog.
+
+## Tests
 
 ```bash
 flutter analyze
 flutter test
 ```
 
-Build an Android APK for the demo:
+The suite covers Cubits, repositories, formatters, screen behaviour
+(next / skip / back / persistence) and golden screenshots of key screens in
+all four modes, so a design change that breaks a mode fails loudly.
 
-```bash
-flutter build apk --debug
-# or, for a phone: flutter build apk --release
-```
+## Roadmap
 
-## Design
+- Order-status synchronisation from Taager back into the app.
+- Worker hardening: authentication and retry/backoff on Odoo rate limits.
+- Checkout address selection and saved addresses.
+- Push notifications for order updates and offers.
 
-- One ink colour `#0F172A`, one warm accent `#FF6B35`, one light background
-  `#F8FAFC`.
-- Cairo for Arabic and Inter for English, both bundled in `assets/fonts`.
-- An 8-point spacing scale, a 12 radius and one soft shadow.
-- Product photos are bundled in `assets/products` so the demo runs offline.
-- The app icon lives in `assets/branding/app_icon.png`; after the platform
-  folders exist, generate the launcher icons with
-  `dart run flutter_launcher_icons`.
+## Contact
 
-## Project structure
+- Email: [ahmed.reda.elmekawy@gmail.com](mailto:ahmed.reda.elmekawy@gmail.com)
+- GitHub: [@Ahmed-Reda-Elmekawy](https://github.com/Ahmed-Reda-Elmekawy)
 
-```
-lib/
-  app/                     app widget: providers, theme, router
-  core/
-    constants/             app-wide constants
-    error/                 failures and exceptions
-    network/               transport contracts
-    routing/               go_router configuration
-    theme/                 colors, spacing, light theme
-    utils/                 small helpers (price formatting)
-    widgets/               shared widgets
-  features/
-    catalog/               data | domain | presentation
-    product/               presentation
-    cart/                  domain | presentation
-    checkout/              presentation
-  l10n/                    Arabic and English strings and the locale Cubit
-test/                      unit and widget tests
-docs/ARCHITECTURE.md       layers, decisions and stage status
-```
+---
 
-## Catalog data
-
-`assets/catalog/marketo_catalog.json` holds the real Marketo catalog: 994
-published products with Arabic and English names, prices, categories and image
-URLs. It is the default source, so the app opens with real products offline.
-Source order is: API worker (when `API_BASE_URL` is set) → bundled catalog →
-the small demo set.
-
-## Backend
-
-`worker/` holds a small Cloudflare Worker that talks to Odoo and keeps the API
-key. Deploy it with:
-
-```bash
-cd worker
-npm install
-npx wrangler login
-npx wrangler secret put ODOO_API_KEY
-npx wrangler deploy
-```
-
-`ODOO_URL` and `ODOO_DB` are plain variables in `worker/wrangler.toml`; the key
-is a secret. See `worker/README.md` and `docs/ARCHITECTURE.md`.
-
-## Stages
-
-- Stage 1 (done): project skeleton, theme, localisation, routing, catalog,
-  product page, cart and checkout with bundled demo data.
-- Stage 2 (next): read the catalog from the Marketo Odoo database with the
-  bundled data as the offline fallback.
-- Stage 3: order submission, accounts and payment.
-
-## العربية
-
-**نظرة عامة:** تطبيق ماركتو لعملاء المتجر، بيعرض الكتالوج والأقسام، وصفحة
-المنتج، والسلة، وشاشة إتمام الأوردر، وبيانات تجريبية محفوظة جوه التطبيق تشتغل
-من غير إنترنت.
-
-**المتطلبات:** Flutter نسخة 3.24 أو أحدث (stable)، ومتصفح Chrome أو محاكي
-أندرويد.
-
-**خطوات التشغيل:** أول مرة بس، توليد ملفات المنصات:
-
-```bash
-flutter create --platforms=android,ios,web --org com.elmekawy .
-```
-
-بعد كده:
-
-```bash
-flutter pub get
-flutter run -d chrome
-flutter test
-flutter build apk --debug
-```
-
-**هيكل المجلدات:** `lib/app` للتطبيق، و`lib/core` للأساسيات (الثيم، التوجيه،
-الأخطاء، الشبكة)، و`lib/features` لكل ميزة مقسمة إلى data وdomain وpresentation،
-و`lib/l10n` للنصوص العربية والإنجليزية.
-
-**حالة المراحل:** المرحلة الأولى (الهيكل + الكتالوج + السلة + إتمام الأوردر
-ببيانات تجريبية) خلصت. المرحلة الثانية ربط الكتالوج بقاعدة ماركتو على أودو
-مع بقاء البيانات التجريبية كبديل. المرحلة الثالثة إرسال الأوردر والحسابات
-والدفع.
-
-**ملاحظة:** ماركتو مشروع شخصي، وغير تابع لأي شركة.
+<p align="center"><strong>Marketo</strong> — developed by Eng. Ahmed Reda El-Mekawy · Creativa Mansoura</p>
