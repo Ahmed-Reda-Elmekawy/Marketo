@@ -132,7 +132,8 @@ class MarketoAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget? titleChild = titleWidget ??
+    final Widget? titleChild =
+        titleWidget ??
         (title == null
             ? null
             : Text(
@@ -156,14 +157,18 @@ class MarketoAppBar extends StatelessWidget implements PreferredSizeWidget {
       leading: showBack || leading != null
           ? Padding(
               padding: const EdgeInsetsDirectional.only(start: AppSpacing.xl),
-              child: leading ??
+              child:
+                  leading ??
                   Center(
                     child: CircleIconButton(
                       icon: Directionality.of(context) == TextDirection.rtl
                           ? Icons.chevron_right
                           : Icons.chevron_left,
-                      tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                      onPressed: onBack ??
+                      tooltip: MaterialLocalizations.of(
+                        context,
+                      ).backButtonTooltip,
+                      onPressed:
+                          onBack ??
                           () {
                             if (context.canPop()) {
                               context.pop();
@@ -326,7 +331,9 @@ class FilterPill extends StatelessWidget {
     return Material(
       color: selected ? AppColors.primary : AppColors.card,
       shape: StadiumBorder(
-        side: BorderSide(color: selected ? AppColors.primary : AppColors.border),
+        side: BorderSide(
+          color: selected ? AppColors.primary : AppColors.border,
+        ),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -342,7 +349,7 @@ class FilterPill extends StatelessWidget {
                 Icon(
                   icon,
                   size: 15,
-                  color: selected ? Colors.white : AppColors.muted,
+                  color: selected ? AppColors.tokens.onAmber : AppColors.muted,
                 ),
                 const SizedBox(width: 4),
               ],
@@ -351,7 +358,9 @@ class FilterPill extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
-                  color: selected ? Colors.white : AppColors.inkSoft,
+                  color: selected
+                      ? AppColors.tokens.onAmber
+                      : AppColors.inkSoft,
                 ),
               ),
             ],

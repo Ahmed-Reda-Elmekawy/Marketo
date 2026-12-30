@@ -76,36 +76,36 @@ class ProductCard extends StatelessWidget {
                         top: 8,
                         left: 8,
                         child: BlocBuilder<FavouritesCubit, List<String>>(
-                          builder: (
-                            BuildContext context,
-                            List<String> favourites,
-                          ) {
-                            final bool saved = favourites.contains(product.id);
-                            return Material(
-                              color: AppColors.card,
-                              shape: const CircleBorder(),
-                              elevation: 0,
-                              child: InkWell(
-                                customBorder: const CircleBorder(),
-                                onTap: () => context
-                                    .read<FavouritesCubit>()
-                                    .toggle(product.id),
-                                child: SizedBox(
-                                  width: 30,
-                                  height: 30,
-                                  child: Icon(
-                                    saved
-                                        ? Icons.favorite
-                                        : Icons.favorite_border,
-                                    size: 17,
-                                    color: saved
-                                        ? AppColors.accent
-                                        : AppColors.ink,
+                          builder:
+                              (BuildContext context, List<String> favourites) {
+                                final bool saved = favourites.contains(
+                                  product.id,
+                                );
+                                return Material(
+                                  color: AppColors.card,
+                                  shape: const CircleBorder(),
+                                  elevation: 0,
+                                  child: InkWell(
+                                    customBorder: const CircleBorder(),
+                                    onTap: () => context
+                                        .read<FavouritesCubit>()
+                                        .toggle(product.id),
+                                    child: SizedBox(
+                                      width: 30,
+                                      height: 30,
+                                      child: Icon(
+                                        saved
+                                            ? Icons.favorite
+                                            : Icons.favorite_border,
+                                        size: 17,
+                                        color: saved
+                                            ? AppColors.accent
+                                            : AppColors.ink,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ),
-                            );
-                          },
+                                );
+                              },
                         ),
                       ),
                     ],
@@ -196,10 +196,10 @@ class _CartControl extends StatelessWidget {
     return BlocBuilder<CartCubit, CartState>(
       buildWhen: (CartState previous, CartState current) {
         int qty(CartState state) => state.items.fold<int>(
-              0,
-              (int sum, item) =>
-                  sum + (item.product.id == product.id ? item.quantity : 0),
-            );
+          0,
+          (int sum, item) =>
+              sum + (item.product.id == product.id ? item.quantity : 0),
+        );
         return qty(previous) != qty(current);
       },
       builder: (BuildContext context, CartState cart) {
@@ -220,10 +220,10 @@ class _CartControl extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    const Icon(
+                    Icon(
                       Icons.shopping_cart_rounded,
                       size: 16,
-                      color: Colors.white,
+                      color: AppColors.tokens.onAmber,
                     ),
                     const SizedBox(width: 4),
                     Flexible(
@@ -231,10 +231,10 @@ class _CartControl extends StatelessWidget {
                         AppLocalizations.of(context).t('home.addToCart'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12.5,
                           fontWeight: FontWeight.w700,
-                          color: Colors.white,
+                          color: AppColors.tokens.onAmber,
                         ),
                       ),
                     ),

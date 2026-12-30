@@ -400,7 +400,7 @@ class _ModeOption extends StatelessWidget {
               Icon(
                 icon,
                 size: 18,
-                color: selected ? Colors.white : AppColors.muted,
+                color: selected ? AppColors.tokens.onAmber : AppColors.muted,
               ),
               const SizedBox(height: 4),
               Text(
@@ -408,7 +408,7 @@ class _ModeOption extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
-                  color: selected ? Colors.white : AppColors.muted,
+                  color: selected ? AppColors.tokens.onAmber : AppColors.muted,
                 ),
               ),
             ],

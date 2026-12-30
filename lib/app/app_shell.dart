@@ -78,10 +78,9 @@ class AppShell extends StatelessWidget {
                       active: i == _index,
                       badgeCount: i == 2
                           ? context.select<CartCubit, int>(
-                              (CartCubit cubit) =>
-                                  cubit.state.isEmpty
-                                      ? 0
-                                      : cubit.state.itemCount,
+                              (CartCubit cubit) => cubit.state.isEmpty
+                                  ? 0
+                                  : cubit.state.itemCount,
                             )
                           : 0,
                       onTap: () => context.go(_paths[i]),
@@ -131,15 +130,15 @@ class _TabButton extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColors.accent,
                 borderRadius: BorderRadius.circular(9),
-                border: Border.all(color: Colors.white, width: 1.5),
+                border: Border.all(color: AppColors.card, width: 1.5),
               ),
               child: Text(
                 '$badgeCount',
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.w800,
-                  color: Colors.white,
+                  color: AppColors.tokens.onAmber,
                   height: 1,
                 ),
               ),

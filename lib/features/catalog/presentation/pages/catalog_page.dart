@@ -289,7 +289,10 @@ class _WeeklyBanner extends StatelessWidget {
         gradient: LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
-          colors: <Color>[AppColors.primary, AppColors.emerald],
+          colors: <Color>[
+            AppColors.tokens.primaryNavy,
+            const Color(0xFF1B2742),
+          ],
         ),
       ),
       child: Stack(
@@ -364,8 +367,8 @@ class _WeeklyBanner extends StatelessWidget {
                     ),
                     child: Text(
                       l10n.t('home.07'),
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: AppColors.tokens.onAmber,
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
                       ),

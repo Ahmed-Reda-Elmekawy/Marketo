@@ -81,7 +81,7 @@ class DiscountBadge extends StatelessWidget {
           '10%',
           textDirection: TextDirection.ltr,
           style: TextStyle(
-            color: Colors.white,
+            color: AppColors.tokens.onAmber,
             fontWeight: FontWeight.w800,
             fontSize: compact ? 10 : 11,
             height: 1.1,
@@ -146,5 +146,7 @@ class PriceTag extends StatelessWidget {
 }
 
 /// Legacy helper kept for callers that need a plain formatted string.
-String priceLabel(BuildContext context, num value) =>
-    formatPrice(value.toDouble(), currency: AppLocalizations.of(context).currencyWord);
+String priceLabel(BuildContext context, num value) => formatPrice(
+  value.toDouble(),
+  currency: AppLocalizations.of(context).currencyWord,
+);
