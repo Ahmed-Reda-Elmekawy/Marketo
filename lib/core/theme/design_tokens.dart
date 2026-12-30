@@ -191,6 +191,7 @@ abstract final class RadiusTokens {
   static const double r8 = 8;
   static const double r12 = 12;
   static const double r16 = 16;
+  static const double r20 = 20;
   static const double r24 = 24;
 
   /// Fully rounded (chips, pills, badges).
@@ -283,6 +284,15 @@ abstract final class OnboardingAssets {
     detailsAstronautProjector,
     basketStarCurtain,
   ];
+}
+
+/// Artwork for the approved verify-email screen (section 2030:1280).
+///
+/// The delivery-parcel photo from the approved frame, exported as-is
+/// and bundled so the screen renders instantly offline. It is never
+/// mirrored in RTL and carries no text, price or offer.
+abstract final class VerifyEmailAssets {
+  static const String parcel = 'assets/auth/verify_email_parcel.webp';
 }
 
 /// Motion tokens. The app is calm by default: short, single, ease-out
