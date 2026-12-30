@@ -5,7 +5,7 @@ import '../theme/app_spacing.dart';
 
 /// The single primary action: 56 pt high, radius 12 pt.
 ///
-/// [accent] uses the brand accent; the default is the ink fill.
+/// Amber fill with dark text in both themes, per the design tokens.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     required this.label,
@@ -28,12 +28,14 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool enabled = onPressed != null && !loading;
     final Widget child = loading
-        ? const SizedBox(
+        ? SizedBox(
             width: 22,
             height: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2.2,
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              valueColor: AlwaysStoppedAnimation<Color>(
+                AppColors.tokens.onAmber,
+              ),
             ),
           )
         : Row(
@@ -61,11 +63,11 @@ class PrimaryButton extends StatelessWidget {
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
           backgroundColor: accent ? AppColors.accentPressed : AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.tokens.onAmber,
           disabledBackgroundColor: accent
               ? AppColors.accent.withValues(alpha: 0.45)
               : AppColors.border,
-          disabledForegroundColor: Colors.white,
+          disabledForegroundColor: AppColors.tokens.onAmber,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSpacing.radius),
@@ -159,7 +161,7 @@ class AccentLink extends StatelessWidget {
         child: Text(
           label,
           style: TextStyle(
-            color: AppColors.accent,
+            color: AppColors.accentInk,
             fontWeight: FontWeight.w700,
             fontSize: 12.5,
           ),

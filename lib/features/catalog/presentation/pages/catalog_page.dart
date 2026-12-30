@@ -1,9 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/design_tokens.dart';
 import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_header.dart';
@@ -73,7 +75,8 @@ class CatalogPage extends StatelessWidget {
                           context.read<CatalogCubit>().selectCategory(null),
                     ),
                     const SizedBox(width: 8),
-                    for (final Category category in state.categories) ...<Widget>[
+                    for (final Category category
+                        in state.categories) ...<Widget>[
                       FilterPill(
                         icon: CategoryStyle.iconFor(category),
                         label: category.name(language),
@@ -115,21 +118,17 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.xl,
-        6,
-        AppSpacing.xl,
-        0,
-      ),
+      padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 6, AppSpacing.xl, 0),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: Image.asset(
-              'assets/branding/marketo_logo.png',
-              width: 46,
-              height: 46,
+          SizedBox(
+            width: 52,
+            height: 52,
+            child: SvgPicture.asset(
+              BrandAssets.logoFor(
+                AppColors.isDark ? Brightness.dark : Brightness.light,
+              ),
             ),
           ),
           const SizedBox(width: 12),
@@ -246,11 +245,7 @@ class _SearchBar extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(start: 14, end: 6),
                 child: Row(
                   children: <Widget>[
-                    Icon(
-                      Icons.search,
-                      size: 20,
-                      color: AppColors.muted,
-                    ),
+                    Icon(Icons.search, size: 20, color: AppColors.muted),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -272,11 +267,7 @@ class _SearchBar extends StatelessWidget {
           IconButton(
             tooltip: l10n.t('filters.title'),
             onPressed: () => context.push(AppRoutes.filters),
-            icon: Icon(
-              Icons.tune_rounded,
-              size: 20,
-              color: AppColors.inkSoft,
-            ),
+            icon: Icon(Icons.tune_rounded, size: 20, color: AppColors.inkSoft),
           ),
         ],
       ),
@@ -354,7 +345,9 @@ class _WeeklyBanner extends StatelessWidget {
                   onTap: () {
                     final CatalogCubit catalog = context.read<CatalogCubit>();
                     for (final Category category in catalog.state.categories) {
-                      if (category.nameEn.toLowerCase().contains('electronics') ||
+                      if (category.nameEn.toLowerCase().contains(
+                            'electronics',
+                          ) ||
                           category.nameAr.contains('إلكترون')) {
                         catalog.selectCategory(category.id);
                         break;
@@ -416,20 +409,24 @@ class _Grid extends StatelessWidget {
 
     final List<Product> products = state.visibleProducts;
     if (products.isEmpty) {
-      final bool searching = state.query.trim().isNotEmpty ||
+      final bool searching =
+          state.query.trim().isNotEmpty ||
           state.minPrice != null ||
           state.maxPrice != null;
       return EmptyState(
         icon: searching ? Icons.search_off_rounded : Icons.inventory_2_outlined,
         title: searching
-            ? l10n.t('search.noResults', args: <String, String>{
-                'q': state.query.trim(),
-              })
+            ? l10n.t(
+                'search.noResults',
+                args: <String, String>{'q': state.query.trim()},
+              )
             : l10n.t('common.errorTitle'),
         message: searching
             ? l10n.t('search.noResultsBody')
             : l10n.t('common.errorBody'),
-        actionLabel: searching ? l10n.t('search.clear') : l10n.t('common.retry'),
+        actionLabel: searching
+            ? l10n.t('search.clear')
+            : l10n.t('common.retry'),
         onAction: () {
           final CatalogCubit cubit = context.read<CatalogCubit>();
           cubit.clearQuery();
@@ -465,7 +462,6 @@ class _Grid extends StatelessWidget {
     );
   }
 }
-
 
 /// Trust strip under the banner (Figma home): cash on delivery, clear
 /// returns, fast support.

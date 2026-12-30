@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'design_tokens.dart';
 import 'app_spacing.dart';
 
-/// Light (warm cream) and dark (deep green) themes from Figma tokens:
-/// Cairo for Arabic, Inter for English. Dark Arabic is the base mode.
+/// Daylight (warm ivory) and Night (deep navy) themes built from
+/// [DesignTokens]: Cairo for Arabic, Inter for English. Arabic Night
+/// is the base mode; amber is the action color in both themes.
 abstract final class AppTheme {
-  static const String _cairo = 'Cairo';
-  static const String _inter = 'Inter';
+  static const String _cairo = TypographyTokens.arabicFamily;
+  static const String _inter = TypographyTokens.englishFamily;
 
   static String fontFamilyFor(Locale locale) =>
       locale.languageCode == 'ar' ? _cairo : _inter;
@@ -42,9 +44,9 @@ abstract final class AppTheme {
           brightness: brightness,
         ).copyWith(
           primary: AppColors.primary,
-          onPrimary: Colors.white,
+          onPrimary: AppColors.tokens.onAmber,
           secondary: AppColors.accent,
-          onSecondary: Colors.white,
+          onSecondary: AppColors.tokens.onAmber,
           surface: AppColors.background,
           onSurface: AppColors.ink,
           error: AppColors.error,
@@ -131,7 +133,7 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: AppColors.primary,
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.tokens.onAmber,
           disabledBackgroundColor: AppColors.border,
           disabledForegroundColor: Colors.white,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
@@ -143,7 +145,7 @@ abstract final class AppTheme {
             locale,
             size: 14.5,
             weight: FontWeight.w700,
-            color: Colors.white,
+            color: AppColors.tokens.onAmber,
           ),
         ),
       ),
@@ -200,7 +202,7 @@ abstract final class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
-          borderSide: BorderSide(color: AppColors.emerald, width: 1.5),
+          borderSide: BorderSide(color: AppColors.tokens.focus, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
@@ -229,7 +231,7 @@ abstract final class AppTheme {
           locale,
           size: 12.5,
           weight: FontWeight.w600,
-          color: Colors.white,
+          color: AppColors.ink,
         ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radius),
