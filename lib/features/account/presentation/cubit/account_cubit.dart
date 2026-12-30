@@ -10,6 +10,11 @@ import '../../domain/entities/order_record.dart';
 import '../../domain/entities/user_profile.dart';
 import 'account_state.dart';
 
+/// Outcome of checking a verification code, so the OTP screens can
+/// show the approved wrong/expired, remaining-attempts and locked
+/// feedback instead of a plain yes/no.
+enum VerificationCodeResult { success, wrong, expired, locked, none }
+
 /// Local account, addresses, orders and notification preferences.
 ///
 /// There is no auth or account service in this repository, so accounts are
@@ -17,7 +22,15 @@ import 'account_state.dart';
 /// codes are generated on-device and shown on the code screen, and orders are
 /// kept as local snapshots. Signing in never sends or asks for a code.
 class AccountCubit extends Cubit<AccountState> {
-  AccountCubit() : super(_load());
+  AccountCubit({DateTime Function()? clock})
+    : _clock = clock ?? DateTime.now,
+      super(_load());
+
+  /// Time source for verification-code expiry and locks; injectable
+  /// so tests can advance time without waiting.
+  final DateTime Function() _clock;
+
+  DateTime now() => _clock();
 
   static AccountState _load() {
     final LocalStore store = LocalStore.instance;
@@ -76,12 +89,7 @@ class AccountCubit extends Cubit<AccountState> {
     );
     await LocalStore.instance.setJson(StoreKeys.profile, profile.toJson());
     await LocalStore.instance.setBool(StoreKeys.signedIn, true);
-    emit(
-      state.copyWith(
-        account: profile,
-        signedIn: true,
-      ),
-    );
+    emit(state.copyWith(account: profile, signedIn: true));
   }
 
   Future<String?> signIn(String identifier, String password) async {
@@ -137,18 +145,40 @@ class AccountCubit extends Cubit<AccountState> {
     emit(state.copyWith(account: updated));
   }
 
+  /// Whether [password] is the account's current password, so the
+  /// new-password screen can reject reusing it.
+  bool isCurrentPassword(String password) {
+    final UserProfile? account = state.account;
+    return account != null && hashPassword(password) == account.passwordHash;
+  }
+
   Future<void> setPassword(String password) async {
     final UserProfile? account = state.account;
     if (account == null) {
       return;
     }
-    final UserProfile updated =
-        account.copyWith(passwordHash: hashPassword(password));
+    final UserProfile updated = account.copyWith(
+      passwordHash: hashPassword(password),
+    );
     await LocalStore.instance.setJson(StoreKeys.profile, updated.toJson());
-    emit(state.copyWith(account: updated));
+    // A password reset signs the account out, as the approved
+    // new-password note promises; signing in again is required.
+    await LocalStore.instance.setBool(StoreKeys.signedIn, false);
+    emit(state.copyWith(account: updated, signedIn: false));
   }
 
-  /// Issues a local 6-digit verification code for [target].
+  /// How long an issued code stays valid.
+  static const Duration verificationCodeLifetime = Duration(minutes: 10);
+
+  /// Failed attempts allowed before a code locks.
+  static const int verificationCodeMaxAttempts = 5;
+
+  /// How long a code stays locked after too many failures.
+  static const Duration verificationCodeLockDuration = Duration(minutes: 15);
+
+  /// Issues a local 6-digit verification code for [target]. Issuing a
+  /// new code invalidates the previous one and resets its attempt
+  /// counter, lock and 10-minute expiry.
   String issueVerificationCode(String target) {
     final int value = Random.secure().nextInt(900000) + 100000;
     final String code = '$value';
@@ -156,6 +186,9 @@ class AccountCubit extends Cubit<AccountState> {
       state.copyWith(
         pendingTarget: target,
         pendingCode: code,
+        pendingCodeIssuedAt: _clock(),
+        pendingAttempts: 0,
+        clearPendingLock: true,
       ),
     );
     return code;
@@ -169,27 +202,61 @@ class AccountCubit extends Cubit<AccountState> {
     return issueVerificationCode(target);
   }
 
-  bool verifyCode(String input, {bool clearOnSuccess = true}) {
+  /// Checks [input] against the pending code with the approved OTP
+  /// counters: a code expires 10 minutes after it was issued, each
+  /// wrong try consumes one of 5 attempts, and the fifth failure
+  /// locks the code for 15 minutes. An expired or locked code never
+  /// consumes an attempt.
+  VerificationCodeResult verifyCodeDetailed(
+    String input, {
+    bool clearOnSuccess = true,
+  }) {
     final String? code = state.pendingCode;
-    final bool ok = code != null && input.trim() == code;
-    if (ok && clearOnSuccess) {
-      emit(state.copyWith(clearPending: true));
+    if (code == null) {
+      return VerificationCodeResult.none;
     }
-    return ok;
+    final DateTime now = _clock();
+    final DateTime? lockedUntil = state.pendingLockedUntil;
+    if (lockedUntil != null && now.isBefore(lockedUntil)) {
+      return VerificationCodeResult.locked;
+    }
+    final DateTime? issuedAt = state.pendingCodeIssuedAt;
+    if (issuedAt != null &&
+        now.isAfter(issuedAt.add(verificationCodeLifetime))) {
+      return VerificationCodeResult.expired;
+    }
+    if (input.trim() == code) {
+      if (clearOnSuccess) {
+        emit(state.copyWith(clearPending: true));
+      }
+      return VerificationCodeResult.success;
+    }
+    final int attempts = state.pendingAttempts + 1;
+    final bool locks = attempts >= verificationCodeMaxAttempts;
+    emit(
+      state.copyWith(
+        pendingAttempts: attempts,
+        pendingLockedUntil: locks
+            ? now.add(verificationCodeLockDuration)
+            : null,
+        clearPendingLock: !locks,
+      ),
+    );
+    return locks ? VerificationCodeResult.locked : VerificationCodeResult.wrong;
   }
+
+  bool verifyCode(String input, {bool clearOnSuccess = true}) =>
+      verifyCodeDetailed(input, clearOnSuccess: clearOnSuccess) ==
+      VerificationCodeResult.success;
 
   // Addresses ---------------------------------------------------------------
 
   Future<void> addAddress(Address address) async {
     final List<Address> next = List<Address>.of(state.addresses);
     final bool makeDefault = next.isEmpty || address.isDefault;
-    final Address prepared = address.copyWith(
-      isDefault: makeDefault,
-    );
+    final Address prepared = address.copyWith(isDefault: makeDefault);
     final List<Address> normalized = makeDefault
-        ? next
-            .map((Address item) => item.copyWith(isDefault: false))
-            .toList()
+        ? next.map((Address item) => item.copyWith(isDefault: false)).toList()
         : next;
     normalized.add(prepared);
     await _persistAddresses(normalized);
@@ -206,8 +273,9 @@ class AccountCubit extends Cubit<AccountState> {
       return item;
     }).toList();
     if (address.isDefault) {
-      final int index =
-          next.indexWhere((Address item) => item.id == address.id);
+      final int index = next.indexWhere(
+        (Address item) => item.id == address.id,
+      );
       if (index >= 0) {
         next[index] = address.copyWith(isDefault: true);
       }
@@ -216,8 +284,9 @@ class AccountCubit extends Cubit<AccountState> {
   }
 
   Future<void> deleteAddress(String id) async {
-    final List<Address> next =
-        state.addresses.where((Address item) => item.id != id).toList();
+    final List<Address> next = state.addresses
+        .where((Address item) => item.id != id)
+        .toList();
     if (next.isNotEmpty && !next.any((Address item) => item.isDefault)) {
       next[0] = next[0].copyWith(isDefault: true);
     }
@@ -249,10 +318,7 @@ class AccountCubit extends Cubit<AccountState> {
   // Orders ------------------------------------------------------------------
 
   Future<void> saveOrder(OrderRecord order) async {
-    final List<OrderRecord> next = <OrderRecord>[
-      order,
-      ...state.orders,
-    ];
+    final List<OrderRecord> next = <OrderRecord>[order, ...state.orders];
     await LocalStore.instance.setJson(
       StoreKeys.orders,
       next.map((OrderRecord item) => item.toJson()).toList(),

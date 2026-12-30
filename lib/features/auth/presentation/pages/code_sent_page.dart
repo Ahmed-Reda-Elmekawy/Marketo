@@ -116,8 +116,10 @@ class CodeSentPage extends StatelessWidget {
                         constraints: const BoxConstraints(maxWidth: 260),
                         child: PrimaryButton(
                           label: l10n.t('code-sent.04'),
-                          onPressed: () =>
-                              context.pushReplacement(AppRoutes.confirmPassword),
+                          onPressed: () => context.pushReplacement(
+                            AppRoutes.resetOtp,
+                            extra: target,
+                          ),
                         ),
                       ),
                       const SizedBox(height: 12),

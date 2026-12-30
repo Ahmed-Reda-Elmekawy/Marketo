@@ -4,11 +4,13 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/design_tokens.dart';
 
 /// Shared chrome for the approved wordmark-only auth screens
-/// (login, sign up, verify email): the 48 x 48 back button with its
-/// vector chevron centered inside, the brush MARKETO wordmark, and
-/// the 60 dp amber primary / surface secondary buttons. Geometry and
-/// colors come from the central tokens, so every auth screen stays
-/// in step when the design system changes.
+/// (login, sign up, verify email, email OTP, forgot password, reset
+/// OTP, new password): the 48 x 48 back button with its vector
+/// chevron centered inside, the brush MARKETO wordmark, the amber
+/// primary / surface secondary buttons, the centered title/subtitle
+/// screen layout and the amber underlined link. Geometry and colors
+/// come from the central tokens, so every auth screen stays in step
+/// when the design system changes.
 
 /// 48 x 48 back button at the start edge: surface fill, subtle
 /// outline, radius 16, and the directional chevron centered inside
@@ -87,15 +89,22 @@ class AuthWordmark extends StatelessWidget {
   }
 }
 
-/// 60 dp amber primary button, radius 16, dark `onAmber` label at
-/// 18 bold. Disabled is amber at 45%; while [loading] a spinner
-/// sits beside the label and taps are ignored.
+/// Amber primary button, radius 16, dark `onAmber` label at 18
+/// bold; 60 dp tall by default, 56 dp on the email screens.
+/// Disabled is amber at 45%, or — with [surfaceDisabled], as the
+/// approved email screens board it — a surface fill with a subtle
+/// outline and muted label. While [loading] a spinner sits beside
+/// the label and taps are ignored; [success] turns the button
+/// green with a check beside the done label.
 class AuthPrimaryButton extends StatelessWidget {
   const AuthPrimaryButton({
     required this.label,
     required this.family,
     required this.onPressed,
     this.loading = false,
+    this.success = false,
+    this.height = 60,
+    this.surfaceDisabled = false,
     super.key,
   });
 
@@ -103,22 +112,35 @@ class AuthPrimaryButton extends StatelessWidget {
   final String family;
   final VoidCallback? onPressed;
   final bool loading;
+  final bool success;
+  final double height;
+  final bool surfaceDisabled;
+
+  bool get _surfaceDisabled =>
+      surfaceDisabled && onPressed == null && !loading && !success;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 60,
+      height: height,
       child: FilledButton(
-        onPressed: loading ? null : onPressed,
+        onPressed: loading || success ? null : onPressed,
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith<Color>((
             Set<WidgetState> states,
           ) {
+            if (success) {
+              return AppColors.success;
+            }
             if (states.contains(WidgetState.disabled)) {
               // The loading state keeps the full amber; only a truly
-              // disabled button fades to 45%.
-              return loading
-                  ? AppColors.tokens.actionAmber
+              // disabled button fades to 45% (or to the surface
+              // style the email screens approve).
+              if (loading) {
+                return AppColors.tokens.actionAmber;
+              }
+              return surfaceDisabled
+                  ? AppColors.card
                   : AppColors.tokens.actionAmber.withValues(alpha: 0.45);
             }
             return states.contains(WidgetState.pressed)
@@ -126,7 +148,16 @@ class AuthPrimaryButton extends StatelessWidget {
                 : AppColors.tokens.actionAmber;
           }),
           foregroundColor: WidgetStateProperty.all<Color>(
-            AppColors.tokens.onAmber,
+            success
+                ? AppColors.tokens.onNavy
+                : _surfaceDisabled
+                ? AppColors.muted
+                : AppColors.tokens.onAmber,
+          ),
+          side: WidgetStateProperty.all<BorderSide>(
+            _surfaceDisabled
+                ? BorderSide(color: AppColors.subtle, width: 1.5)
+                : BorderSide.none,
           ),
           padding: WidgetStateProperty.all<EdgeInsetsGeometry>(
             const EdgeInsets.symmetric(horizontal: SpacingTokens.s24),
@@ -161,6 +192,14 @@ class AuthPrimaryButton extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: SpacingTokens.s12),
+            ],
+            if (success) ...<Widget>[
+              Icon(
+                Icons.check_rounded,
+                size: 22,
+                color: AppColors.tokens.onNavy,
+              ),
+              const SizedBox(width: SpacingTokens.s8),
             ],
             Flexible(
               child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -221,6 +260,155 @@ class AuthSecondaryButton extends StatelessWidget {
           opacity: enabled ? 1 : 0.6,
           child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
         ),
+      ),
+    );
+  }
+}
+
+/// The approved email-screen layout (06–09): 24 dp side padding, the
+/// 48 x 48 back button at the start edge, the 168 x 68 wordmark,
+/// then the centered 26 bold title and 15 muted subtitle, matching
+/// the 412 x 915 frame (back at y=52, wordmark at y=110, title at
+/// y=190 with the frame's status-bar inset). Content scrolls on
+/// shorter viewports and with large fonts; real system insets apply
+/// through [SafeArea].
+class AuthScreenLayout extends StatelessWidget {
+  const AuthScreenLayout({
+    required this.title,
+    required this.subtitle,
+    required this.family,
+    required this.backTooltip,
+    required this.onBack,
+    required this.children,
+    super.key,
+  });
+
+  final String title;
+  final String subtitle;
+  final String family;
+  final String backTooltip;
+  final VoidCallback? onBack;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: SpacingTokens.s24),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                const SizedBox(height: 20),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: AuthBackButton(
+                    tooltip: backTooltip,
+                    onPressed: onBack,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                const AuthWordmark(),
+                const SizedBox(height: SpacingTokens.s12),
+                Text(
+                  title,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: family,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    height: 35 / 26,
+                    color: AppColors.ink,
+                  ),
+                ),
+                const SizedBox(height: SpacingTokens.s4),
+                Text(
+                  subtitle,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: family,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w400,
+                    height: 22 / 15,
+                    color: AppColors.muted,
+                  ),
+                ),
+                ...children,
+                const SizedBox(height: SpacingTokens.s24),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Centered amber link line: an optional muted prompt, then the
+/// link itself in bold underlined amber (`accentInk`, so daylight
+/// stays readable; pressed reads brand-gold through the ink splash),
+/// with a full 48 dp touch target around the text.
+class AuthLinkLine extends StatelessWidget {
+  const AuthLinkLine({
+    required this.linkLabel,
+    required this.family,
+    required this.onTap,
+    this.prompt,
+    super.key,
+  });
+
+  final String? prompt;
+  final String linkLabel;
+  final String family;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final TextStyle promptStyle = TextStyle(
+      fontFamily: family,
+      fontSize: 15,
+      fontWeight: FontWeight.w400,
+      height: 22 / 15,
+      color: AppColors.muted,
+    );
+    return Center(
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: <Widget>[
+          if (prompt != null && prompt!.isNotEmpty) ...<Widget>[
+            Text(prompt!, style: promptStyle),
+            const SizedBox(width: 6),
+          ],
+          Semantics(
+            link: true,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(RadiusTokens.r8),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 4,
+                  vertical: 13,
+                ),
+                child: Text(
+                  linkLabel,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: family,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    height: 22 / 15,
+                    color: AppColors.accentInk,
+                    decoration: TextDecoration.underline,
+                    decorationColor: AppColors.accentInk,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

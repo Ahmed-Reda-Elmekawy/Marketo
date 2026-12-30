@@ -13,6 +13,9 @@ class AccountState {
     this.notifyOffers = true,
     this.pendingTarget,
     this.pendingCode,
+    this.pendingCodeIssuedAt,
+    this.pendingAttempts = 0,
+    this.pendingLockedUntil,
   });
 
   /// The locally stored account credentials/profile, if one exists.
@@ -29,6 +32,19 @@ class AccountState {
   /// Verification target and the 6-digit code issued on this device.
   final String? pendingTarget;
   final String? pendingCode;
+
+  /// When the pending code was issued; codes expire after 10 minutes.
+  final DateTime? pendingCodeIssuedAt;
+
+  /// Failed verification attempts against the pending code. The code
+  /// locks for 15 minutes after the fifth failure.
+  final int pendingAttempts;
+
+  /// Until when the pending code is locked, after too many failures.
+  final DateTime? pendingLockedUntil;
+
+  /// Attempts still allowed before the pending code locks.
+  int get pendingAttemptsLeft => pendingAttempts >= 5 ? 0 : 5 - pendingAttempts;
 
   UserProfile? get profile => signedIn ? account : null;
 
@@ -67,6 +83,10 @@ class AccountState {
     String? pendingTarget,
     bool clearPending = false,
     String? pendingCode,
+    DateTime? pendingCodeIssuedAt,
+    int? pendingAttempts,
+    DateTime? pendingLockedUntil,
+    bool clearPendingLock = false,
   }) {
     return AccountState(
       account: clearAccount ? null : (account ?? this.account),
@@ -78,8 +98,19 @@ class AccountState {
           : (selectedAddressId ?? this.selectedAddressId),
       notifyOrders: notifyOrders ?? this.notifyOrders,
       notifyOffers: notifyOffers ?? this.notifyOffers,
-      pendingTarget: clearPending ? null : (pendingTarget ?? this.pendingTarget),
+      pendingTarget: clearPending
+          ? null
+          : (pendingTarget ?? this.pendingTarget),
       pendingCode: clearPending ? null : (pendingCode ?? this.pendingCode),
+      pendingCodeIssuedAt: clearPending
+          ? null
+          : (pendingCodeIssuedAt ?? this.pendingCodeIssuedAt),
+      pendingAttempts: clearPending
+          ? 0
+          : (pendingAttempts ?? this.pendingAttempts),
+      pendingLockedUntil: clearPending || clearPendingLock
+          ? null
+          : (pendingLockedUntil ?? this.pendingLockedUntil),
     );
   }
 }

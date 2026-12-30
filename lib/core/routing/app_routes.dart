@@ -15,6 +15,7 @@ abstract final class AppRoutes {
   static const String verifyEmail = '/verify-email';
   static const String verifyPhone = '/verify-phone';
   static const String forgotPassword = '/forgot-password';
+  static const String resetOtp = '/reset-otp';
   static const String codeSent = '/code-sent';
   static const String confirmPassword = '/confirm-password';
   static const String newPassword = '/new-password';

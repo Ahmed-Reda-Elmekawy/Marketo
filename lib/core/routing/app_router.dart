@@ -19,6 +19,7 @@ import '../../features/auth/presentation/pages/create_account_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/new_password_page.dart';
 import '../../features/auth/presentation/pages/password_changed_page.dart';
+import '../../features/auth/presentation/pages/reset_otp_page.dart';
 import '../../features/auth/presentation/pages/sign_in_page.dart';
 import '../../features/auth/presentation/pages/verification_code_page.dart';
 import '../../features/auth/presentation/pages/verify_email_page.dart';
@@ -131,6 +132,14 @@ abstract final class AppRouter {
         path: AppRoutes.forgotPassword,
         builder: (BuildContext context, GoRouterState state) =>
             const ForgotPasswordPage(),
+      ),
+      GoRoute(
+        path: AppRoutes.resetOtp,
+        builder: (BuildContext context, GoRouterState state) => ResetOtpPage(
+          target: state.extra is String
+              ? state.extra! as String
+              : (state.uri.queryParameters['target'] ?? ''),
+        ),
       ),
       GoRoute(
         path: AppRoutes.codeSent,
