@@ -1,5 +1,4 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -122,14 +121,13 @@ class _Header extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
-          SizedBox(
-            width: 52,
-            height: 52,
-            child: SvgPicture.asset(
-              BrandAssets.logoFor(
-                AppColors.isDark ? Brightness.dark : Brightness.light,
-              ),
+          Image.asset(BrandAssets.phoneMark, height: 44),
+          const SizedBox(width: 8),
+          Image.asset(
+            BrandAssets.wordmarkFor(
+              AppColors.isDark ? Brightness.dark : Brightness.light,
             ),
+            width: 92,
           ),
           const SizedBox(width: 12),
           Expanded(

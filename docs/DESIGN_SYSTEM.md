@@ -13,7 +13,7 @@ set and text direction change.
 | Active palette read by widgets | `lib/core/theme/app_colors.dart` |
 | Spacing / sizing names used by screens | `lib/core/theme/app_spacing.dart` |
 | Material themes (Daylight / Night) | `lib/core/theme/app_theme.dart` |
-| Logo artwork | `assets/branding/marketo_logo_night.svg`, `assets/branding/marketo_logo_daylight.svg` |
+| Logo artwork | Designer-exported pieces in `assets/branding/` (`splash_*.svg`, `wordmark_*.png`, `phone_mark.png`) |
 
 Rule: screens and widgets never hard-code hex values or one-off sizes.
 They read semantic roles (`AppColors.card`, `AppColors.muted`,
@@ -69,7 +69,8 @@ Notes:
 
 - The phone body is always realistic; the cart is always golden.
 - The brush wordmark is white at night and navy in daylight
-  (`BrandAssets.logoFor(brightness)` picks the right file).
+  (`BrandAssets.wordmarkFor(brightness)` picks the right file).
+- Use the exported artwork as-is; never redraw or recolor the mark.
 - Brush lettering is for large placements (splash, headers). For app
   icons and very small sizes use the phone-and-cart mark alone.
 - Keep clear space around the lockup; never recolor, stretch or place
@@ -78,8 +79,14 @@ Notes:
 ## Splash behavior (Screen 01, approved)
 
 - Logo only: no welcome, teaser or footer text in any mode.
-- Two concentric circles frame the lockup; a 5 dp amber dot sits at the
-  top of the outer circle; a short amber accent rests near the bottom.
+- Exact approved geometry on the 412 x 915 frame: 272 x 334 lockup
+  centered in the inset-safe area (24 dp side padding, 16 dp top),
+  218 and 174 halo rings, phone 91.6 x 175.6, wordmark 234 x 94,
+  5 dp amber dot at the top of the outer ring, and a 24 x 2 amber
+  accent 64 dp above the gesture bar.
+- The launcher icon is the phone-and-cart mark alone on the night
+  navy `#0B1426` (adaptive and legacy); the Android 12+ system splash
+  shows that icon, so no earlier logo appears at first open.
 - Static by default. The amber dot may fade in once over 220 ms
   (ease-out) when the brand screen is shown; there is no minimum
   display time, and reduced-motion settings skip the fade.

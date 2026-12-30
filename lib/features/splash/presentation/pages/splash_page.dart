@@ -12,11 +12,12 @@ import '../../../../core/theme/design_tokens.dart';
 
 /// Splash (Screen 01, approved): logo only in all four modes.
 ///
-/// The realistic phone, golden cart and brush wordmark sit inside two
-/// concentric circles with a 5 dp amber dot at the top of the outer
-/// circle and a short amber accent near the bottom. There is no welcome,
-/// teaser or footer text. The wordmark is white at night and navy in
-/// daylight; layout and behavior are identical in Arabic and English.
+/// The lockup is assembled from the designer's exported pieces at the
+/// exact geometry of the approved 412 x 915 frame: a 272 x 334 lockup
+/// (218 and 174 halo rings, realistic phone with golden cart, 5 dp amber
+/// dot at the top of the outer ring, brush wordmark below) centered in
+/// the inset-safe area, with a 24 x 2 amber accent 64 dp above the
+/// gesture bar. No welcome, teaser or footer text in any mode.
 ///
 /// Behavior: static by default. The amber dot fades in once over 220 ms
 /// (skipped when reduced motion is on). Loading copy appears only if
@@ -72,6 +73,21 @@ class _SplashPageState extends State<SplashPage> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Decode the brush wordmark immediately so the lockup is complete
+    // on the first visible frame.
+    precacheImage(
+      AssetImage(
+        BrandAssets.wordmarkFor(
+          AppColors.isDark ? Brightness.dark : Brightness.light,
+        ),
+      ),
+      context,
+    );
+  }
+
+  @override
   void dispose() {
     _loadingTimer?.cancel();
     _navigationTimer?.cancel();
@@ -80,121 +96,129 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    final bool dark = AppColors.isDark;
+    final Brightness brightness = AppColors.isDark
+        ? Brightness.dark
+        : Brightness.light;
     final bool reducedMotion = MediaQuery.disableAnimationsOf(context);
     final bool arabic = Localizations.localeOf(context).languageCode == 'ar';
     final double width = MediaQuery.sizeOf(context).width;
-    final double logoWidth = math.min(240, width * 0.58);
-    final double outerCircle = logoWidth * 1.38;
-    final double innerCircle = logoWidth * 1.16;
+    // Approved lockup is 272 dp wide on the 412 dp reference frame; on
+    // narrower screens it scales down keeping the 24 dp side padding.
+    final double lockupWidth = math.min(272, width - 48);
+    final double s = lockupWidth / 272;
+
+    Widget piece(String asset, double x, double y, double w, double h) {
+      return Positioned(
+        left: x * s,
+        top: y * s,
+        width: w * s,
+        height: h * s,
+        child: SvgPicture.asset(asset, fit: BoxFit.fill),
+      );
+    }
+
+    final Widget lockup = SizedBox(
+      width: 272 * s,
+      height: 334 * s,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          piece(BrandAssets.splashHaloOuterFor(brightness), 27, 7, 218, 218),
+          piece(BrandAssets.splashHaloInnerFor(brightness), 49, 29, 174, 174),
+          piece(BrandAssets.splashPhoneHandset, 90.21, 28.19, 91.59, 175.63),
+          piece(BrandAssets.splashPhoneDisplay, 98.27, 52.47, 75.46, 121.94),
+          piece(BrandAssets.splashPhoneEarpiece, 123.65, 39.05, 24.7, 4.57),
+          piece(BrandAssets.splashPhoneCart, 111.43, 93.57, 47, 46.87),
+          piece(
+            BrandAssets.splashPhoneHomeButton,
+            129.69,
+            181.25,
+            12.62,
+            12.63,
+          ),
+          Positioned(
+            left: 133.5 * s,
+            top: 5 * s,
+            width: 5 * s,
+            height: 5 * s,
+            child: AnimatedOpacity(
+              opacity: reducedMotion || _dotVisible ? 1 : 0,
+              duration: reducedMotion
+                  ? Duration.zero
+                  : MotionTokens.splashDotFade,
+              curve: MotionTokens.easeOut,
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.tokens.actionAmber,
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 19 * s,
+            top: 240 * s,
+            width: 234 * s,
+            height: 94 * s,
+            child: Image.asset(
+              BrandAssets.wordmarkFor(brightness),
+              fit: BoxFit.contain,
+            ),
+          ),
+        ],
+      ),
+    );
 
     return PopScope(
       canPop: false,
       child: Scaffold(
         backgroundColor: AppColors.background,
         body: SafeArea(
-          child: Stack(
-            fit: StackFit.expand,
-            children: <Widget>[
-              Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Semantics(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            child: Column(
+              children: <Widget>[
+                const SizedBox(height: 16),
+                Expanded(
+                  child: Center(
+                    child: Semantics(
                       label: 'Marketo',
                       image: true,
-                      child: SizedBox(
-                        width: outerCircle,
-                        height: outerCircle,
-                        child: Stack(
-                          alignment: Alignment.center,
-                          clipBehavior: Clip.none,
-                          children: <Widget>[
-                            Container(
-                              width: outerCircle,
-                              height: outerCircle,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: AppColors.tokens.actionAmber
-                                      .withValues(alpha: dark ? 0.35 : 0.55),
-                                  width: 1.2,
-                                ),
-                              ),
-                            ),
-                            Container(
-                              width: innerCircle,
-                              height: innerCircle,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: AppColors.border,
-                                  width: 1,
-                                ),
-                              ),
-                            ),
-                            SvgPicture.asset(
-                              BrandAssets.logoFor(
-                                dark ? Brightness.dark : Brightness.light,
-                              ),
-                              width: logoWidth,
-                            ),
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: <Widget>[
+                          lockup,
+                          if (_showLoading)
                             Positioned(
-                              top: -2.5,
-                              child: AnimatedOpacity(
-                                opacity: reducedMotion || _dotVisible ? 1 : 0,
-                                duration: reducedMotion
-                                    ? Duration.zero
-                                    : MotionTokens.splashDotFade,
-                                curve: MotionTokens.easeOut,
-                                child: Container(
-                                  width: 5,
-                                  height: 5,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: AppColors.tokens.actionAmber,
-                                  ),
+                              left: 0,
+                              right: 0,
+                              top: 334 * s + 24,
+                              child: Text(
+                                arabic ? 'جارٍ التحميل…' : 'Loading…',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: AppColors.muted,
+                                  fontSize: TypographyTokens.captionSize,
+                                  fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
-                          ],
-                        ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: SpacingTokens.s24),
-                    // Reserved height: loading copy never shifts the lockup.
-                    SizedBox(
-                      height: 24,
-                      child: _showLoading
-                          ? Text(
-                              arabic ? 'جارٍ التحميل…' : 'Loading…',
-                              style: TextStyle(
-                                color: AppColors.muted,
-                                fontSize: TypographyTokens.captionSize,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            )
-                          : null,
-                    ),
-                  ],
-                ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                bottom: SpacingTokens.s48,
-                child: Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: AppColors.tokens.actionAmber,
-                      borderRadius: BorderRadius.circular(RadiusTokens.pill),
                     ),
                   ),
                 ),
-              ),
-            ],
+                Container(
+                  width: 24,
+                  height: 2,
+                  decoration: BoxDecoration(
+                    color: AppColors.tokens.actionAmber,
+                    borderRadius: BorderRadius.circular(1),
+                  ),
+                ),
+                const SizedBox(height: 64),
+              ],
+            ),
           ),
         ),
       ),

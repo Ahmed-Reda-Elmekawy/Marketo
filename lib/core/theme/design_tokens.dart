@@ -215,16 +215,50 @@ abstract final class TypographyTokens {
   static const double captionSize = 12;
 }
 
-/// Brand assets. The phone body is always realistic and the cart always
-/// golden; only the brush wordmark changes (white at night, navy in
-/// daylight) so it stays readable on both backgrounds.
+/// Brand assets, exported from the approved design file as-is.
+///
+/// The splash lockup is assembled from the designer's own pieces (halo
+/// rings, realistic phone, golden cart, brush wordmark) at the exact
+/// positions and sizes from the approved splash frame, so the app matches
+/// the design pixel for pixel. Only the rings and wordmark change between
+/// Night and Daylight; the phone and cart are identical in both.
 abstract final class BrandAssets {
-  static const String logoNight = 'assets/branding/marketo_logo_night.svg';
-  static const String logoDaylight =
-      'assets/branding/marketo_logo_daylight.svg';
+  static const String phoneMark = 'assets/branding/phone_mark.png';
+  static const String wordmarkNight = 'assets/branding/wordmark_night.png';
+  static const String wordmarkDaylight =
+      'assets/branding/wordmark_daylight.png';
 
-  static String logoFor(Brightness brightness) =>
-      brightness == Brightness.dark ? logoNight : logoDaylight;
+  static String wordmarkFor(Brightness brightness) =>
+      brightness == Brightness.dark ? wordmarkNight : wordmarkDaylight;
+
+  static const String splashHaloOuterNight =
+      'assets/branding/splash_halo_outer_night.svg';
+  static const String splashHaloInnerNight =
+      'assets/branding/splash_halo_inner_night.svg';
+  static const String splashHaloOuterDaylight =
+      'assets/branding/splash_halo_outer_daylight.svg';
+  static const String splashHaloInnerDaylight =
+      'assets/branding/splash_halo_inner_daylight.svg';
+
+  static String splashHaloOuterFor(Brightness brightness) =>
+      brightness == Brightness.dark
+      ? splashHaloOuterNight
+      : splashHaloOuterDaylight;
+
+  static String splashHaloInnerFor(Brightness brightness) =>
+      brightness == Brightness.dark
+      ? splashHaloInnerNight
+      : splashHaloInnerDaylight;
+
+  static const String splashPhoneHandset =
+      'assets/branding/splash_phone_handset.svg';
+  static const String splashPhoneDisplay =
+      'assets/branding/splash_phone_display.svg';
+  static const String splashPhoneEarpiece =
+      'assets/branding/splash_phone_earpiece.svg';
+  static const String splashPhoneCart = 'assets/branding/splash_phone_cart.svg';
+  static const String splashPhoneHomeButton =
+      'assets/branding/splash_phone_home_button.svg';
 }
 
 /// Motion tokens. The app is calm by default: short, single, ease-out

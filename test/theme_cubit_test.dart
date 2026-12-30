@@ -23,8 +23,11 @@ void main() {
     expect(SpacingTokens.s64, 64);
     expect(RadiusTokens.r24, 24);
     expect(RadiusTokens.pill, 999);
-    expect(BrandAssets.logoFor(Brightness.dark), BrandAssets.logoNight);
-    expect(BrandAssets.logoFor(Brightness.light), BrandAssets.logoDaylight);
+    expect(BrandAssets.wordmarkFor(Brightness.dark), BrandAssets.wordmarkNight);
+    expect(
+      BrandAssets.wordmarkFor(Brightness.light),
+      BrandAssets.wordmarkDaylight,
+    );
     expect(MotionTokens.splashDotFade.inMilliseconds, 220);
     expect(MotionTokens.splashLoadingDelay.inMilliseconds, 700);
   });

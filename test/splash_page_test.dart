@@ -14,7 +14,7 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.byType(SvgPicture), findsOneWidget);
+    expect(find.byType(SvgPicture), findsWidgets);
     expect(find.byType(Text), findsNothing);
     expect(find.bySemanticsLabel('Marketo'), findsOneWidget);
 
