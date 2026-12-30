@@ -327,3 +327,172 @@ Notes:
 - Copy lives in the string table under `verify.*` keys
   (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
   approved.
+
+## Email OTP behavior (06, approved)
+
+- Wordmark only: the brush MARKETO wordmark alone (white at night,
+  navy in daylight, `BrandAssets.wordmarkFor`), never the full
+  phone-and-cart lockup. Section 55:299, frames
+  55:303/55:326/55:349/55:372, states 55:395, handoff 55:483.
+- Exact approved geometry on the 412 x 915 frame, all four modes
+  (Arabic Night RTL base): 24 dp side padding; a 48 x 48 back
+  button at the start edge (surface fill, subtle outline, radius
+  16) with its vector chevron centered inside the frame, pointing
+  right in RTL and left in LTR; the 168 x 68 wordmark centered
+  above the centered title (`أدخل رمز التأكيد` / `Enter
+  verification code`) and subtitle; the destination email in full,
+  LTR, semibold; six 52 x 64 OTP boxes, gap 10, radius 14 — the
+  first box at the right in Arabic, at the left in English, and
+  the typed sequence follows the reading direction; the helper
+  line; a 56 dp amber primary button, radius 16, dark `onAmber`
+  label (`تأكيد` / `Verify`), disabled as a surface button with a
+  subtle outline until all 6 digits are entered; the resend
+  countdown; and `لم يصلك الرمز؟` with the bold underlined amber
+  `جرّب بريدًا إلكترونيًا آخر` / `Try another email` link
+  (`accentInk`, so daylight stays readable).
+- Clean resting screen: no digits are prefilled (the partly-typed
+  code in the frames is illustrative), no error and no attempts
+  warning; the next box carries the 2 dp `focus` border, filled
+  boxes the success border. Typing auto-advances, backspace on an
+  empty box moves back and clears, pasting the whole code fills
+  every box at once (long press pastes from the clipboard), and
+  the hidden field carries the one-time-code autofill hint.
+- Counters, enforced in `AccountCubit` so leaving and re-entering
+  does not reset them: a 60-second resend cooldown shown as a live
+  countdown (`إعادة إرسال الرمز بعد 1:00`, muted, not tappable)
+  becoming the amber bold underlined `إعادة إرسال الرمز` link at
+  0:00; resending issues a new code, invalidates the old one and
+  restarts the countdown. At most 5 attempts per code — a wrong
+  try shows `هذا الرمز غير صحيح أو انتهت صلاحيته. حاول مرة أخرى أو
+  اطلب رمزًا جديدًا` with `تبقّت X محاولات قبل إيقاف الرمز
+  مؤقتًا`; the fifth failure locks the boxes for 15 minutes with a
+  live countdown. Codes expire after 10 minutes; an expired or
+  locked code never consumes an attempt. The button shows the
+  loading label (`جارٍ التأكيد…`) and the green success state
+  (`تم التأكيد`) before continuing to the shopping home. Try
+  another email returns to edit the address; back pops when
+  possible and otherwise returns to login.
+- Behavior is the existing local verification flow: codes are
+  issued and checked on the device because no email service is
+  connected, so the current code appears in a transient snackbar
+  when the screen opens and after each resend instead of a banner
+  on the approved screen. The verify-email screen (05) is
+  untouched and keeps its in-place code entry. Shared layout and
+  counters live in
+  `lib/features/auth/presentation/widgets/otp_code_page.dart` on
+  the central tokens. Large-font layouts scroll instead of
+  overflowing, and real system insets apply (`SafeArea`).
+- Copy lives in the string table under `emailOtp.*` and `otp.*`
+  keys (`lib/l10n/app_strings.g.dart`), Arabic and English exactly
+  as approved.
+
+## Forgot Password behavior (07, approved)
+
+- Wordmark only, as above. Section 56:98, frames
+  56:102/56:120/56:138/56:156, states 56:174, handoff 56:241.
+- Exact approved geometry on the 412 x 915 frame, all four modes:
+  24 dp side padding; the 48 x 48 back button with its centered
+  vector chevron; the 168 x 68 wordmark; the centered title
+  (`نسيت كلمة المرور؟` / `Forgot your password?`) and two-line
+  subtitle; the start-aligned `البريد الإلكتروني` / `Email` label;
+  a 52 dp email field, radius 14, surface fill, value LTR with the
+  envelope icon at the LTR end — the right of the field — in
+  Arabic and English alike, reserving its own space so it never
+  overlaps the text; a 56 dp amber primary button (`إرسال رمز
+  إعادة التعيين` / `Send reset code`); the bold underlined amber
+  `العودة إلى تسجيل الدخول` / `Back to sign in` link; and the
+  privacy note.
+- Clean resting screen: the example address
+  `ahmed.reda.elmekawy@gmail.com` is a hint, not a value, so the
+  button starts disabled (surface style) and no error shows. An
+  invalid address shows `يرجى إدخال بريد إلكتروني صحيح` inline
+  with the error mark at the field end once the field is left or a
+  send is attempted; a valid one earns the success check there
+  instead of the envelope. The focused field takes the 2 dp
+  `focus` border.
+- Privacy: the note is always the same generic confirmation
+  (`إذا كان البريد الإلكتروني مسجلًا لدينا، سيصلك رمز إعادة
+  التعيين خلال دقائق`) and sending always advances to the reset
+  OTP screen, whether or not the email is registered — the flow
+  never reveals if an account exists. Requesting another code for
+  the same address inside the 60-second cooldown reuses the code
+  already issued; the countdown is shown on the reset OTP screen.
+  The button shows the loading (`جارٍ إرسال الرمز…`) and success
+  (`تم إرسال الرمز`) labels. Back and the sign-in link return to
+  login. The code is issued through `AccountCubit` on the device
+  because no email service is connected.
+- Copy lives in the string table under `forgotPassword.*` keys,
+  Arabic and English exactly as approved. Large-font layouts
+  scroll instead of overflowing, and real system insets apply
+  (`SafeArea`).
+
+## Reset OTP behavior (08, approved)
+
+- Wordmark only, as above. Section 55:660, frames
+  55:664/55:687/55:710/55:733, states 55:756, handoff 55:844.
+- The same approved geometry, clean resting screen, box states,
+  auto-advance, paste, autofill and counters as Email OTP (06),
+  with the reset copy: title `رمز إعادة التعيين` / `Reset code`,
+  subtitle `أدخل الرمز المكوّن من 6 أرقام المرسل إلى بريدك
+  الإلكتروني`, button `تأكيد الرمز` / `Verify code`, loading
+  `جارٍ تأكيد الرمز…`, success `تم تأكيد الرمز`, and the resend
+  link reading `إرسال رمز جديد` / `Send a new code` once the
+  60-second countdown ends. The 5-attempt limit with the
+  remaining-attempts message, the 15-minute lock and the
+  10-minute expiry are enforced exactly as on 06; a new code
+  invalidates the old one.
+- Flow: forgot password (07) pushes reset OTP (08) at
+  `/reset-otp`; success replaces it with the new-password screen
+  (09); try another email and back return to forgot password to
+  edit the address, with the typed email kept. The legacy
+  code-sent confirmation now also continues here instead of the
+  old confirm-password step.
+- Copy lives in the string table under `resetOtp.*` and `otp.*`
+  keys, Arabic and English exactly as approved.
+
+## New Password behavior (09, approved)
+
+- Wordmark only, as above. Section 55:1045, frames
+  55:1049/55:1072/55:1095/55:1118, states 55:1141, handoff
+  55:1211.
+- Exact approved geometry on the 412 x 915 frame, all four modes:
+  24 dp side padding; the 48 x 48 back button with its centered
+  vector chevron; the 168 x 68 wordmark; the centered title
+  (`كلمة مرور جديدة` / `New password`) and subtitle; the
+  start-aligned `كلمة المرور الجديدة` and `تأكيد كلمة المرور`
+  labels; 52 dp fields, radius 14, surface fill, dots LTR with
+  each eye toggle at the LTR end — the right of the field — in
+  Arabic and English alike, reserving its own space; a 56 dp
+  amber primary button (`حفظ كلمة المرور` / `Save password`); and
+  the sessions note (`بعد الحفظ، سيُطلب منك تسجيل الدخول مرة أخرى
+  على جميع أجهزتك`).
+- Clean resting screen: both fields start empty (the matching
+  dots in the frames are illustrative, never a prefilled
+  password), with no rules, no match message and no error, and the
+  button disabled (surface style). The four rules — `8 أحرف على
+  الأقل`, `يحتوي على حرف`, `يحتوي على رقم`, `يحتوي على رمز
+  (!@#)` — expand with a 240 ms ease-out `AnimatedSize` only
+  while the new-password field is focused (skipped with reduced
+  motion), taking no space before that, each with a live
+  indicator that fills with a success check as the rule passes.
+  On blur they collapse when every rule passes, and one short
+  summary (`كلمة المرور لا تحقق جميع القواعد`) remains when a rule
+  still fails. Confirm feedback appears only after typing or
+  blur: `كلمتا المرور متطابقتان` in success green with the check
+  at the field end, or `كلمتا المرور غير متطابقتين` in error red
+  with the error mark; editing the new password re-checks the
+  match immediately. Each eye toggles only its own field and
+  carries its own TalkBack label.
+- The save button stays disabled until every rule passes and both
+  fields match. A new password equal to the current one is
+  rejected with `كلمة المرور الجديدة يجب أن تختلف عن كلمة المرور
+  الحالية`. Saving goes through the existing local flow
+  (`AccountCubit.setPassword`, which also signs the account out as
+  the note promises), shows the loading (`جارٍ حفظ كلمة المرور…`)
+  and success (`تم حفظ كلمة المرور`) labels, then continues to the
+  password-changed confirmation and back to sign-in. Back returns
+  to the reset OTP screen when possible.
+- Copy lives in the string table under `newPassword.*` keys,
+  Arabic and English exactly as approved. Large-font layouts
+  scroll instead of overflowing, and real system insets apply
+  (`SafeArea`).
