@@ -114,47 +114,52 @@ class _Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 6, AppSpacing.xl, 0),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          Image.asset(BrandAssets.phoneMark, height: 44),
-          const SizedBox(width: 8),
-          Image.asset(
-            BrandAssets.wordmarkFor(
-              AppColors.isDark ? Brightness.dark : Brightness.light,
+      // The brand lockup always sits on the left, even in Arabic RTL;
+      // the actions stay on the right in both languages.
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            Image.asset(BrandAssets.phoneMark, height: 44),
+            const SizedBox(width: 8),
+            Image.asset(
+              BrandAssets.wordmarkFor(
+                AppColors.isDark ? Brightness.dark : Brightness.light,
+              ),
+              width: 92,
             ),
-            width: 92,
-          ),
-          const Spacer(),
-          const SizedBox(width: 8),
-          BlocBuilder<FavouritesCubit, List<String>>(
-            builder: (BuildContext context, List<String> favourites) {
-              return CircleIconButton(
-                icon: Icons.favorite_border,
-                dot: favourites.isNotEmpty,
-                tooltip: l10n.t('favourites.title'),
-                onPressed: () => context.push(AppRoutes.favourites),
-              );
-            },
-          ),
-          const SizedBox(width: 8),
-          CircleIconButton(
-            icon: Icons.notifications_none_rounded,
-            tooltip: l10n.t('notifications.title'),
-            onPressed: () => context.push(AppRoutes.notifications),
-          ),
-          const SizedBox(width: 8),
-          BlocBuilder<CartCubit, CartState>(
-            builder: (BuildContext context, CartState cart) {
-              return CircleIconButton(
-                icon: Icons.shopping_cart_outlined,
-                badgeCount: cart.isEmpty ? null : cart.itemCount,
-                tooltip: l10n.t('cart.title'),
-                onPressed: () => context.go(AppRoutes.cart),
-              );
-            },
-          ),
-        ],
+            const Spacer(),
+            const SizedBox(width: 8),
+            BlocBuilder<FavouritesCubit, List<String>>(
+              builder: (BuildContext context, List<String> favourites) {
+                return CircleIconButton(
+                  icon: Icons.favorite_border,
+                  dot: favourites.isNotEmpty,
+                  tooltip: l10n.t('favourites.title'),
+                  onPressed: () => context.push(AppRoutes.favourites),
+                );
+              },
+            ),
+            const SizedBox(width: 8),
+            CircleIconButton(
+              icon: Icons.notifications_none_rounded,
+              tooltip: l10n.t('notifications.title'),
+              onPressed: () => context.push(AppRoutes.notifications),
+            ),
+            const SizedBox(width: 8),
+            BlocBuilder<CartCubit, CartState>(
+              builder: (BuildContext context, CartState cart) {
+                return CircleIconButton(
+                  icon: Icons.shopping_cart_outlined,
+                  badgeCount: cart.isEmpty ? null : cart.itemCount,
+                  tooltip: l10n.t('cart.title'),
+                  onPressed: () => context.go(AppRoutes.cart),
+                );
+              },
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketo/app/app.dart';
 import 'package:marketo/core/data/local_store.dart';
@@ -51,5 +52,22 @@ void main() {
     expect(find.text('الرئيسية'), findsOneWidget);
     expect(find.text('التوصيل إلى'), findsNothing);
     expect(find.text('اختر عنوانًا'), findsNothing);
+
+    // The brand lockup stays on the left even in Arabic RTL, with
+    // the header actions on the right.
+    final Finder logo = find.byWidgetPredicate(
+      (Widget widget) =>
+          widget is Image &&
+          widget.image is AssetImage &&
+          (widget.image as AssetImage).assetName ==
+              'assets/branding/phone_mark.png',
+    );
+    expect(logo, findsOneWidget);
+    final double logoLeft = tester.getTopLeft(logo).dx;
+    final double cartLeft = tester
+        .getTopLeft(find.byIcon(Icons.shopping_cart_outlined).first)
+        .dx;
+    expect(logoLeft, lessThan(60));
+    expect(cartLeft, greaterThan(logoLeft + 200));
   });
 }

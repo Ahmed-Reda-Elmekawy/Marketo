@@ -75,6 +75,9 @@ Notes:
   icons and very small sizes use the phone-and-cart mark alone.
 - Keep clear space around the lockup; never recolor, stretch or place
   the white wordmark on a light background.
+- Side-aligned placements keep the lockup on the left in both
+  Arabic RTL and English LTR; centered placements (splash and
+  auth screens) stay centered.
 
 ## Splash behavior (Screen 01, approved)
 
@@ -504,3 +507,6 @@ Notes:
   favourites, notifications and cart actions only. It has no
   delivery-address selector: the delivery address is chosen on
   the checkout/order page only, never on Home.
+- The brand lockup always sits on the left of the header, even
+  in Arabic RTL; the favourites, notifications and cart actions
+  stay on the right in both languages.
