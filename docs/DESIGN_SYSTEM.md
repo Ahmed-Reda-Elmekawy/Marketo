@@ -108,3 +108,43 @@ Notes:
   are independent settings, both saved on the device.
 - Layouts mirror with direction; prices, phone numbers and SKUs stay
   LTR inside RTL screens.
+
+## Onboarding behavior (Proposal 6, approved)
+
+- A three-step guide to how Marketo works, not an offers pitch: no
+  prices, discounts, shipping fees or other changing terms appear, so
+  the copy never goes stale. Step 1 discover (search or departments),
+  step 2 product details before ordering, step 3 basket review with
+  cash on delivery and nationwide delivery.
+- Real catalog photos bundled as assets (`OnboardingAssets` in
+  `design_tokens.dart`, files in `assets/onboarding/`): Bazooka Giant
+  Bubble Gun (product.template 1838), Astronaut Projector (2723) and
+  LED Star Curtain Lights (2000), from
+  `marketo.odoo.com/web/image/product.template/<id>/image_1024`.
+  Photos are never mirrored in RTL and can be swapped without copy
+  changes.
+- Exact approved geometry on the 412 x 915 frame, all four modes
+  (Arabic Night RTL base): 24 dp side padding; step count at the
+  start and Skip at the end of a 48 dp top row (Skip is visible from
+  step 1 and keeps a 48 dp touch target); 364 x 372 photo at y=76,
+  radius 24; 324 x 56 guidance card (radius 16, surface with a strong
+  outline) overlapping the photo bottom by 16 dp, with a 36 dp amber
+  icon disc at its start; headline 30/48 bold; subcopy 17/28 muted
+  with three lines reserved so the chips keep their position in both
+  languages; three 112 x 44 pill chips from the start edge, 8 dp
+  gaps, labels only; three 112 x 6 progress segments centered with
+  10 dp gaps, filled amber up to the current step; 60 dp primary
+  button, radius 16, amber with `onAmber` label at 20/32 semibold
+  (التالي / Next, then ابدأ التسوّق / Start shopping).
+- Real system insets apply (`SafeArea`). The slack below the button
+  (99 dp on the reference frame) shrinks first on shorter viewports;
+  large-font layouts scroll instead of overflowing. Step changes use
+  one 280 ms ease-out fade/slide (`MotionTokens`), skipped with
+  reduced motion.
+- Flow: Next advances in the same mode; Skip on any step and Start
+  shopping on step 3 store completion locally
+  (`marketo.onboarding_seen`) and route to the shopping home, so the
+  guide shows once; Android Back returns to the previous step.
+- Copy lives in the string table under `onboarding.*` keys
+  (`lib/l10n/app_strings.g.dart`), Arabic and English exactly as
+  approved; the step counter reads `1 من 3` / `1 of 3`.
