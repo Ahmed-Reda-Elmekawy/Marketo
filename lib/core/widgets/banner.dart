@@ -32,7 +32,7 @@ class Banner extends StatelessWidget {
       case BannerTone.error:
         return AppColors.errorTint;
       case BannerTone.warn:
-        return const Color(0xFFFFFBEB);
+        return const Color(0xFF3A2C12);
       case BannerTone.ok:
         return AppColors.successTint;
       case BannerTone.mute:
@@ -45,9 +45,9 @@ class Banner extends StatelessWidget {
   Color get _border {
     switch (tone) {
       case BannerTone.error:
-        return const Color(0xFFFECACA);
+        return const Color(0xFF5A2A24);
       case BannerTone.warn:
-        return const Color(0xFFFDE68A);
+        return const Color(0xFF6B5518);
       case BannerTone.ok:
         return AppColors.successBorder;
       case BannerTone.mute:
@@ -60,9 +60,9 @@ class Banner extends StatelessWidget {
   Color get _ink {
     switch (tone) {
       case BannerTone.error:
-        return const Color(0xFFB91C1C);
+        return const Color(0xFFF0A49B);
       case BannerTone.warn:
-        return const Color(0xFF92400E);
+        return const Color(0xFFF2C879);
       case BannerTone.ok:
         return AppColors.successDark;
       case BannerTone.mute:

@@ -60,11 +60,11 @@ class PrimaryButton extends StatelessWidget {
       child: FilledButton(
         onPressed: enabled ? onPressed : null,
         style: FilledButton.styleFrom(
-          backgroundColor: accent ? AppColors.accent : AppColors.ink,
+          backgroundColor: accent ? AppColors.accentPressed : AppColors.primary,
           foregroundColor: Colors.white,
           disabledBackgroundColor: accent
               ? AppColors.accent.withValues(alpha: 0.45)
-              : const Color(0xFFCBD5E1),
+              : AppColors.border,
           disabledForegroundColor: Colors.white,
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           shape: RoundedRectangleBorder(

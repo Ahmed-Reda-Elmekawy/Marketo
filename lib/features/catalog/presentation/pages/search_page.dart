@@ -250,7 +250,7 @@ class _SearchPageState extends State<SearchPage> {
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,
-        childAspectRatio: 0.60,
+        childAspectRatio: 0.52,
       ),
       itemCount: results.length,
       itemBuilder: (BuildContext context, int index) {

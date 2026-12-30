@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 
-/// Light theme: Cairo for Arabic, Inter for English, radii and button sizes
+/// Dark base theme (Figma AR Dark): Cairo for Arabic, Inter for English, radii and button sizes
 /// from the design tokens.
 abstract final class AppTheme {
   static const String _cairo = 'Cairo';
@@ -33,10 +33,10 @@ abstract final class AppTheme {
   static ThemeData light(Locale locale) {
     final String family = fontFamilyFor(locale);
     final ColorScheme scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.ink,
-      brightness: Brightness.light,
+      seedColor: AppColors.primary,
+      brightness: Brightness.dark,
     ).copyWith(
-      primary: AppColors.ink,
+      primary: AppColors.primary,
       onPrimary: Colors.white,
       secondary: AppColors.accent,
       onSecondary: Colors.white,
@@ -46,7 +46,7 @@ abstract final class AppTheme {
       outline: AppColors.border,
     );
 
-    final TextTheme apply = Typography.material2021().black.apply(
+    final TextTheme apply = Typography.material2021().white.apply(
           fontFamily: family,
           bodyColor: AppColors.ink,
           displayColor: AppColors.ink,
@@ -121,9 +121,9 @@ abstract final class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.ink,
+          backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: const Color(0xFFCBD5E1),
+          disabledBackgroundColor: AppColors.border,
           disabledForegroundColor: Colors.white,
           minimumSize: const Size.fromHeight(AppSpacing.buttonHeight),
           elevation: 0,
@@ -214,7 +214,7 @@ abstract final class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: AppColors.ink,
+        backgroundColor: AppColors.raised,
         contentTextStyle: text(
           locale,
           size: 12.5,

@@ -14,6 +14,7 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
 import '../../../cart/presentation/cubit/cart_state.dart';
 import '../../domain/entities/category.dart';
+import '../widgets/category_style.dart';
 import '../cubit/catalog_cubit.dart';
 import '../cubit/catalog_state.dart';
 
@@ -206,13 +207,13 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     width: 56,
                     height: 56,
                     decoration: BoxDecoration(
-                      color: AppColors.accentTint,
+                      color: CategoryStyle.tintFor(category),
                       borderRadius: BorderRadius.circular(18),
                     ),
                     child: Icon(
-                      _iconFor(category),
+                      CategoryStyle.iconFor(category),
                       size: 28,
-                      color: AppColors.accent,
+                      color: CategoryStyle.iconColorFor(category),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -254,26 +255,4 @@ class _CategoriesPageState extends State<CategoriesPage> {
     );
   }
 
-  IconData _iconFor(Category category) {
-    final String id = '${category.id} ${category.nameEn}'.toLowerCase();
-    if (id.contains('electronic')) {
-      return Icons.devices_other_rounded;
-    }
-    if (id.contains('home')) {
-      return Icons.chair_outlined;
-    }
-    if (id.contains('beauty') || id.contains('health')) {
-      return Icons.spa_outlined;
-    }
-    if (id.contains('cloth') || id.contains('fashion')) {
-      return Icons.checkroom_outlined;
-    }
-    if (id.contains('entertainment')) {
-      return Icons.sports_esports_outlined;
-    }
-    if (id.contains('uncategor')) {
-      return Icons.category_outlined;
-    }
-    return Icons.grid_view_rounded;
-  }
 }

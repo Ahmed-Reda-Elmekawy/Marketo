@@ -231,7 +231,7 @@ class _ToggleRow extends StatelessWidget {
                   activeThumbColor: Colors.white,
                   activeTrackColor: AppColors.accent,
                   inactiveThumbColor: Colors.white,
-                  inactiveTrackColor: const Color(0xFFCBD5E1),
+                  inactiveTrackColor: const Color(0xFF2C3E35),
                   trackOutlineColor:
                       const WidgetStatePropertyAll<Color>(Colors.transparent),
                 ),

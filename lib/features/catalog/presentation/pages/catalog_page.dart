@@ -21,6 +21,7 @@ import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import '../cubit/catalog_cubit.dart';
 import '../cubit/catalog_state.dart';
+import '../widgets/category_style.dart';
 import '../widgets/product_card.dart';
 
 /// Home tab (frame 17): address header, search, weekly banner, category
@@ -51,6 +52,11 @@ class CatalogPage extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
                 child: _WeeklyBanner(),
               ),
+              const SizedBox(height: 10),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+                child: _TrustStrip(),
+              ),
               const SizedBox(height: 12),
               SizedBox(
                 height: 34,
@@ -69,6 +75,7 @@ class CatalogPage extends StatelessWidget {
                     const SizedBox(width: 8),
                     for (final Category category in state.categories) ...<Widget>[
                       FilterPill(
+                        icon: CategoryStyle.iconFor(category),
                         label: category.name(language),
                         selected: state.selectedCategoryId == category.id,
                         onTap: () => context
@@ -117,6 +124,15 @@ class _Header extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: <Widget>[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(
+              'assets/branding/app_icon.png',
+              width: 38,
+              height: 38,
+            ),
+          ),
+          const SizedBox(width: 10),
           Expanded(
             child: BlocBuilder<AccountCubit, AccountState>(
               builder: (BuildContext context, AccountState account) {
@@ -282,7 +298,7 @@ class _WeeklyBanner extends StatelessWidget {
         gradient: const LinearGradient(
           begin: AlignmentDirectional.topStart,
           end: AlignmentDirectional.bottomEnd,
-          colors: <Color>[AppColors.ink, AppColors.inkSoft],
+          colors: <Color>[AppColors.primary, AppColors.emerald],
         ),
       ),
       child: Stack(
@@ -328,7 +344,7 @@ class _WeeklyBanner extends StatelessWidget {
                 Text(
                   l10n.t('home.06'),
                   style: const TextStyle(
-                    color: Color(0xFFCBD5E1),
+                    color: Color(0xFFCDE8DA),
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                   ),
@@ -436,7 +452,7 @@ class _Grid extends StatelessWidget {
         crossAxisCount: 2,
         mainAxisSpacing: AppSpacing.md,
         crossAxisSpacing: AppSpacing.md,
-        childAspectRatio: 0.60,
+        childAspectRatio: 0.52,
       ),
       itemCount: products.length,
       itemBuilder: (BuildContext context, int index) {
@@ -446,6 +462,78 @@ class _Grid extends StatelessWidget {
           onTap: () => context.push(AppRoutes.productPath(product.id)),
         );
       },
+    );
+  }
+}
+
+
+/// Trust strip under the banner (Figma home): cash on delivery, clear
+/// returns, fast support.
+class _TrustStrip extends StatelessWidget {
+  const _TrustStrip();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations l10n = AppLocalizations.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: AppColors.emeraldSoft,
+        borderRadius: BorderRadius.circular(AppSpacing.radius),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: <Widget>[
+          Expanded(
+            child: _TrustItem(
+              icon: Icons.payments_rounded,
+              label: l10n.t('home.trustCod'),
+            ),
+          ),
+          Expanded(
+            child: _TrustItem(
+              icon: Icons.assignment_return_rounded,
+              label: l10n.t('home.trustReturns'),
+            ),
+          ),
+          Expanded(
+            child: _TrustItem(
+              icon: Icons.support_agent_rounded,
+              label: l10n.t('home.trustSupport'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TrustItem extends StatelessWidget {
+  const _TrustItem({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: <Widget>[
+        Icon(icon, size: 15, color: AppColors.emerald),
+        const SizedBox(width: 5),
+        Flexible(
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: AppColors.ink,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

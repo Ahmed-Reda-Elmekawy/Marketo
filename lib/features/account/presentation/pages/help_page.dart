@@ -294,7 +294,7 @@ class _FaqRow extends StatelessWidget {
         if (open)
           Container(
             width: double.infinity,
-            color: const Color(0xFFF8FAFC),
+            color: const Color(0xFF15211C),
             padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
             child: Text(
               answer,

@@ -156,7 +156,7 @@ class _FavouritesPageState extends State<FavouritesPage> {
                           crossAxisCount: 2,
                           mainAxisSpacing: AppSpacing.md,
                           crossAxisSpacing: AppSpacing.md,
-                          childAspectRatio: 0.60,
+                          childAspectRatio: 0.52,
                         ),
                         itemCount: saved.length,
                         itemBuilder: (BuildContext context, int index) {

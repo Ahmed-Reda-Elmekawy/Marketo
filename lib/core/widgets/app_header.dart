@@ -324,9 +324,9 @@ class FilterPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: selected ? AppColors.ink : AppColors.card,
+      color: selected ? AppColors.primary : AppColors.card,
       shape: StadiumBorder(
-        side: BorderSide(color: selected ? AppColors.ink : AppColors.border),
+        side: BorderSide(color: selected ? AppColors.primary : AppColors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

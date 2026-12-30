@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../../core/widgets/price_tag.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
@@ -81,7 +82,7 @@ class ProductCard extends StatelessWidget {
                           ) {
                             final bool saved = favourites.contains(product.id);
                             return Material(
-                              color: Colors.white,
+                              color: AppColors.card,
                               shape: const CircleBorder(),
                               elevation: 0,
                               child: InkWell(
@@ -162,23 +163,17 @@ class ProductCard extends StatelessWidget {
                         ],
                       ),
                       const Spacer(),
-                      Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: AlignmentDirectional.centerStart,
-                              child: PriceTag(
-                                price: product.price,
-                                oldPrice: product.oldPrice,
-                                size: 14,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          _CartControl(product: product),
-                        ],
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: PriceTag(
+                          price: product.price,
+                          oldPrice: product.oldPrice,
+                          size: 14,
+                        ),
                       ),
+                      const SizedBox(height: 8),
+                      _CartControl(product: product),
                     ],
                   ),
                 ),
@@ -215,24 +210,51 @@ class _CartControl extends StatelessWidget {
         );
         if (qty == 0) {
           return Material(
-            color: AppColors.accentTint,
+            color: AppColors.primary,
             borderRadius: BorderRadius.circular(10),
             child: InkWell(
               borderRadius: BorderRadius.circular(10),
               onTap: () => context.read<CartCubit>().add(product),
-              child: const SizedBox(
-                width: 34,
-                height: 34,
-                child: Icon(Icons.add, size: 20, color: AppColors.accent),
+              child: SizedBox(
+                height: 38,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    const Icon(
+                      Icons.shopping_cart_rounded,
+                      size: 16,
+                      color: Colors.white,
+                    ),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        AppLocalizations.of(context).t('home.addToCart'),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           );
         }
-        return QuantityStepper(
-          compact: true,
-          value: qty,
-          onIncrement: () => context.read<CartCubit>().add(product),
-          onDecrement: () => context.read<CartCubit>().decrement(product.id),
+        return SizedBox(
+          height: 38,
+          child: Center(
+            child: QuantityStepper(
+              compact: true,
+              value: qty,
+              onIncrement: () => context.read<CartCubit>().add(product),
+              onDecrement: () =>
+                  context.read<CartCubit>().decrement(product.id),
+            ),
+          ),
         );
       },
     );

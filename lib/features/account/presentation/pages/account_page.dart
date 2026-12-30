@@ -550,7 +550,7 @@ class _MenuRow extends StatelessWidget {
         row,
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 12),
-          child: Divider(height: 1, color: Color(0xFFF1F5F9)),
+          child: Divider(height: 1, color: Color(0xFF22332B)),
         ),
       ],
     );

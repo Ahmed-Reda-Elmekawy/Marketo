@@ -165,7 +165,7 @@ class _Slide extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: <Color>[Color(0xFFFFF1EA), Color(0xFFEEF2F7)],
+                    colors: <Color>[Color(0xFF173A2E), Color(0xFF15211C)],
                   ),
                 ),
                 child: Center(child: art),
@@ -185,7 +185,7 @@ class _Slide extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: i == index
                         ? AppColors.accent
-                        : const Color(0xFFCBD5E1),
+                        : const Color(0xFF2C3E35),
                     borderRadius: BorderRadius.circular(999),
                   ),
                 ),
@@ -254,7 +254,7 @@ class _ArtOne extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: AppColors.card,
                   borderRadius: BorderRadius.circular(12),
                   boxShadow: const <BoxShadow>[
                     BoxShadow(
@@ -295,7 +295,7 @@ class _ArtTwo extends StatelessWidget {
       width: 230,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card,
         borderRadius: BorderRadius.circular(18),
         boxShadow: const <BoxShadow>[
           BoxShadow(
@@ -415,7 +415,7 @@ class _ArtThree extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 10),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.card,
                         borderRadius: BorderRadius.circular(999),
                         border: Border.all(color: AppColors.border),
                       ),
@@ -441,10 +441,10 @@ class _ArtThree extends StatelessWidget {
 class _MapPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final Paint ground = Paint()..color = const Color(0xFFE6F4EA);
+    final Paint ground = Paint()..color = const Color(0xFF173A2E);
     canvas.drawRect(Offset.zero & size, ground);
     final Paint road = Paint()
-      ..color = Colors.white
+      ..color = AppColors.border
       ..strokeWidth = 7
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;

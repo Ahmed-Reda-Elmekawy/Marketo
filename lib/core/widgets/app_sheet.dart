@@ -195,7 +195,7 @@ class SheetRow extends StatelessWidget {
         if (showDivider)
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-            child: Divider(height: 1, color: Color(0xFFF1F5F9)),
+            child: Divider(height: 1, color: Color(0xFF22332B)),
           ),
       ],
     );
@@ -207,7 +207,7 @@ class IconTile extends StatelessWidget {
   const IconTile({
     required this.icon,
     this.size = 30,
-    this.fill = const Color(0xFFF1F5F9),
+    this.fill = const Color(0xFF22332B),
     this.color = AppColors.inkSoft,
     this.radius = 9,
     this.iconSize,

@@ -568,7 +568,7 @@ class _OptionSheet<T> extends StatelessWidget {
               height: 1,
               indent: AppSpacing.xl,
               endIndent: AppSpacing.xl,
-              color: Color(0xFFF1F5F9),
+              color: Color(0xFF22332B),
             ),
             itemBuilder: (BuildContext context, int index) {
               final T option = options[index];

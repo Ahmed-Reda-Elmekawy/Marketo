@@ -368,7 +368,7 @@ class _Gallery extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: <Color>[Color(0xFFFFF7F2), Color(0xFFFFEDE3)],
+          colors: <Color>[Color(0xFF1B2A23), Color(0xFF22332B)],
         ),
       ),
       child: SafeArea(
@@ -434,7 +434,7 @@ class _Gallery extends StatelessWidget {
                       width: 5,
                       height: 5,
                       decoration: const BoxDecoration(
-                        color: Color(0xFFCBD5E1),
+                        color: Color(0xFF2C3E35),
                         shape: BoxShape.circle,
                       ),
                     ),

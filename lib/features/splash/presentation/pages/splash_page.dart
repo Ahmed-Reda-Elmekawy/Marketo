@@ -52,7 +52,7 @@ class _SplashPageState extends State<SplashPage>
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: AppColors.ink,
+        backgroundColor: AppColors.background,
         body: Stack(
           fit: StackFit.expand,
           children: <Widget>[
@@ -131,7 +131,7 @@ class _SplashPageState extends State<SplashPage>
                         height: 4,
                         alignment: AlignmentDirectional.centerStart,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF1E293B),
+                          color: const Color(0xFF15211C),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Container(
