@@ -40,7 +40,7 @@ Clothing (37).
 
 ## Preview — every screen in the app
 
-All 33 screens, shown in English Night mode in 3D phone mockups.
+All 33 screens, captured from the running app on an Android emulator in English Night mode and shown in 3D phone mockups.
 
 ### 1. Getting in
 
