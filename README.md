@@ -38,31 +38,49 @@ Clothing (37).
 - Offers and changing numbers live on Home only; onboarding simply explains
   how the app works, so it never goes stale when an offer changes.
 
-## Preview — the full user journey
+## Preview — every screen in the app
+
+All 33 screens, shown in English Night mode in 3D phone mockups.
 
 ### 1. Getting in
 
 | Splash | Onboarding | Login | Sign up | Verify email |
 |---|---|---|---|---|
-| <img src="docs/readme/screens/01-splash.png" width="160"> | <img src="docs/readme/screens/02-onboarding.png" width="160"> | <img src="docs/readme/screens/03-login.png" width="160"> | <img src="docs/readme/screens/04-signup.png" width="160"> | <img src="docs/readme/screens/05-verify-email.png" width="160"> |
+| <img src="docs/readme/screens/01-splash.png" alt="Splash" width="160"> | <img src="docs/readme/screens/02-onboarding.png" alt="Onboarding" width="160"> | <img src="docs/readme/screens/03-login.png" alt="Login" width="160"> | <img src="docs/readme/screens/04-signup.png" alt="Sign up" width="160"> | <img src="docs/readme/screens/05-verify-email.png" alt="Verify email" width="160"> |
 
-### 2. Account recovery
+| Change email |
+|---|
+| <img src="docs/readme/screens/06-change-email.png" alt="Change email" width="160"> |
 
-| Change email | Email code | Forgot password | Reset code | New password |
+### 2. Verification and account recovery
+
+| Email code | Forgot password | Reset code | New password | Verify phone |
 |---|---|---|---|---|
-| <img src="docs/readme/screens/06-change-email.png" width="160"> | <img src="docs/readme/screens/07-email-otp.png" width="160"> | <img src="docs/readme/screens/08-forgot-password.png" width="160"> | <img src="docs/readme/screens/09-reset-otp.png" width="160"> | <img src="docs/readme/screens/10-new-password.png" width="160"> |
+| <img src="docs/readme/screens/07-email-otp.png" alt="Email code" width="160"> | <img src="docs/readme/screens/08-forgot-password.png" alt="Forgot password" width="160"> | <img src="docs/readme/screens/09-reset-otp.png" alt="Reset code" width="160"> | <img src="docs/readme/screens/10-new-password.png" alt="New password" width="160"> | <img src="docs/readme/screens/11-verify-phone.png" alt="Verify phone" width="160"> |
+
+| Code sent | Confirm password | Password changed |
+|---|---|---|
+| <img src="docs/readme/screens/12-code-sent.png" alt="Code sent" width="160"> | <img src="docs/readme/screens/13-confirm-password.png" alt="Confirm password" width="160"> | <img src="docs/readme/screens/14-password-changed.png" alt="Password changed" width="160"> |
 
 ### 3. Shopping
 
-| Home | Categories | Category products | Product details | Cart |
+| Home | Categories | Category products | Search | Filters |
 |---|---|---|---|---|
-| <img src="docs/readme/screens/11-home.png" width="160"> | <img src="docs/readme/screens/12-categories.png" width="160"> | <img src="docs/readme/screens/13-category-products.png" width="160"> | <img src="docs/readme/screens/14-product-details.png" width="160"> | <img src="docs/readme/screens/15-cart.png" width="160"> |
+| <img src="docs/readme/screens/15-home.png" alt="Home" width="160"> | <img src="docs/readme/screens/16-categories.png" alt="Categories" width="160"> | <img src="docs/readme/screens/17-category-products.png" alt="Category products" width="160"> | <img src="docs/readme/screens/18-search.png" alt="Search" width="160"> | <img src="docs/readme/screens/19-filters.png" alt="Filters" width="160"> |
 
-### 4. Personal
+| Product details | Cart | Checkout | Order success | Favourites |
+|---|---|---|---|---|
+| <img src="docs/readme/screens/20-product-details.png" alt="Product details" width="160"> | <img src="docs/readme/screens/21-cart.png" alt="Cart" width="160"> | <img src="docs/readme/screens/22-checkout.png" alt="Checkout" width="160"> | <img src="docs/readme/screens/23-order-success.png" alt="Order success" width="160"> | <img src="docs/readme/screens/24-favourites.png" alt="Favourites" width="160"> |
 
-| Favourites | Profile | Settings | Drawer |
+### 4. Account and support
+
+| Profile | My orders | Order tracking | Addresses | New address |
+|---|---|---|---|---|
+| <img src="docs/readme/screens/25-profile.png" alt="Profile" width="160"> | <img src="docs/readme/screens/26-my-orders.png" alt="My orders" width="160"> | <img src="docs/readme/screens/27-order-tracking.png" alt="Order tracking" width="160"> | <img src="docs/readme/screens/28-addresses.png" alt="Addresses" width="160"> | <img src="docs/readme/screens/29-new-address.png" alt="New address" width="160"> |
+
+| Pick on map | Notifications | Help | Settings |
 |---|---|---|---|
-| <img src="docs/readme/screens/16-favourites.png" width="160"> | <img src="docs/readme/screens/17-profile.png" width="160"> | <img src="docs/readme/screens/18-settings.png" width="160"> | <img src="docs/readme/screens/19-drawer.png" width="160"> |
+| <img src="docs/readme/screens/30-pick-on-map.png" alt="Pick on map" width="160"> | <img src="docs/readme/screens/31-notifications.png" alt="Notifications" width="160"> | <img src="docs/readme/screens/32-help.png" alt="Help" width="160"> | <img src="docs/readme/screens/33-settings.png" alt="Settings" width="160"> |
 
 ## One identity, four modes
 
@@ -184,7 +202,6 @@ all four modes, so a design change that breaks a mode fails loudly.
 
 - Order-status synchronisation from Taager back into the app.
 - Worker hardening: authentication and retry/backoff on Odoo rate limits.
-- Checkout address selection and saved addresses.
 - Push notifications for order updates and offers.
 
 ## Contact

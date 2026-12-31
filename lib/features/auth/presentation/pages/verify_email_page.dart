@@ -42,7 +42,7 @@ enum _VerifyMode { landing, editing, code }
 ///
 /// Resend starts enabled, as approved: tapping it issues a new code
 /// and disables the button behind a live mm:ss countdown
-/// (`إعادة إرسال الرمز خلال 00:45`), re-enabling at 00:00.
+/// (`Resend code in 00:45`), re-enabling at 00:00.
 ///
 /// Change email switches in place to Flow A — the new-email field
 /// prefilled with the current address, save-and-resend and cancel —
@@ -50,7 +50,7 @@ enum _VerifyMode { landing, editing, code }
 /// addresses show their approved inline errors; cancel returns
 /// unchanged. Saving updates the account email, invalidates the
 /// old code, issues a new one and lands on Flow B: the success
-/// banner (`تم تحديث البريد وإعادة إرسال الرمز`), the new address
+/// banner (`Email updated and code resent`), the new address
 /// in the body and the 00:45 resend countdown running.
 ///
 /// Behavior is the existing local verification flow, unchanged:

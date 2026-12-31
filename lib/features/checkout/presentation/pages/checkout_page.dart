@@ -91,7 +91,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
     final String language = l10n.languageCode;
     final String addressText =
-        '${address.lineOne(language)}، ${address.lineTwo(language)}';
+        '${address.lineOne(language)}${language == 'ar' ? '،' : ','} ${address.lineTwo(language)}';
     final String city = address.city(language);
     setState(() {
       _submitting = true;
@@ -272,7 +272,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          '${address.lineOne(language)}، ${address.lineTwo(language)}',
+                                          '${address.lineOne(language)}${language == 'ar' ? '،' : ','} ${address.lineTwo(language)}',
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
                                           style: TextStyle(

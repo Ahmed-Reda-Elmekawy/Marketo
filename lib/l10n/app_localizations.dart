@@ -49,7 +49,7 @@ class AppLocalizations {
     return value;
   }
 
-  /// The currency word: جنيه in Arabic, EGP in English.
+  /// The currency word in Arabic, EGP in English.
   String get currencyWord => t('common.egp');
 
   /// Formats an amount with Latin digits and thousands separators, no
@@ -64,7 +64,7 @@ class AppLocalizations {
     return parts.length > 1 ? '$integer.${parts[1]}' : integer;
   }
 
-  /// Formats money as «1,615 جنيه» in Arabic and «1,615 EGP» in English.
+  /// Formats money with the Arabic currency word, and as 1,615 EGP in English.
   String money(num value) => '${amount(value)} $currencyWord';
 
   String _group(String digits) {

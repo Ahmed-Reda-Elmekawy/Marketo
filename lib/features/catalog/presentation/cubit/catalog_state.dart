@@ -79,9 +79,9 @@ class CatalogState {
       });
     } else if (newArrivals) {
       filtered.sort((Product a, Product b) {
-        final double ai = double.tryParse(a.id) ?? 0;
-        final double bi = double.tryParse(b.id) ?? 0;
-        return bi.compareTo(ai);
+        final double idA = double.tryParse(a.id) ?? 0;
+        final double idB = double.tryParse(b.id) ?? 0;
+        return idB.compareTo(idA);
       });
     }
     return List<Product>.unmodifiable(filtered);

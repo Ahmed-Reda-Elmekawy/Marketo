@@ -39,14 +39,14 @@ class Address {
   String get cityAny => cityAr.isNotEmpty ? cityAr : cityEn;
 
   String lineOne(String languageCode) =>
-      '${governorate(languageCode)}، ${city(languageCode)}';
+      '${governorate(languageCode)}${languageCode == 'ar' ? '،' : ','} ${city(languageCode)}';
 
   String lineTwo(String languageCode) => <String>[
         street,
         if (building.isNotEmpty) '${_buildingLabel(languageCode)} $building',
         if (floor.isNotEmpty) '${_floorLabel(languageCode)} $floor',
         if (landmark.isNotEmpty) landmark,
-      ].join('، ');
+      ].join(languageCode == 'ar' ? '، ' : ', ');
 
   String _buildingLabel(String languageCode) =>
       languageCode == 'ar' ? 'مبنى' : 'Building';
