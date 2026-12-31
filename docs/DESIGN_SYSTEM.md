@@ -265,8 +265,12 @@ Notes:
 
 - Wordmark only: the brush MARKETO wordmark alone (white at night,
   navy in daylight, `BrandAssets.wordmarkFor`), never the full
-  phone-and-cart lockup. Section 2030:1280, frames
-  2030:1282/1296/1310/1324, Flow A 2047:14, Flow B 2047:41.
+  phone-and-cart lockup. Main section 53:98, frames
+  53:102/117/132/147. Change Email is its own approved section
+  05A (88:395; draft 88:3 on the Drafts & Experiments page inside
+  the same project file), and Email Updated & Code Resent is its
+  own approved section 05B (88:545; draft 88:153), each with four
+  412 x 915 mode frames, a states board and a developer handoff.
 - Exact approved geometry on the 412 x 915 frame, all four modes
   (Arabic Night RTL base): 24 dp side padding; a 48 x 48 back
   button at the start edge (surface fill, subtle outline, radius
@@ -287,7 +291,7 @@ Notes:
   (`Resend code in 00:45`),
   re-enabling at 00:00. The countdown lives in the page state, so
   it keeps running across the landing, edit and code states.
-- Change email switches in place to Flow A on the same screen —
+- Change email (05A) switches in place to Flow A on the same screen —
   never back to sign up, no data lost: title `Change email address`, the explanatory body, the `New email address` label and a 56 dp LTR field prefilled with the current
   address (selected, status mark at the LTR end), the helper
   `Make sure the email address is correct before saving.`, the amber
@@ -298,7 +302,7 @@ Notes:
   inline under the field; cancel returns unchanged (address,
   typed code and countdown intact). Saving updates only the
   account email, invalidates the old code, issues a new one and
-  lands on Flow B: the solid success banner `Email updated and code resent` with a check mark, the new address in the
+  lands on Flow B (05B): the solid success banner `Email updated and code resent` with a check mark, the new address in the
   body (`We sent a verification code to {email}. Enter the code to activate your account.`) and the 00:45
   resend countdown running.
 - Behavior is the existing local verification flow, unchanged:

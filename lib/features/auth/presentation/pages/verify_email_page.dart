@@ -23,9 +23,10 @@ import '../widgets/resend_timer.dart';
 /// (the old code is invalidated with it).
 enum _VerifyMode { landing, editing, code }
 
-/// Verify email (approved, section 2030:1280, frames
-/// 2030:1282/1296/1310/1324 plus Flow A 2047:14 and Flow B
-/// 2047:41): the brush MARKETO wordmark only, the start-aligned
+/// Verify email (approved section 53:98, frames
+/// 53:102/117/132/147; Change Email 05A section 88:395 and
+/// Email Updated & Code Resent 05B section 88:545): the brush
+/// MARKETO wordmark only, the start-aligned
 /// title, the delivery-parcel artwork, the "we sent a code to
 /// {email}" body with the address shown in full and LTR, the amber
 /// enter-code button, the resend button, the underlined amber
