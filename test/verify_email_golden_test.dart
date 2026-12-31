@@ -19,8 +19,8 @@ import 'helpers/load_app_fonts.dart';
 /// only, section 2030:1280) in all four modes — Arabic Night
 /// (base), Arabic Daylight, English Night, English Daylight — on
 /// the 412 x 915 reference frame with Android system insets, plus
-/// the Arabic Night Flow A edit state and Flow B success state
-/// with its banner and 00:45 resend countdown.
+/// the Flow A edit state (05A) and Flow B success state (05B)
+/// with its banner and 00:45 resend countdown in all four modes.
 void main() {
   setUpAll(loadAppFonts);
 
@@ -103,45 +103,61 @@ void main() {
     });
   }
 
-  testWidgets('verify email golden: edit email in place', (
-    WidgetTester tester,
-  ) async {
-    await pumpVerify(tester, const Locale('ar'), Brightness.dark);
+  for (final (String name, Locale locale, Brightness brightness) in modes) {
+    testWidgets('change email golden: $name', (WidgetTester tester) async {
+      await pumpVerify(tester, locale, brightness);
 
-    await tester.tap(find.text('تغيير البريد الإلكتروني'));
-    await tester.pump();
-    // The field is focused with the current address selected, as in
-    // Flow A; drop the selection highlight for a stable golden.
-    final TextField field = tester.widget<TextField>(find.byType(TextField));
-    field.controller?.selection = TextSelection.collapsed(
-      offset: field.controller!.text.length,
-    );
-    await tester.pump();
+      await tester.tap(
+        find.text(
+          locale.languageCode == 'ar'
+              ? 'تغيير البريد الإلكتروني'
+              : 'Change email address',
+        ),
+      );
+      await tester.pump();
+      // The field is focused with the current address selected, as in
+      // Flow A; drop the selection highlight for a stable golden.
+      final TextField field = tester.widget<TextField>(find.byType(TextField));
+      field.controller?.selection = TextSelection.collapsed(
+        offset: field.controller!.text.length,
+      );
+      await tester.pump();
 
-    await expectLater(
-      find.byType(VerifyEmailPage),
-      matchesGoldenFile('goldens/verify_email_edit_ar_night.png'),
-    );
-  });
+      await expectLater(
+        find.byType(VerifyEmailPage),
+        matchesGoldenFile('goldens/change_email_$name.png'),
+      );
+    });
 
-  testWidgets('verify email golden: updated banner and countdown', (
-    WidgetTester tester,
-  ) async {
-    await pumpVerify(tester, const Locale('ar'), Brightness.dark);
+    testWidgets('email updated golden: $name', (WidgetTester tester) async {
+      await pumpVerify(tester, locale, brightness);
 
-    await tester.tap(find.text('تغيير البريد الإلكتروني'));
-    await tester.pump();
-    await tester.enterText(find.byType(TextField), 'ahmed.new@example.com');
-    await tester.tap(find.text('حفظ وإعادة إرسال الرمز'));
-    await tester.pump();
-    await tester.pump();
+      await tester.tap(
+        find.text(
+          locale.languageCode == 'ar'
+              ? 'تغيير البريد الإلكتروني'
+              : 'Change email address',
+        ),
+      );
+      await tester.pump();
+      await tester.enterText(find.byType(TextField), 'ahmed.new@example.com');
+      await tester.tap(
+        find.text(
+          locale.languageCode == 'ar'
+              ? 'حفظ وإعادة إرسال الرمز'
+              : 'Save and resend code',
+        ),
+      );
+      await tester.pump();
+      await tester.pump();
 
-    await expectLater(
-      find.byType(VerifyEmailPage),
-      matchesGoldenFile('goldens/verify_email_updated_ar_night.png'),
-    );
+      await expectLater(
+        find.byType(VerifyEmailPage),
+        matchesGoldenFile('goldens/email_updated_$name.png'),
+      );
 
-    // Let the countdown finish so no timer outlives the test.
-    await tester.pump(const Duration(seconds: 45));
-  });
+      // Let the countdown finish so no timer outlives the test.
+      await tester.pump(const Duration(seconds: 45));
+    });
+  }
 }
