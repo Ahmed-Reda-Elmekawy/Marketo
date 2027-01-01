@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  <img src="docs/readme/creativa-logo.jpg" alt="Creativa Mansoura" width="96">
+</p>
+
+<p align="center">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.3-02569B?logo=flutter&logoColor=white">
   <img alt="Dart" src="https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white">
   <img alt="Android" src="https://img.shields.io/badge/Android-first-3DDC84?logo=android&logoColor=white">
