@@ -503,8 +503,9 @@ class _GuidanceCard extends StatelessWidget {
   }
 }
 
-/// Three 112 x 44 feature chips from the start edge with 8 dp gaps,
-/// shrinking together on narrower screens. Labels only, not actions.
+/// Three 112 x 44 feature chips centered as a group with 8 dp gaps
+/// (30 dp margins on the 412 dp frame), shrinking together on
+/// narrower screens. Labels only, not actions.
 class _FeatureChips extends StatelessWidget {
   const _FeatureChips({
     required this.labels,
@@ -520,6 +521,7 @@ class _FeatureChips extends StatelessWidget {
   Widget build(BuildContext context) {
     final double chipWidth = math.min(112, (contentWidth - 16) / labels.length);
     return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: <Widget>[
         for (int i = 0; i < labels.length; i++) ...<Widget>[
           if (i > 0) const SizedBox(width: SpacingTokens.s8),
