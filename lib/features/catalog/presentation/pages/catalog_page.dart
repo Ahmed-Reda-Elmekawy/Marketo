@@ -366,9 +366,10 @@ class _ProductSliver extends StatelessWidget {
   Widget build(BuildContext context) {
     if (state.status == CatalogStatus.loading ||
         state.status == CatalogStatus.initial) {
-      return const SliverFillRemaining(
-        hasScrollBody: false,
-        child: ProductGridSkeleton(),
+      // Not SliverFillRemaining: it measures the child's intrinsic
+      // height, which a grid viewport cannot provide.
+      return const SliverToBoxAdapter(
+        child: ProductGridSkeleton(shrinkWrap: true),
       );
     }
     if (state.status == CatalogStatus.error) {

@@ -51,13 +51,24 @@ class _SkeletonBoxState extends State<SkeletonBox>
 
 /// Placeholder grid shown while the catalog loads.
 class ProductGridSkeleton extends StatelessWidget {
-  const ProductGridSkeleton({this.itemCount = 6, super.key});
+  const ProductGridSkeleton({
+    this.itemCount = 6,
+    this.shrinkWrap = false,
+    super.key,
+  });
 
   final int itemCount;
+
+  /// True when the skeleton sits inside another scrollable (the Home
+  /// page scroll): the grid then sizes to its content and never
+  /// scrolls on its own, so the page scroll moves it with the offers.
+  final bool shrinkWrap;
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
+      shrinkWrap: shrinkWrap,
+      physics: shrinkWrap ? const NeverScrollableScrollPhysics() : null,
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.xl,
         AppSpacing.sm,
