@@ -21,8 +21,10 @@ class LocaleCubit extends Cubit<Locale> {
     if (state.languageCode == languageCode) {
       return;
     }
-    await LocalStore.instance.setString(StoreKeys.locale, languageCode);
+    // Emit first so every screen switches in the same frame; saving the
+    // choice must never delay the visible change.
     emit(Locale(languageCode));
+    await LocalStore.instance.setString(StoreKeys.locale, languageCode);
   }
 
   void toggle() => setLocale(state.languageCode == 'ar' ? 'en' : 'ar');

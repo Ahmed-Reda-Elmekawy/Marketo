@@ -26,7 +26,7 @@ import '../features/favourites/presentation/cubit/favourites_cubit.dart';
 import '../l10n/app_localizations.dart';
 import '../l10n/locale_cubit.dart';
 
-class MarketoApp extends StatelessWidget {
+class MarketoApp extends StatefulWidget {
   const MarketoApp({this.catalogRepository, this.orderRepository, super.key});
 
   /// Optional overrides used by the widget tests; production builds leave them
@@ -35,13 +35,38 @@ class MarketoApp extends StatelessWidget {
   final OrderRepository? orderRepository;
 
   @override
+  State<MarketoApp> createState() => _MarketoAppState();
+}
+
+class _MarketoAppState extends State<MarketoApp>
+    with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    // ThemeMode.system must follow the OS switch immediately, on the
+    // screen already open, without waiting for a navigation rebuild.
+    setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ApiClient? apiClient = AppConfig.hasApi
         ? ApiClient(baseUrl: AppConfig.apiBaseUrl)
         : null;
 
     final CatalogRepository catalog =
-        catalogRepository ??
+        widget.catalogRepository ??
         CatalogRepositoryImpl(
           demoDataSource: const DemoCatalogDataSource(),
           bundledDataSource: BundledCatalogDataSource(),
@@ -51,7 +76,7 @@ class MarketoApp extends StatelessWidget {
         );
 
     final OrderRepository orders =
-        orderRepository ??
+        widget.orderRepository ??
         OrderRepositoryImpl(
           remote: apiClient == null
               ? null
@@ -90,6 +115,9 @@ class MarketoApp extends StatelessWidget {
                   theme: AppTheme.light(locale),
                   darkTheme: AppTheme.dark(locale),
                   themeMode: mode,
+                  // Apply the chosen appearance in the same frame instead
+                  // of cross-fading theme colors over 200ms.
+                  themeAnimationDuration: Duration.zero,
                   locale: locale,
                   supportedLocales: AppLocalizations.supportedLocales,
                   localizationsDelegates:

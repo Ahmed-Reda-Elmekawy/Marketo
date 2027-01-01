@@ -23,7 +23,9 @@ class ThemeCubit extends Cubit<ThemeMode> {
     if (state == mode) {
       return;
     }
-    await LocalStore.instance.setString(StoreKeys.themeMode, mode.name);
+    // Emit first so every screen switches in the same frame; saving the
+    // choice must never delay the visible change.
     emit(mode);
+    await LocalStore.instance.setString(StoreKeys.themeMode, mode.name);
   }
 }
