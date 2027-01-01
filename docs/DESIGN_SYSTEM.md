@@ -485,6 +485,23 @@ Notes:
   (`SafeArea`).
 
 
+## Account confirmation wordmark
+
+- Verify Phone, Code Sent, Confirm Password and Password Changed
+  carry the same wordmark-only brand moment as the other auth
+  screens: the brush MARKETO wordmark alone at 168 x 68, centered
+  under the back bar, white at night and navy in daylight
+  (`AuthWordmark`, which picks the file through
+  `BrandAssets.wordmarkFor`), never the full lockup. The back
+  button and the screen content keep their existing geometry; the
+  content area simply starts below the wordmark and scrolls or
+  centers in the remaining space, in Arabic and English alike.
+- The order-success confirmation carries the same centered
+  168 x 68 wordmark at the top, above the success mark and the
+  order summary (and above the empty state when no order is
+  found), so every account and order confirmation reads as one
+  family.
+
 ## Bottom navigation
 
 - The bottom navigation bar carries five tabs in this order:
