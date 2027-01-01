@@ -99,6 +99,8 @@ from a single file. See [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 
 **Design file:** [Marketo — New Identity on Figma](https://www.figma.com/design/egyCGY4LbMhtjwpssqdX45/Marketo-%E2%80%94-New-Identity) — design system, every screen in four modes, wireframes, user journey, case study and the interactive full-cycle prototype.
 
+**Local design file:** [design/Marketo-New-Identity.fig](design/Marketo-New-Identity.fig) — a downloadable copy of the same Figma file, kept in this repository.
+
 Details I care about: back arrows are vector icons centred in their 48dp
 targets, field icons sit at the end of the field (email and password values
 are always LTR, even on Arabic screens), password rules appear only while
