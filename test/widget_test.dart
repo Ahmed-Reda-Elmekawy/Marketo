@@ -1,5 +1,5 @@
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show Icons;
+import 'package:material_ui/material_ui.dart' show IconData, Icons;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:marketo/app/app.dart';
 import 'package:marketo/core/data/local_store.dart';
@@ -53,6 +53,33 @@ void main() {
     expect(find.text('التوصيل إلى'), findsNothing);
     expect(find.text('اختر عنوانًا'), findsNothing);
 
+    // Five bottom tabs, Favourites included.
+    final SemanticsHandle semantics = tester.ensureSemantics();
+    for (final String label in <String>[
+      'الرئيسية',
+      'الأقسام',
+      'المفضلة',
+      'السلة',
+      'حسابي',
+    ]) {
+      expect(find.bySemanticsLabel(label), findsOneWidget, reason: label);
+    }
+
+    // The header carries notifications only: no cart or favourites
+    // icon sits in the header band. Those icons belong to the bottom
+    // bar (and the product-card heart) further down the screen.
+    expect(find.byIcon(Icons.notifications_none_rounded), findsOneWidget);
+    for (final IconData icon in <IconData>[
+      Icons.shopping_cart_outlined,
+      Icons.favorite_border_rounded,
+      Icons.favorite_border,
+    ]) {
+      for (final Element element in find.byIcon(icon).evaluate()) {
+        final double top = tester.getTopLeft(find.byWidget(element.widget)).dy;
+        expect(top, greaterThan(120), reason: '$icon in the header');
+      }
+    }
+
     // The brand lockup stays on the left even in Arabic RTL, with
     // the header actions on the right.
     final Finder logo = find.byWidgetPredicate(
@@ -64,10 +91,11 @@ void main() {
     );
     expect(logo, findsOneWidget);
     final double logoLeft = tester.getTopLeft(logo).dx;
-    final double cartLeft = tester
-        .getTopLeft(find.byIcon(Icons.shopping_cart_outlined).first)
+    final double notificationsLeft = tester
+        .getTopLeft(find.byIcon(Icons.notifications_none_rounded))
         .dx;
     expect(logoLeft, lessThan(60));
-    expect(cartLeft, greaterThan(logoLeft + 200));
+    expect(notificationsLeft, greaterThan(logoLeft + 200));
+    semantics.dispose();
   });
 }
