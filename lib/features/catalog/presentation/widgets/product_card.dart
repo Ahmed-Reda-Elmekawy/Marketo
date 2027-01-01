@@ -251,59 +251,21 @@ class _CartControl extends StatelessWidget {
             ),
           );
         }
-        // Added state is unmistakable: a filled success-green cart with
-        // a check badge, next to the quantity stepper.
+        // Added state: the cart icon is replaced by the quantity
+        // stepper (minus, quantity, plus) in the design colors, so
+        // the quantity can be increased or decreased in place. The
+        // 48 height matches the add icon, so the card does not jump.
         return SizedBox(
           height: 48,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.end,
-            children: <Widget>[
-              ExcludeSemantics(
-                child: SizedBox(
-                  width: 40,
-                  height: 48,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: <Widget>[
-                      Icon(
-                        Icons.shopping_cart_rounded,
-                        size: 26,
-                        color: AppColors.success,
-                      ),
-                      PositionedDirectional(
-                        top: 5,
-                        end: 1,
-                        child: Container(
-                          width: 16,
-                          height: 16,
-                          decoration: BoxDecoration(
-                            color: AppColors.success,
-                            shape: BoxShape.circle,
-                            border: Border.all(
-                              color: AppColors.card,
-                              width: 1.5,
-                            ),
-                          ),
-                          child: Icon(
-                            Icons.check_rounded,
-                            size: 11,
-                            color: AppColors.card,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(width: 4),
-              QuantityStepper(
-                compact: true,
-                value: qty,
-                onIncrement: () => context.read<CartCubit>().add(product),
-                onDecrement: () =>
-                    context.read<CartCubit>().decrement(product.id),
-              ),
-            ],
+          child: Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: QuantityStepper(
+              compact: true,
+              value: qty,
+              onIncrement: () => context.read<CartCubit>().add(product),
+              onDecrement: () =>
+                  context.read<CartCubit>().decrement(product.id),
+            ),
           ),
         );
       },

@@ -511,10 +511,13 @@ Notes:
   small amber plus inside an invisible 48x48 tap target at the end
   of the price row; the price sits opposite it and long prices step
   down a size instead of wrapping.
-- Once the item is in the cart the icon turns success-green with a
-  check badge, so added and not-added are unmistakable at a glance.
-  In the app the quantity stepper sits beside the added icon at the
-  same 48 height, so the card does not jump.
+- Once the item is in the cart the cart icon is replaced by the
+  quantity stepper (minus, quantity, plus) in the design colors:
+  surface fill, border outline, amber step icons and ink value,
+  72x32 with the minus / value / plus order left-to-right in both
+  languages. No green is used for the added state. In the app the
+  stepper sits in the same 48 height as the add icon, so the card
+  does not jump, and decreasing to zero brings the cart icon back.
 
 ## Product details gallery and variants
 
