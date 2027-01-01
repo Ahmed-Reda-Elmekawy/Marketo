@@ -485,15 +485,29 @@ Notes:
   (`SafeArea`).
 
 
+## Bottom navigation
+
+- The bottom navigation bar carries five tabs in this order:
+  Home, Categories, Favourites, Cart and My account. Favourites
+  uses the outline heart when inactive and the filled heart when
+  active, with the same amber active colour, active dot and
+  count badge style as the other tabs; its badge shows how many
+  products are saved, and the Cart badge shows the cart count.
+- Favourites is a tab, not a pushed page: it opens from the bar
+  (and from the My account menu) with the bar visible and the
+  Favourites tab active, and its header has no back button.
+
 ## Home header
 
 - The home header carries the brand mark and wordmark with the
-  favourites, notifications and cart actions only. It has no
+  notifications action only. Favourites and Cart live in the
+  bottom navigation bar and have no header shortcuts, on Home
+  or on any other tab header. The header has no
   delivery-address selector: the delivery address is chosen on
   the checkout/order page only, never on Home.
 - The brand lockup always sits on the left of the header, even
-  in Arabic RTL; the favourites, notifications and cart actions
-  stay on the right in both languages.
+  in Arabic RTL; the notifications action stays on the right in
+  both languages.
 - Home is one vertical scroll: the header, search, offers
   banner/carousel, trust strip, category chips and product grid
   all move together, so scrolling down to the products also
@@ -518,6 +532,19 @@ Notes:
   languages. No green is used for the added state. In the app the
   stepper sits in the same 48 height as the add icon, so the card
   does not jump, and decreasing to zero brings the cart icon back.
+
+## Product details favourite
+
+- Product details carry a favourite heart toggle at the top end
+  of the gallery, opposite the back button. It mirrors the saved
+  state exactly: an outline heart in ink when the product is not
+  saved, and a filled amber heart when it is. Tapping it adds or
+  removes the product through the same favourites store the
+  Favourites tab reads, so the tab badge and grid update at once.
+  No green is used for the saved state.
+- The toggle announces its action and state to screen readers in
+  both languages (`Add to favourites` / `Remove from favourites`
+  and the Arabic equivalents), as a toggled button.
 
 ## Product details gallery and variants
 
