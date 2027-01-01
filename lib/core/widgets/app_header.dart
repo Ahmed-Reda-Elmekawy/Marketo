@@ -355,6 +355,10 @@ class FilterPill extends StatelessWidget {
               ],
               Text(
                 label,
+                // Long category names widen the pill instead of wrapping
+                // onto a second line or being truncated.
+                maxLines: 1,
+                softWrap: false,
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
