@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +9,7 @@ import '../../../../core/widgets/app_fields.dart';
 import '../../../../core/widgets/app_header.dart';
 import '../../../../core/widgets/app_sheet.dart';
 import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/widgets/user_avatar.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../l10n/language_sheet.dart';
 import '../../../favourites/presentation/cubit/favourites_cubit.dart';
@@ -109,7 +108,6 @@ class AccountPage extends StatelessWidget {
             builder: (BuildContext context, List<String> favourites) {
               final bool signedIn = account.isSignedIn;
               final String avatar = account.account?.avatarPath ?? '';
-              final bool hasAvatar = avatar.isNotEmpty && File(avatar).existsSync();
 
               return ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 20, 24),
@@ -142,19 +140,7 @@ class AccountPage extends StatelessWidget {
                         children: <Widget>[
                           Row(
                             children: <Widget>[
-                              Container(
-                                width: 56,
-                                height: 56,
-                                decoration: BoxDecoration(
-                                  color: AppColors.accentTint,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: Icon(
-                                  Icons.person_outline_rounded,
-                                  size: 30,
-                                  color: AppColors.accent,
-                                ),
-                              ),
+                              const UserAvatar(size: 56),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(
@@ -213,50 +199,11 @@ class AccountPage extends StatelessWidget {
                         children: <Widget>[
                           GestureDetector(
                             onTap: () => _pickPhoto(context, avatar),
-                            child: Stack(
-                              clipBehavior: Clip.none,
-                              children: <Widget>[
-                                Container(
-                                  width: 56,
-                                  height: 56,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.accentTint,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  clipBehavior: Clip.antiAlias,
-                                  child: hasAvatar
-                                      ? Image.file(
-                                          File(avatar),
-                                          fit: BoxFit.cover,
-                                        )
-                                      : Icon(
-                                          Icons.person_rounded,
-                                          size: 30,
-                                          color: AppColors.accent,
-                                        ),
-                                ),
-                                PositionedDirectional(
-                                  bottom: -2,
-                                  start: -2,
-                                  child: Container(
-                                    width: 22,
-                                    height: 22,
-                                    decoration: BoxDecoration(
-                                      color: AppColors.ink,
-                                      shape: BoxShape.circle,
-                                      border: Border.all(
-                                        color: Colors.white,
-                                        width: 2,
-                                      ),
-                                    ),
-                                    child: const Icon(
-                                      Icons.camera_alt_rounded,
-                                      size: 11,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                            child: UserAvatar(
+                              avatarPath: avatar,
+                              size: 56,
+                              showCameraBadge: true,
+                              semanticLabel: l10n.t('account.photoSheetTitle'),
                             ),
                           ),
                           const SizedBox(width: 12),

@@ -534,3 +534,18 @@ Notes:
   variant values are never invented. The current catalogue carries
   extra images in Odoo but no attribute variants yet, so the
   selector stays hidden until variant data exists.
+
+## User photo and default avatar
+
+- Profile and the drawer header show the shopper's uploaded photo
+  filling the circular avatar (cover, centered), in Figma (draft
+  and approved, all four modes) and in the app through the shared
+  `UserAvatar` widget.
+- With no uploaded photo — or when the stored file is missing or
+  unreadable — the default person icon shows on the tinted circle.
+  Initials are never used as a fallback, and guests get the same
+  default icon.
+- Tapping the Profile avatar (camera badge on its start-bottom
+  corner) opens the photo sheet: camera, gallery, or remove.
+  Removing the photo returns to the default icon. Display-only
+  surfaces such as the drawer header show no camera badge.

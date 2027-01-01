@@ -1,11 +1,10 @@
-import 'dart:io';
-
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_sheet.dart';
 import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/widgets/user_avatar.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// Opens the profile photo sheet (frame 27). Returns the picked path, `''`
@@ -68,7 +67,6 @@ class _PhotoSheetState extends State<_PhotoSheet> {
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
     final bool hasPhoto = widget.currentPath.isNotEmpty;
-    final bool exists = hasPhoto && File(widget.currentPath).existsSync();
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -77,22 +75,7 @@ class _PhotoSheetState extends State<_PhotoSheet> {
           padding: const EdgeInsets.fromLTRB(16, 12, 20, 8),
           child: Column(
             children: <Widget>[
-              Container(
-                width: 62,
-                height: 62,
-                decoration: BoxDecoration(
-                  color: AppColors.accentTint,
-                  shape: BoxShape.circle,
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: exists
-                    ? Image.file(File(widget.currentPath), fit: BoxFit.cover)
-                    : Icon(
-                        Icons.person_rounded,
-                        size: 34,
-                        color: AppColors.accent,
-                      ),
-              ),
+              UserAvatar(avatarPath: widget.currentPath, size: 62),
               const SizedBox(height: 12),
               Text(
                 l10n.t('account.photoSheetTitle'),
