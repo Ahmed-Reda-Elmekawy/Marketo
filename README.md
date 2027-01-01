@@ -93,6 +93,8 @@ implemented to match. Design tokens live in one place in the app
 (`lib/core/theme/design_tokens.dart`), so the whole identity can be retuned
 from a single file. See [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md).
 
+**Design file:** [Marketo — New Identity on Figma](https://www.figma.com/design/egyCGY4LbMhtjwpssqdX45/Marketo-%E2%80%94-New-Identity) — design system, every screen in four modes, wireframes, user journey, case study and the interactive full-cycle prototype.
+
 Details I care about: back arrows are vector icons centred in their 48dp
 targets, field icons sit at the end of the field (email and password values
 are always LTR, even on Arabic screens), password rules appear only while
@@ -208,6 +210,7 @@ all four modes, so a design change that breaks a mode fails loudly.
 
 - Email: [ahmed.reda.elmekawy@gmail.com](mailto:ahmed.reda.elmekawy@gmail.com)
 - GitHub: [@Ahmed-Reda-Elmekawy](https://github.com/Ahmed-Reda-Elmekawy)
+- Figma: [Marketo — New Identity](https://www.figma.com/design/egyCGY4LbMhtjwpssqdX45/Marketo-%E2%80%94-New-Identity)
 
 ---
 
