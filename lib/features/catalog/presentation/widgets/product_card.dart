@@ -209,36 +209,28 @@ class _CartControl extends StatelessWidget {
               sum + (item.product.id == product.id ? item.quantity : 0),
         );
         if (qty == 0) {
-          return Material(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(14),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: () => context.read<CartCubit>().add(product),
-              child: SizedBox(
-                height: 44,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: <Widget>[
-                    Icon(
-                      Icons.add_shopping_cart_rounded,
-                      size: 18,
+          // Icon-only add button (48x48, cart glyph, no text label);
+          // the localized label is kept for screen readers.
+          return Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: Semantics(
+              button: true,
+              label: AppLocalizations.of(context).t('home.addToCart'),
+              child: Material(
+                color: AppColors.primary,
+                borderRadius: BorderRadius.circular(14),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(14),
+                  onTap: () => context.read<CartCubit>().add(product),
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Icon(
+                      Icons.shopping_cart_rounded,
+                      size: 22,
                       color: AppColors.tokens.onAmber,
                     ),
-                    const SizedBox(width: 6),
-                    Flexible(
-                      child: Text(
-                        AppLocalizations.of(context).t('home.addToCart'),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: AppColors.tokens.onAmber,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
