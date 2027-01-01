@@ -494,6 +494,14 @@ Notes:
 - The brand lockup always sits on the left of the header, even
   in Arabic RTL; the favourites, notifications and cart actions
   stay on the right in both languages.
+- Home is one vertical scroll: the header, search, offers
+  banner/carousel, trust strip, category chips and product grid
+  all move together, so scrolling down to the products also
+  scrolls the offers section away. The offers section is never
+  pinned above a separately scrolling grid; only the bottom
+  navigation bar stays fixed. Horizontal gestures on the offers
+  carousel and category chips stay horizontal, and vertical
+  page scroll always wins over them.
 
 ## Product card add-to-cart button
 

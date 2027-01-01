@@ -24,6 +24,12 @@ import '../widgets/product_card.dart';
 
 /// Home tab: brand header, search, weekly banner, category
 /// chips and the product grid.
+///
+/// The whole page is one vertical scroll: the header, search,
+/// offers banner, trust strip, category chips and product grid
+/// all move together, so scrolling down to the products also
+/// scrolls the offers section away. Only the bottom navigation
+/// bar (in the app shell) stays fixed.
 class CatalogPage extends StatelessWidget {
   const CatalogPage({super.key});
 
@@ -36,67 +42,81 @@ class CatalogPage extends StatelessWidget {
       bottom: false,
       child: BlocBuilder<CatalogCubit, CatalogState>(
         builder: (BuildContext context, CatalogState state) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              _Header(l10n: l10n),
-              const SizedBox(height: 12),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-                child: _SearchBar(l10n: l10n),
-              ),
-              const SizedBox(height: 12),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-                child: _WeeklyBanner(),
-              ),
-              const SizedBox(height: 12),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-                child: _TrustStrip(),
-              ),
-              const SizedBox(height: 12),
-              SizedBox(
-                height: 34,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.xl,
-                  ),
+          return CustomScrollView(
+            slivers: <Widget>[
+              SliverToBoxAdapter(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
-                    FilterPill(
-                      label: l10n.t('home.08'),
-                      selected: state.selectedCategoryId == null,
-                      onTap: () =>
-                          context.read<CatalogCubit>().selectCategory(null),
-                    ),
-                    const SizedBox(width: 8),
-                    for (final Category category
-                        in state.categories) ...<Widget>[
-                      FilterPill(
-                        icon: CategoryStyle.iconFor(category),
-                        label: category.name(language),
-                        selected: state.selectedCategoryId == category.id,
-                        onTap: () => context
-                            .read<CatalogCubit>()
-                            .selectCategory(category.id),
+                    _Header(l10n: l10n),
+                    const SizedBox(height: 12),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xl,
                       ),
-                      const SizedBox(width: 8),
-                    ],
+                      child: _SearchBar(l10n: l10n),
+                    ),
+                    const SizedBox(height: 12),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xl,
+                      ),
+                      child: _WeeklyBanner(),
+                    ),
+                    const SizedBox(height: 12),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xl,
+                      ),
+                      child: _TrustStrip(),
+                    ),
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 34,
+                      child: ListView(
+                        scrollDirection: Axis.horizontal,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.xl,
+                        ),
+                        children: <Widget>[
+                          FilterPill(
+                            label: l10n.t('home.08'),
+                            selected: state.selectedCategoryId == null,
+                            onTap: () => context
+                                .read<CatalogCubit>()
+                                .selectCategory(null),
+                          ),
+                          const SizedBox(width: 8),
+                          for (final Category category
+                              in state.categories) ...<Widget>[
+                            FilterPill(
+                              icon: CategoryStyle.iconFor(category),
+                              label: category.name(language),
+                              selected:
+                                  state.selectedCategoryId == category.id,
+                              onTap: () => context
+                                  .read<CatalogCubit>()
+                                  .selectCategory(category.id),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    SectionHeader(
+                      title: l10n.t('home.14'),
+                      actionLabel: l10n.t('home.15'),
+                      onAction: () => context.go(AppRoutes.categories),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.xl,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
-              SectionHeader(
-                title: l10n.t('home.14'),
-                actionLabel: l10n.t('home.15'),
-                onAction: () => context.go(AppRoutes.categories),
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: _Grid(state: state, l10n: l10n, language: language),
-              ),
+              _ProductSliver(state: state, l10n: l10n, language: language),
             ],
           );
         },
@@ -329,8 +349,10 @@ class _WeeklyBanner extends StatelessWidget {
   }
 }
 
-class _Grid extends StatelessWidget {
-  const _Grid({
+/// Product area as a sliver of the page scroll, so it moves
+/// together with the offers banner above it.
+class _ProductSliver extends StatelessWidget {
+  const _ProductSliver({
     required this.state,
     required this.l10n,
     required this.language,
@@ -344,14 +366,20 @@ class _Grid extends StatelessWidget {
   Widget build(BuildContext context) {
     if (state.status == CatalogStatus.loading ||
         state.status == CatalogStatus.initial) {
-      return const ProductGridSkeleton();
+      return const SliverFillRemaining(
+        hasScrollBody: false,
+        child: ProductGridSkeleton(),
+      );
     }
     if (state.status == CatalogStatus.error) {
-      return ErrorState(
-        title: l10n.t('common.errorTitle'),
-        message: l10n.t('common.errorBody'),
-        retryLabel: l10n.t('common.errorRetry'),
-        onRetry: () => context.read<CatalogCubit>().loadCatalog(),
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: ErrorState(
+          title: l10n.t('common.errorTitle'),
+          message: l10n.t('common.errorBody'),
+          retryLabel: l10n.t('common.errorRetry'),
+          onRetry: () => context.read<CatalogCubit>().loadCatalog(),
+        ),
       );
     }
 
@@ -361,52 +389,59 @@ class _Grid extends StatelessWidget {
           state.query.trim().isNotEmpty ||
           state.minPrice != null ||
           state.maxPrice != null;
-      return EmptyState(
-        icon: searching ? Icons.search_off_rounded : Icons.inventory_2_outlined,
-        title: searching
-            ? l10n.t(
-                'search.noResults',
-                args: <String, String>{'q': state.query.trim()},
-              )
-            : l10n.t('common.errorTitle'),
-        message: searching
-            ? l10n.t('search.noResultsBody')
-            : l10n.t('common.errorBody'),
-        actionLabel: searching
-            ? l10n.t('search.clear')
-            : l10n.t('common.retry'),
-        onAction: () {
-          final CatalogCubit cubit = context.read<CatalogCubit>();
-          cubit.clearQuery();
-          cubit.clearFilters();
-          if (!searching) {
-            cubit.loadCatalog();
-          }
-        },
+      return SliverFillRemaining(
+        hasScrollBody: false,
+        child: EmptyState(
+          icon: searching
+              ? Icons.search_off_rounded
+              : Icons.inventory_2_outlined,
+          title: searching
+              ? l10n.t(
+                  'search.noResults',
+                  args: <String, String>{'q': state.query.trim()},
+                )
+              : l10n.t('common.errorTitle'),
+          message: searching
+              ? l10n.t('search.noResultsBody')
+              : l10n.t('common.errorBody'),
+          actionLabel: searching
+              ? l10n.t('search.clear')
+              : l10n.t('common.retry'),
+          onAction: () {
+            final CatalogCubit cubit = context.read<CatalogCubit>();
+            cubit.clearQuery();
+            cubit.clearFilters();
+            if (!searching) {
+              cubit.loadCatalog();
+            }
+          },
+        ),
       );
     }
 
-    return GridView.builder(
+    return SliverPadding(
       padding: const EdgeInsets.fromLTRB(
         AppSpacing.xl,
         0,
         AppSpacing.xl,
         AppSpacing.xl,
       ),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: AppSpacing.md,
-        crossAxisSpacing: AppSpacing.md,
-        childAspectRatio: 0.52,
+      sliver: SliverGrid.builder(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 2,
+          mainAxisSpacing: AppSpacing.md,
+          crossAxisSpacing: AppSpacing.md,
+          childAspectRatio: 0.52,
+        ),
+        itemCount: products.length,
+        itemBuilder: (BuildContext context, int index) {
+          final Product product = products[index];
+          return ProductCard(
+            product: product,
+            onTap: () => context.push(AppRoutes.productPath(product.id)),
+          );
+        },
       ),
-      itemCount: products.length,
-      itemBuilder: (BuildContext context, int index) {
-        final Product product = products[index];
-        return ProductCard(
-          product: product,
-          onTap: () => context.push(AppRoutes.productPath(product.id)),
-        );
-      },
     );
   }
 }
