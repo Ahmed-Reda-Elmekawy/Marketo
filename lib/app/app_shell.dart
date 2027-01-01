@@ -112,7 +112,11 @@ class _TabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color color = active ? AppColors.accent : AppColors.muted;
+    // Daylight amber on the white bar is washed out, so the active tab
+    // uses the darker daylight price amber; Night keeps the bright accent.
+    final Color color = active
+        ? (AppColors.isDark ? AppColors.accent : AppColors.tokens.price)
+        : AppColors.muted;
     Widget iconWidget = Icon(icon, size: 23, color: color);
     if (badgeCount > 0) {
       iconWidget = Stack(
@@ -173,7 +177,7 @@ class _TabButton extends StatelessWidget {
               width: 4,
               height: 4,
               decoration: BoxDecoration(
-                color: active ? AppColors.accent : Colors.transparent,
+                color: active ? color : Colors.transparent,
                 shape: BoxShape.circle,
               ),
             ),
