@@ -10,6 +10,7 @@ class ProductImage extends StatelessWidget {
   const ProductImage({
     required this.product,
     this.fit = BoxFit.cover,
+    this.imageUrlOverride = '',
     super.key,
   });
 
@@ -30,8 +31,13 @@ class ProductImage extends StatelessWidget {
   final Product product;
   final BoxFit fit;
 
+  /// Gallery image to show instead of the product's main image.
+  final String imageUrlOverride;
+
   bool get _hasVideoOnlyUrl {
-    final String url = product.imageUrl.trim();
+    final String url = imageUrlOverride.trim().isNotEmpty
+        ? imageUrlOverride.trim()
+        : product.imageUrl.trim();
     if (url.isEmpty) {
       return false;
     }
@@ -68,7 +74,9 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String imageUrl = product.imageUrl.trim();
+    final String imageUrl = imageUrlOverride.trim().isNotEmpty
+        ? imageUrlOverride.trim()
+        : product.imageUrl.trim();
     final bool hasImageUrl = imageUrl.isNotEmpty && !_hasVideoOnlyUrl;
     final bool hasImageAsset = product.imageAsset.trim().isNotEmpty;
 

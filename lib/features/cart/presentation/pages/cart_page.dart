@@ -213,6 +213,19 @@ class _CartLine extends StatelessWidget {
                     height: 1.4,
                   ),
                 ),
+                if (item.variantLabel.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    item.variantLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                ],
                 if (product.sku.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 4),
                   Text(

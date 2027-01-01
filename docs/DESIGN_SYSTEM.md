@@ -516,3 +516,18 @@ Notes:
   In the app the quantity stepper sits beside the added icon at the
   same 48 height, so the card does not jump.
 
+## Product details gallery and variants
+
+- Product details show every product image, not only the main one:
+  a swipeable gallery with a thumbnail strip and a `1 / N` counter
+  appears whenever the product has more than one image, and tapping
+  a thumbnail jumps to that image. With a single image the gallery
+  stays a single picture with no counter or thumbnails.
+- Variant selectors (size, colour, or any other attribute group)
+  appear only when the product really has variant data: one
+  labelled chip row per group, exactly one selected value per
+  group, and the selection is carried into the cart line and the
+  order. A product without variants shows no selector at all;
+  variant values are never invented. The current catalogue carries
+  extra images in Odoo but no attribute variants yet, so the
+  selector stays hidden until variant data exists.

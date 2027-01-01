@@ -9,13 +9,21 @@ import 'cart_state.dart';
 class CartCubit extends Cubit<CartState> {
   CartCubit() : super(const CartState());
 
-  void add(Product product, {int quantity = 1}) {
+  void add(Product product, {int quantity = 1, String variantLabel = ''}) {
     final List<CartItem> items = List<CartItem>.of(state.items);
     final int index = items.indexWhere(
-      (CartItem item) => item.product.id == product.id,
+      (CartItem item) =>
+          item.product.id == product.id &&
+          item.variantLabel == variantLabel,
     );
     if (index == -1) {
-      items.add(CartItem(product: product, quantity: quantity));
+      items.add(
+        CartItem(
+          product: product,
+          quantity: quantity,
+          variantLabel: variantLabel,
+        ),
+      );
     } else {
       items[index] = items[index].copyWith(
         quantity: items[index].quantity + quantity,

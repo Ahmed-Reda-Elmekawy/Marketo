@@ -30,8 +30,9 @@ class ProductPage extends StatefulWidget {
 
 class _ProductPageState extends State<ProductPage> {
   int _quantity = 1;
-  String _colour = '';
-  int _attribute = 0;
+
+  /// Selected value index per variant group.
+  final Map<int, int> _variantSelection = <int, int>{};
 
   @override
   Widget build(BuildContext context) {
@@ -173,10 +174,12 @@ class _ProductPageState extends State<ProductPage> {
                               height: 1.75,
                             ),
                           ),
-                          if (product.colors.isNotEmpty) ...<Widget>[
+                          for (int g = 0;
+                              g < product.effectiveVariantGroups.length;
+                              g++) ...<Widget>[
                             const SizedBox(height: 16),
                             Text(
-                              l10n.t('product.colour'),
+                              product.effectiveVariantGroups[g].name(language),
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,
@@ -188,80 +191,53 @@ class _ProductPageState extends State<ProductPage> {
                               spacing: 8,
                               runSpacing: 8,
                               children: <Widget>[
-                                for (final String colour in product.colors)
+                                for (int v = 0;
+                                    v <
+                                        product.effectiveVariantGroups[g]
+                                            .values(language)
+                                            .length;
+                                    v++)
                                   GestureDetector(
-                                    onTap: () =>
-                                        setState(() => _colour = colour),
+                                    onTap: () => setState(
+                                      () => _variantSelection[g] = v,
+                                    ),
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 7,
+                                      constraints: const BoxConstraints(
+                                        minWidth: 52,
+                                        minHeight: 44,
                                       ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 10,
+                                      ),
+                                      alignment: Alignment.center,
                                       decoration: BoxDecoration(
-                                        color: _colour == colour
+                                        color: (_variantSelection[g] ?? 0) == v
                                             ? AppColors.accentTint
                                             : AppColors.card,
-                                        borderRadius: BorderRadius.circular(8),
+                                        borderRadius: BorderRadius.circular(12),
                                         border: Border.all(
-                                          color: _colour == colour
-                                              ? AppColors.accent
-                                              : AppColors.border,
+                                          color:
+                                              (_variantSelection[g] ?? 0) == v
+                                                  ? AppColors.accent
+                                                  : AppColors.border,
+                                          width:
+                                              (_variantSelection[g] ?? 0) == v
+                                                  ? 1.6
+                                                  : 1,
                                         ),
                                       ),
                                       child: Text(
-                                        colour,
+                                        product.effectiveVariantGroups[g]
+                                            .values(language)[v],
                                         style: TextStyle(
-                                          fontSize: 11.5,
+                                          fontSize: 12,
                                           fontWeight: FontWeight.w700,
                                           color: AppColors.ink,
                                         ),
                                       ),
                                     ),
                                   ),
-                              ],
-                            ),
-                          ],
-                          if (product.attributes.isNotEmpty) ...<Widget>[
-                            const SizedBox(height: 16),
-                            Row(
-                              children: <Widget>[
-                                for (int i = 0;
-                                    i < product.attributes.length;
-                                    i++) ...<Widget>[
-                                  if (i > 0) const SizedBox(width: 8),
-                                  Expanded(
-                                    child: GestureDetector(
-                                      onTap: () =>
-                                          setState(() => _attribute = i),
-                                      child: Container(
-                                        height: 34,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          color: _attribute == i
-                                              ? AppColors.accentTint
-                                              : AppColors.card,
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          border: Border.all(
-                                            color: _attribute == i
-                                                ? AppColors.accent
-                                                : AppColors.border,
-                                          ),
-                                        ),
-                                        child: Text(
-                                          product.attributes[i],
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.ink,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ],
                               ],
                             ),
                           ],
@@ -345,6 +321,13 @@ class _ProductPageState extends State<ProductPage> {
                 child: _StickyBar(
                   product: product,
                   quantity: _quantity,
+                  variantLabel: <String>[
+                    for (int g = 0;
+                        g < product.effectiveVariantGroups.length;
+                        g++)
+                      '${product.effectiveVariantGroups[g].name(language)}: '
+                          '${product.effectiveVariantGroups[g].values(language)[_variantSelection[g] ?? 0]}',
+                  ].join(' · '),
                 ),
               ),
             ],
@@ -355,15 +338,34 @@ class _ProductPageState extends State<ProductPage> {
   }
 }
 
-class _Gallery extends StatelessWidget {
+/// Swipeable gallery of every product image, with thumbnails and a
+/// position counter when the product has more than one image.
+class _Gallery extends StatefulWidget {
   const _Gallery({required this.product});
 
   final Product product;
 
   @override
+  State<_Gallery> createState() => _GalleryState();
+}
+
+class _GalleryState extends State<_Gallery> {
+  final PageController _controller = PageController();
+  int _index = 0;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final Product product = widget.product;
+    final List<String> images = product.galleryImages;
+    final bool multi = images.length > 1;
     return Container(
-      height: 262,
+      height: multi ? 318 : 262,
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -375,15 +377,30 @@ class _Gallery extends StatelessWidget {
         bottom: false,
         child: Stack(
           children: <Widget>[
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 20, 24),
-                child: Hero(
-                  tag: 'product-${product.id}',
-                  child: ProductImage(product: product, fit: BoxFit.contain),
+            if (multi)
+              PageView.builder(
+                controller: _controller,
+                itemCount: images.length,
+                onPageChanged: (int i) => setState(() => _index = i),
+                itemBuilder: (BuildContext context, int i) => Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 20, 88),
+                  child: ProductImage(
+                    product: product,
+                    fit: BoxFit.contain,
+                    imageUrlOverride: images[i],
+                  ),
+                ),
+              )
+            else
+              Center(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 20, 24),
+                  child: Hero(
+                    tag: 'product-${product.id}',
+                    child: ProductImage(product: product, fit: BoxFit.contain),
+                  ),
                 ),
               ),
-            ),
             PositionedDirectional(
               top: 8,
               start: 20,
@@ -413,36 +430,75 @@ class _Gallery extends StatelessWidget {
                 },
               ),
             ),
-            Positioned(
-              bottom: 38,
-              left: 0,
-              right: 0,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: <Widget>[
-                  Container(
-                    width: 18,
-                    height: 5,
-                    decoration: BoxDecoration(
-                      color: AppColors.accent,
-                      borderRadius: BorderRadius.circular(999),
+            if (multi) ...<Widget>[
+              PositionedDirectional(
+                bottom: 84,
+                end: 20,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.ink.withValues(alpha: 0.72),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: Text(
+                    '${_index + 1} / ${images.length}',
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      color: Color(0xFFFFFFFF),
                     ),
                   ),
-                  const SizedBox(width: 5),
-                  for (int i = 0; i < 2; i++) ...<Widget>[
-                    Container(
-                      width: 5,
-                      height: 5,
-                      decoration: BoxDecoration(
-                        color: AppColors.border,
-                        shape: BoxShape.circle,
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 24,
+                child: SizedBox(
+                  height: 56,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    itemCount: images.length,
+                    separatorBuilder: (BuildContext context, int i) =>
+                        const SizedBox(width: 8),
+                    itemBuilder: (BuildContext context, int i) =>
+                        GestureDetector(
+                      onTap: () => _controller.animateToPage(
+                        i,
+                        duration: const Duration(milliseconds: 280),
+                        curve: Curves.easeOut,
+                      ),
+                      child: Container(
+                        width: 56,
+                        height: 56,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: i == _index
+                                ? AppColors.accent
+                                : AppColors.border,
+                            width: i == _index ? 2.4 : 1,
+                          ),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(11),
+                          child: ProductImage(
+                            product: product,
+                            fit: BoxFit.cover,
+                            imageUrlOverride: images[i],
+                          ),
+                        ),
                       ),
                     ),
-                    if (i == 0) const SizedBox(width: 5),
-                  ],
-                ],
+                  ),
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),
@@ -479,10 +535,15 @@ class _PromiseLine extends StatelessWidget {
 }
 
 class _StickyBar extends StatelessWidget {
-  const _StickyBar({required this.product, required this.quantity});
+  const _StickyBar({
+    required this.product,
+    required this.quantity,
+    this.variantLabel = '',
+  });
 
   final Product product;
   final int quantity;
+  final String variantLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -526,7 +587,7 @@ class _StickyBar extends StatelessWidget {
                   onPressed: () {
                     context
                         .read<CartCubit>()
-                        .add(product, quantity: quantity);
+                        .add(product, quantity: quantity, variantLabel: variantLabel);
                     ScaffoldMessenger.of(context)
                       ..hideCurrentSnackBar()
                       ..showSnackBar(

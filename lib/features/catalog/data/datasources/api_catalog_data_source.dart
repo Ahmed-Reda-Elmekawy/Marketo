@@ -4,6 +4,7 @@ import '../../../../core/utils/pricing.dart';
 import '../../../../core/utils/product_meta.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
+import '../product_payload.dart';
 import 'catalog_remote_data_source.dart';
 
 /// Reads the catalogue from the Marketo API worker.
@@ -61,6 +62,9 @@ class ApiCatalogDataSource implements CatalogRemoteDataSource {
       cost: cost,
       sku: '${row['sku'] ?? ''}'.trim(),
       imageUrl: '${row['image_url'] ?? ''}',
+      imageUrls: parseImageUrls(row),
+      colors: parseStringList(row['colors']),
+      variantGroups: parseVariantGroups(row),
       rating: ratingFor(id),
       reviews: reviewCountFor(id),
     );
