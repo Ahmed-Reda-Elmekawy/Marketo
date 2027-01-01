@@ -211,29 +211,29 @@ class _CartControl extends StatelessWidget {
         if (qty == 0) {
           return Material(
             color: AppColors.primary,
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(14),
             child: InkWell(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(14),
               onTap: () => context.read<CartCubit>().add(product),
               child: SizedBox(
-                height: 38,
+                height: 44,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     Icon(
-                      Icons.shopping_cart_rounded,
-                      size: 16,
+                      Icons.add_shopping_cart_rounded,
+                      size: 18,
                       color: AppColors.tokens.onAmber,
                     ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 6),
                     Flexible(
                       child: Text(
                         AppLocalizations.of(context).t('home.addToCart'),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          fontSize: 12.5,
-                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
                           color: AppColors.tokens.onAmber,
                         ),
                       ),
@@ -245,7 +245,7 @@ class _CartControl extends StatelessWidget {
           );
         }
         return SizedBox(
-          height: 38,
+          height: 44,
           child: Center(
             child: QuantityStepper(
               compact: true,

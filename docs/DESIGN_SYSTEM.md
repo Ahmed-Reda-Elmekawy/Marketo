@@ -494,3 +494,17 @@ Notes:
 - The brand lockup always sits on the left of the header, even
   in Arabic RTL; the favourites, notifications and cart actions
   stay on the right in both languages.
+
+## Product card add-to-cart button
+
+- The card add control is never a bare `+`. In Figma (Home,
+  Favourites and Category Products, all four modes, draft and
+  approved) it is a 68x48 amber pill with radius 16, a cart icon
+  and the short label (`Add` in English, the Arabic equivalent in
+  Arabic), with dark on-amber content; the price sits opposite it
+  and long prices step down a size instead of wrapping.
+- In the app the same control spans the card width under the
+  price: 44 high, radius 14, amber, `add_shopping_cart` icon plus
+  the full add-to-cart label. Once the item is in the cart it
+  becomes the quantity stepper at the same 44 height, so the card
+  does not jump.
