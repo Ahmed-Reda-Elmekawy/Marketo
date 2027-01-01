@@ -173,6 +173,51 @@ function imageUrl(env, templateId) {
   return `${odooBase(env)}/web/image/product.template/${templateId}/image_512`;
 }
 
+function extraImageUrl(env, imageId) {
+  return `${odooBase(env)}/web/image/product.image/${imageId}/image_512`;
+}
+
+/// Variant groups per template, only for products that really have
+/// attribute lines in Odoo (size, colour, ...). Products without
+/// variants get no entry, so the app hides the selector for them.
+async function getVariantGroups(env, rows) {
+  const lineIds = rows.flatMap((row) =>
+    Array.isArray(row.attribute_line_ids) ? row.attribute_line_ids : [],
+  );
+  if (lineIds.length === 0) {
+    return new Map();
+  }
+  const lines = await readRecords(env, 'product.template.attribute.line', lineIds, [
+    'id',
+    'product_tmpl_id',
+    'attribute_id',
+    'value_ids',
+  ]);
+  const valueIds = lines.flatMap((line) =>
+    Array.isArray(line.value_ids) ? line.value_ids : [],
+  );
+  const values = valueIds.length
+    ? await readRecords(env, 'product.attribute.value', valueIds, ['id', 'name'])
+    : [];
+  const valueName = new Map(values.map((value) => [value.id, value.name]));
+  const groups = new Map();
+  for (const line of lines) {
+    const templateId = firstId(line.product_tmpl_id);
+    const name = Array.isArray(line.attribute_id) ? line.attribute_id[1] : '';
+    const options = (line.value_ids || [])
+      .map((id) => valueName.get(id))
+      .filter(Boolean);
+    if (!templateId || !name || options.length === 0) {
+      continue;
+    }
+    if (!groups.has(templateId)) {
+      groups.set(templateId, []);
+    }
+    groups.get(templateId).push({ name, values: options });
+  }
+  return groups;
+}
+
 function firstId(value) {
   if (Array.isArray(value) && value.length > 0) {
     const first = value[0];
@@ -200,14 +245,21 @@ async function getProducts(env) {
       'public_categ_ids',
       'categ_id',
       'product_variant_id',
+      'product_template_image_ids',
+      'attribute_line_ids',
     ],
     200,
   );
+  const variantGroups = await getVariantGroups(env, rows);
   return rows.map((row) => ({
     id: row.id,
     name: row.name,
     price: row.list_price,
     image_url: imageUrl(env, row.id),
+    image_urls: (row.product_template_image_ids || []).map((imageId) =>
+      extraImageUrl(env, imageId),
+    ),
+    variants: variantGroups.get(row.id) || [],
     category: firstId(row.public_categ_ids) ?? firstId(row.categ_id),
     sku: row.default_code || '',
   }));
