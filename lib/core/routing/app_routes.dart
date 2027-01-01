@@ -3,6 +3,7 @@ abstract final class AppRoutes {
   // Tabs
   static const String catalog = '/';
   static const String categories = '/categories';
+  static const String favourites = '/favourites';
   static const String cart = '/cart';
   static const String account = '/account';
 
@@ -25,7 +26,6 @@ abstract final class AppRoutes {
   static const String product = '/product';
   static const String filters = '/filters';
   static const String search = '/search';
-  static const String favourites = '/favourites';
   static const String checkout = '/checkout';
   static const String success = '/success';
 

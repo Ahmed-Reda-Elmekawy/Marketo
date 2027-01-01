@@ -12,9 +12,6 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../cart/presentation/cubit/cart_cubit.dart';
-import '../../../cart/presentation/cubit/cart_state.dart';
-import '../../../favourites/presentation/cubit/favourites_cubit.dart';
 import '../../domain/entities/category.dart';
 import '../../domain/entities/product.dart';
 import '../cubit/catalog_cubit.dart';
@@ -151,32 +148,12 @@ class _Header extends StatelessWidget {
             ),
             const Spacer(),
             const SizedBox(width: 8),
-            BlocBuilder<FavouritesCubit, List<String>>(
-              builder: (BuildContext context, List<String> favourites) {
-                return CircleIconButton(
-                  icon: Icons.favorite_border,
-                  dot: favourites.isNotEmpty,
-                  tooltip: l10n.t('favourites.title'),
-                  onPressed: () => context.push(AppRoutes.favourites),
-                );
-              },
-            ),
-            const SizedBox(width: 8),
+            // Favourites and Cart live in the bottom navigation bar;
+            // notifications is the only header action.
             CircleIconButton(
               icon: Icons.notifications_none_rounded,
               tooltip: l10n.t('notifications.title'),
               onPressed: () => context.push(AppRoutes.notifications),
-            ),
-            const SizedBox(width: 8),
-            BlocBuilder<CartCubit, CartState>(
-              builder: (BuildContext context, CartState cart) {
-                return CircleIconButton(
-                  icon: Icons.shopping_cart_outlined,
-                  badgeCount: cart.isEmpty ? null : cart.itemCount,
-                  tooltip: l10n.t('cart.title'),
-                  onPressed: () => context.go(AppRoutes.cart),
-                );
-              },
             ),
           ],
         ),

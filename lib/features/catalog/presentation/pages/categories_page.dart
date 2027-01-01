@@ -11,8 +11,6 @@ import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../cart/presentation/cubit/cart_cubit.dart';
-import '../../../cart/presentation/cubit/cart_state.dart';
 import '../../domain/entities/category.dart';
 import '../widgets/category_style.dart';
 import '../cubit/catalog_cubit.dart';
@@ -76,16 +74,6 @@ class _CategoriesPageState extends State<CategoriesPage> {
                           color: AppColors.ink,
                         ),
                       ),
-                    ),
-                    BlocBuilder<CartCubit, CartState>(
-                      builder: (BuildContext context, CartState cart) {
-                        return CircleIconButton(
-                          icon: Icons.shopping_cart_outlined,
-                          badgeCount: cart.isEmpty ? null : cart.itemCount,
-                          tooltip: l10n.t('cart.title'),
-                          onPressed: () => context.go(AppRoutes.cart),
-                        );
-                      },
                     ),
                   ],
                 ),

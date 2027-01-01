@@ -40,14 +40,6 @@ class _FavouritesPageState extends State<FavouritesPage> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
             MarketoAppBar(
-              showBack: true,
-              onBack: () {
-                if (context.canPop()) {
-                  context.pop();
-                } else {
-                  context.go(AppRoutes.catalog);
-                }
-              },
               title: l10n.t('favourites.title'),
               trailing: BlocBuilder<CatalogCubit, CatalogState>(
                 builder: (BuildContext context, CatalogState state) =>

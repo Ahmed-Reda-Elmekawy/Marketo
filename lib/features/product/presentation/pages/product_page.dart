@@ -11,7 +11,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
-import '../../../cart/presentation/cubit/cart_state.dart';
+import '../../../favourites/presentation/cubit/favourites_cubit.dart';
 import '../../../catalog/domain/entities/product.dart';
 import '../../../catalog/presentation/cubit/catalog_cubit.dart';
 import '../../../catalog/presentation/cubit/catalog_state.dart';
@@ -420,12 +420,23 @@ class _GalleryState extends State<_Gallery> {
             PositionedDirectional(
               top: 8,
               end: 20,
-              child: BlocBuilder<CartCubit, CartState>(
-                builder: (BuildContext context, CartState cart) {
+              child: BlocBuilder<FavouritesCubit, List<String>>(
+                builder: (BuildContext context, List<String> favourites) {
+                  final bool saved = favourites.contains(product.id);
+                  final AppLocalizations l10n = AppLocalizations.of(context);
+                  final String label = saved
+                      ? l10n.t('product.removeFromFavourites')
+                      : l10n.t('product.addToFavourites');
                   return CircleIconButton(
-                    icon: Icons.shopping_cart_outlined,
-                    badgeCount: cart.isEmpty ? null : cart.itemCount,
-                    onPressed: () => context.go(AppRoutes.cart),
+                    icon: saved
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    iconColor: saved ? AppColors.accent : AppColors.ink,
+                    tooltip: label,
+                    semanticLabel: label,
+                    toggled: saved,
+                    onPressed: () =>
+                        context.read<FavouritesCubit>().toggle(product.id),
                   );
                 },
               ),

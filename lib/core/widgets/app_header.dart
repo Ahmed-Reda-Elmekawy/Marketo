@@ -14,6 +14,9 @@ class CircleIconButton extends StatelessWidget {
     this.tooltip,
     this.size = 40,
     this.iconSize = 20,
+    this.iconColor,
+    this.semanticLabel,
+    this.toggled,
     super.key,
   });
 
@@ -24,6 +27,15 @@ class CircleIconButton extends StatelessWidget {
   final String? tooltip;
   final double size;
   final double iconSize;
+
+  /// Icon colour override, for example the amber filled favourite heart.
+  final Color? iconColor;
+
+  /// Screen-reader label; when set it replaces the tooltip semantics.
+  final String? semanticLabel;
+
+  /// Toggle state announced with [semanticLabel], when this is a toggle.
+  final bool? toggled;
 
   @override
   Widget build(BuildContext context) {
@@ -39,13 +51,14 @@ class CircleIconButton extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onPressed,
-          child: Icon(icon, size: iconSize, color: AppColors.ink),
+          child: Icon(icon, size: iconSize, color: iconColor ?? AppColors.ink),
         ),
       ),
     );
 
+    Widget result;
     if (badgeCount != null && badgeCount! > 0) {
-      return Stack(
+      result = Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
           button,
@@ -76,31 +89,38 @@ class CircleIconButton extends StatelessWidget {
           ),
         ],
       );
-    }
-
-    if (!dot) {
-      return tooltip == null
+    } else if (!dot) {
+      result = tooltip == null
           ? button
           : Tooltip(message: tooltip!, child: button);
-    }
-
-    return Stack(
-      clipBehavior: Clip.none,
-      children: <Widget>[
-        button,
-        PositionedDirectional(
-          top: 3,
-          end: 3,
-          child: Container(
-            width: 9,
-            height: 9,
-            decoration: BoxDecoration(
-              color: AppColors.accent,
-              shape: BoxShape.circle,
+    } else {
+      result = Stack(
+        clipBehavior: Clip.none,
+        children: <Widget>[
+          button,
+          PositionedDirectional(
+            top: 3,
+            end: 3,
+            child: Container(
+              width: 9,
+              height: 9,
+              decoration: BoxDecoration(
+                color: AppColors.accent,
+                shape: BoxShape.circle,
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      );
+    }
+    if (semanticLabel == null) {
+      return result;
+    }
+    return Semantics(
+      button: true,
+      toggled: toggled,
+      label: semanticLabel,
+      child: ExcludeSemantics(child: result),
     );
   }
 }

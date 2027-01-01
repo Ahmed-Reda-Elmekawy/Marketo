@@ -71,6 +71,11 @@ abstract final class AppRouter {
                 const CategoriesPage(),
           ),
           GoRoute(
+            path: AppRoutes.favourites,
+            builder: (BuildContext context, GoRouterState state) =>
+                const FavouritesPage(),
+          ),
+          GoRoute(
             path: AppRoutes.cart,
             builder: (BuildContext context, GoRouterState state) =>
                 const CartPage(),
@@ -175,11 +180,6 @@ abstract final class AppRouter {
         path: AppRoutes.search,
         builder: (BuildContext context, GoRouterState state) =>
             const SearchPage(),
-      ),
-      GoRoute(
-        path: AppRoutes.favourites,
-        builder: (BuildContext context, GoRouterState state) =>
-            const FavouritesPage(),
       ),
       GoRoute(
         path: AppRoutes.checkout,

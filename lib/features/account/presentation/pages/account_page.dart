@@ -318,7 +318,7 @@ class AccountPage extends StatelessWidget {
                         _MenuRow(
                           icon: Icons.favorite_border_rounded,
                           label: l10n.t('account.favourites'),
-                          onTap: () => context.push(AppRoutes.favourites),
+                          onTap: () => context.go(AppRoutes.favourites),
                         ),
                         _MenuRow(
                           icon: Icons.notifications_none_rounded,
