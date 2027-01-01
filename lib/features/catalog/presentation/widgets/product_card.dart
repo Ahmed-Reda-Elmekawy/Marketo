@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../core/widgets/bidi_text.dart';
 import '../../../../core/widgets/price_tag.dart';
 import '../../../../core/widgets/quantity_stepper.dart';
 import '../../../cart/presentation/cubit/cart_cubit.dart';
@@ -120,8 +121,9 @@ class ProductCard extends StatelessWidget {
                     children: <Widget>[
                       SizedBox(
                         height: 32,
-                        child: Text(
+                        child: BidiText(
                           product.name(language),
+                          expand: true,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_header.dart';
+import '../../../../core/widgets/bidi_text.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/price_tag.dart';
 import '../../../../core/widgets/primary_button.dart';
@@ -93,8 +94,9 @@ class _ProductPageState extends State<ProductPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
                           if (categoryName.isNotEmpty) ...<Widget>[
-                            Text(
+                            BidiText(
                               categoryName,
+                              expand: true,
                               style: TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -103,8 +105,9 @@ class _ProductPageState extends State<ProductPage> {
                             ),
                             const SizedBox(height: 4),
                           ],
-                          Text(
+                          BidiText(
                             product.name(language),
+                            expand: true,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -163,10 +166,11 @@ class _ProductPageState extends State<ProductPage> {
                           const SizedBox(height: 16),
                           Divider(height: 1, color: AppColors.border),
                           const SizedBox(height: 16),
-                          Text(
+                          BidiText(
                             product.description(language).trim().isEmpty
                                 ? l10n.t('product.noDescription')
                                 : product.description(language),
+                            expand: true,
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w600,
@@ -178,8 +182,9 @@ class _ProductPageState extends State<ProductPage> {
                               g < product.effectiveVariantGroups.length;
                               g++) ...<Widget>[
                             const SizedBox(height: 16),
-                            Text(
+                            BidiText(
                               product.effectiveVariantGroups[g].name(language),
+                              expand: true,
                               style: TextStyle(
                                 fontSize: 12.5,
                                 fontWeight: FontWeight.w700,
@@ -227,7 +232,7 @@ class _ProductPageState extends State<ProductPage> {
                                                   : 1,
                                         ),
                                       ),
-                                      child: Text(
+                                      child: BidiText(
                                         product.effectiveVariantGroups[g]
                                             .values(language)[v],
                                         style: TextStyle(

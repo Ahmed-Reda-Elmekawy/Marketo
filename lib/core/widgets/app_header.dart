@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 import '../theme/app_colors.dart';
+import 'bidi_text.dart';
 import '../theme/app_spacing.dart';
 
 /// 40 × 40 rounded square icon button with the optional unread dot.
@@ -373,7 +374,7 @@ class FilterPill extends StatelessWidget {
                 ),
                 const SizedBox(width: 4),
               ],
-              Text(
+              BidiText(
                 label,
                 // Long category names widen the pill instead of wrapping
                 // onto a second line or being truncated.

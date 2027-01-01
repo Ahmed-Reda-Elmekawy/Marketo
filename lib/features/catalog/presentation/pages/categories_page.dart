@@ -7,6 +7,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_shadows.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_header.dart';
+import '../../../../core/widgets/bidi_text.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/error_state.dart';
 import '../../../../core/widgets/loading_skeleton.dart';
@@ -211,7 +212,7 @@ class _CategoriesPageState extends State<CategoriesPage> {
                     // instead of being truncated with an ellipsis.
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
-                      child: Text(
+                      child: BidiText(
                         category.name(language),
                         maxLines: 1,
                         softWrap: false,

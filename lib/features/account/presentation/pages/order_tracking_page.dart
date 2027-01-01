@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart' hide Banner;
 import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/app_header.dart';
+import '../../../../core/widgets/bidi_text.dart';
 import '../../../../core/widgets/banner.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/price_tag.dart';
@@ -423,8 +424,9 @@ class _ItemRow extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Text(
+              BidiText(
                 line.name(language),
+                expand: true,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(

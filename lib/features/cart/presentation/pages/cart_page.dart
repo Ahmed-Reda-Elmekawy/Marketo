@@ -6,6 +6,7 @@ import '../../../../core/routing/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_header.dart';
+import '../../../../core/widgets/bidi_text.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/price_tag.dart';
 import '../../../../core/widgets/primary_button.dart';
@@ -202,8 +203,9 @@ class _CartLine extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(
+                BidiText(
                   product.name(language),
+                  expand: true,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -215,8 +217,9 @@ class _CartLine extends StatelessWidget {
                 ),
                 if (item.variantLabel.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 4),
-                  Text(
+                  BidiText(
                     item.variantLabel,
+                    expand: true,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
