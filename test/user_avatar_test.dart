@@ -28,13 +28,20 @@ void main() {
 
     testWidgets('an unreadable photo file falls back to the default icon',
         (WidgetTester tester) async {
+      // Sync IO: awaiting real file IO inside testWidgets' fake-async
+      // zone never completes.
       final Directory dir =
-          await Directory.systemTemp.createTemp('marketo_avatar_test');
+          Directory.systemTemp.createTempSync('marketo_avatar_test');
       addTearDown(() => dir.delete(recursive: true));
       final File corrupt = File('${dir.path}/avatar.jpg');
-      await corrupt.writeAsString('not an image');
+      corrupt.writeAsStringSync('not an image');
 
-      await tester.pumpWidget(_host(UserAvatar(avatarPath: corrupt.path)));
+      // Image decoding is real async work, so mount and let it fail
+      // inside runAsync, then rebuild so the error fallback shows.
+      await tester.runAsync(() async {
+        await tester.pumpWidget(_host(UserAvatar(avatarPath: corrupt.path)));
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+      });
       await tester.pump();
 
       expect(find.byIcon(Icons.person_rounded), findsOneWidget);
