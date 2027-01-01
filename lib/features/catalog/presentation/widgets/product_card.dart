@@ -209,7 +209,8 @@ class _CartControl extends StatelessWidget {
               sum + (item.product.id == product.id ? item.quantity : 0),
         );
         if (qty == 0) {
-          // Icon-only add button (48x48, cart glyph, no text label);
+          // Simple add icon with no background: an outline cart with a
+          // small amber plus. The 48x48 tap target stays invisible and
           // the localized label is kept for screen readers.
           return Align(
             alignment: AlignmentDirectional.centerEnd,
@@ -217,18 +218,32 @@ class _CartControl extends StatelessWidget {
               button: true,
               label: AppLocalizations.of(context).t('home.addToCart'),
               child: Material(
-                color: AppColors.primary,
-                borderRadius: BorderRadius.circular(14),
+                color: Colors.transparent,
+                shape: const CircleBorder(),
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  customBorder: const CircleBorder(),
                   onTap: () => context.read<CartCubit>().add(product),
                   child: SizedBox(
                     width: 48,
                     height: 48,
-                    child: Icon(
-                      Icons.shopping_cart_rounded,
-                      size: 22,
-                      color: AppColors.tokens.onAmber,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: <Widget>[
+                        Icon(
+                          Icons.shopping_cart_outlined,
+                          size: 26,
+                          color: AppColors.ink,
+                        ),
+                        PositionedDirectional(
+                          top: 4,
+                          end: 4,
+                          child: Icon(
+                            Icons.add_rounded,
+                            size: 15,
+                            color: AppColors.accentInk,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -236,16 +251,59 @@ class _CartControl extends StatelessWidget {
             ),
           );
         }
+        // Added state is unmistakable: a filled success-green cart with
+        // a check badge, next to the quantity stepper.
         return SizedBox(
-          height: 44,
-          child: Center(
-            child: QuantityStepper(
-              compact: true,
-              value: qty,
-              onIncrement: () => context.read<CartCubit>().add(product),
-              onDecrement: () =>
-                  context.read<CartCubit>().decrement(product.id),
-            ),
+          height: 48,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: <Widget>[
+              ExcludeSemantics(
+                child: SizedBox(
+                  width: 40,
+                  height: 48,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: <Widget>[
+                      Icon(
+                        Icons.shopping_cart_rounded,
+                        size: 26,
+                        color: AppColors.success,
+                      ),
+                      PositionedDirectional(
+                        top: 5,
+                        end: 1,
+                        child: Container(
+                          width: 16,
+                          height: 16,
+                          decoration: BoxDecoration(
+                            color: AppColors.success,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: AppColors.card,
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Icon(
+                            Icons.check_rounded,
+                            size: 11,
+                            color: AppColors.card,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 4),
+              QuantityStepper(
+                compact: true,
+                value: qty,
+                onIncrement: () => context.read<CartCubit>().add(product),
+                onDecrement: () =>
+                    context.read<CartCubit>().decrement(product.id),
+              ),
+            ],
           ),
         );
       },

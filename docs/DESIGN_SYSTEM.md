@@ -503,16 +503,16 @@ Notes:
   carousel and category chips stay horizontal, and vertical
   page scroll always wins over them.
 
-## Product card add-to-cart button
+## Product card add-to-cart icon
 
-- The card add control is never a bare `+`. In Figma (Home,
-  Favourites and Category Products, all four modes, draft and
-  approved) it is a 68x48 amber pill with radius 16, a cart icon
-  and the short label (`Add` in English, the Arabic equivalent in
-  Arabic), with dark on-amber content; the price sits opposite it
-  and long prices step down a size instead of wrapping.
-- In the app the same control spans the card width under the
-  price: 44 high, radius 14, amber, `add_shopping_cart` icon plus
-  the full add-to-cart label. Once the item is in the cart it
-  becomes the quantity stepper at the same 44 height, so the card
-  does not jump.
+- The card add control is a simple icon with no background. In
+  Figma (Home, Favourites and Category Products, all four modes,
+  draft and approved) and in the app it is an outline cart with a
+  small amber plus inside an invisible 48x48 tap target at the end
+  of the price row; the price sits opposite it and long prices step
+  down a size instead of wrapping.
+- Once the item is in the cart the icon turns success-green with a
+  check badge, so added and not-added are unmistakable at a glance.
+  In the app the quantity stepper sits beside the added icon at the
+  same 48 height, so the card does not jump.
+
