@@ -7,9 +7,12 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_header.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../widgets/auth_chrome.dart';
 
-/// Code sent (frame 12): confirmation with the destination address and the
-/// way into the password reset steps.
+/// Code sent (frame 12): the 168 x 68 MARKETO wordmark centered
+/// under the back bar (white at night, navy in daylight, as on the
+/// other auth screens), then the confirmation with the destination
+/// address and the way into the password reset steps.
 class CodeSentPage extends StatelessWidget {
   const CodeSentPage({this.target = '', super.key});
 
@@ -28,6 +31,8 @@ class CodeSentPage extends StatelessWidget {
                   ? context.pop()
                   : context.go(AppRoutes.forgotPassword),
             ),
+            const AuthWordmark(),
+            const SizedBox(height: 4),
             Expanded(
               child: Center(
                 child: SingleChildScrollView(

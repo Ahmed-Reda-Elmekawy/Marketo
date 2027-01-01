@@ -7,9 +7,12 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_header.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../widgets/auth_chrome.dart';
 
-/// Password changed (frame 15): confirmation handing the shopper back to
-/// sign-in with the new password.
+/// Password changed (frame 15): the 168 x 68 MARKETO wordmark
+/// centered under the back bar (white at night, navy in daylight,
+/// as on the other auth screens), then the confirmation handing
+/// the shopper back to sign-in with the new password.
 class PasswordChangedPage extends StatelessWidget {
   const PasswordChangedPage({super.key});
 
@@ -24,6 +27,8 @@ class PasswordChangedPage extends StatelessWidget {
               showBack: true,
               onBack: () => context.go(AppRoutes.signIn),
             ),
+            const AuthWordmark(),
+            const SizedBox(height: 4),
             Expanded(
               child: Center(
                 child: SingleChildScrollView(

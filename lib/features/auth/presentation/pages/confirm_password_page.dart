@@ -9,9 +9,12 @@ import '../../../../core/widgets/app_header.dart';
 import '../../../../core/widgets/banner.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../widgets/auth_chrome.dart';
 
-/// Confirm password (frame 13): type the password twice and see live whether
-/// the two entries match.
+/// Confirm password (frame 13): the 168 x 68 MARKETO wordmark
+/// centered under the back bar (white at night, navy in daylight,
+/// as on the other auth screens); type the password twice and see
+/// live whether the two entries match.
 class ConfirmPasswordPage extends StatefulWidget {
   const ConfirmPasswordPage({super.key});
 
@@ -31,8 +34,7 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
     super.dispose();
   }
 
-  bool get _bothFilled =>
-      _password.text.isNotEmpty && _confirm.text.isNotEmpty;
+  bool get _bothFilled => _password.text.isNotEmpty && _confirm.text.isNotEmpty;
   bool get _matches => _bothFilled && _password.text == _confirm.text;
 
   @override
@@ -43,6 +45,8 @@ class _ConfirmPasswordPageState extends State<ConfirmPasswordPage> {
         child: Column(
           children: <Widget>[
             const MarketoAppBar(showBack: true),
+            const AuthWordmark(),
+            const SizedBox(height: 4),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(

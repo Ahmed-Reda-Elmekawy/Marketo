@@ -11,9 +11,13 @@ import '../../../../core/widgets/code_input.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/presentation/cubit/account_cubit.dart';
+import '../widgets/auth_chrome.dart';
 import '../widgets/resend_timer.dart';
 
-/// Verify phone (frame 10): six code boxes for the account's phone number.
+/// Verify phone (frame 10): the 168 x 68 MARKETO wordmark centered
+/// under the back bar (white at night, navy in daylight, as on the
+/// other auth screens), then six code boxes for the account's phone
+/// number.
 class VerifyPhonePage extends StatefulWidget {
   const VerifyPhonePage({this.target = '', super.key});
 
@@ -80,6 +84,8 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
         child: Column(
           children: <Widget>[
             const MarketoAppBar(showBack: true),
+            const AuthWordmark(),
+            const SizedBox(height: 4),
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
@@ -163,11 +169,7 @@ class _VerifyPhonePageState extends State<VerifyPhonePage> {
                   ResendTimer(
                     key: _timerKey,
                     onResend: () async => _resend(),
-                    builder: (
-                      BuildContext context,
-                      int remaining,
-                      bool canResend,
-                    ) {
+                    builder: (BuildContext context, int remaining, bool canResend) {
                       return Row(
                         children: <Widget>[
                           Expanded(

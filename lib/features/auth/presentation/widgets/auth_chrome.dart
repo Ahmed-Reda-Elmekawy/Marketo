@@ -5,7 +5,9 @@ import '../../../../core/theme/design_tokens.dart';
 
 /// Shared chrome for the approved wordmark-only auth screens
 /// (login, sign up, verify email, email OTP, forgot password, reset
-/// OTP, new password): the 48 x 48 back button with its vector
+/// OTP, new password, verify phone, code sent, confirm password,
+/// password changed and the order-success confirmation): the
+/// 48 x 48 back button with its vector
 /// chevron centered inside, the brush MARKETO wordmark, the amber
 /// primary / surface secondary buttons, the centered title/subtitle
 /// screen layout and the amber underlined link. Geometry and colors

@@ -10,9 +10,13 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/order_record.dart';
 import '../../../account/presentation/cubit/account_cubit.dart';
+import '../../../auth/presentation/widgets/auth_chrome.dart';
 
-/// Success (frame 23): confirms the placed order with its number, ETA and
-/// money summary. Cash on delivery is the only payment method.
+/// Success (frame 23): the 168 x 68 MARKETO wordmark centered at
+/// the top (white at night, navy in daylight, as on the account
+/// confirmation screens), then the placed order with its number,
+/// ETA and money summary. Cash on delivery is the only payment
+/// method.
 class SuccessPage extends StatelessWidget {
   const SuccessPage({this.order, this.orderNumber = '', super.key});
 
@@ -22,7 +26,8 @@ class SuccessPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations l10n = AppLocalizations.of(context);
-    final OrderRecord? record = order ??
+    final OrderRecord? record =
+        order ??
         (orderNumber.isEmpty
             ? null
             : context.read<AccountCubit>().orderById(orderNumber));
@@ -37,19 +42,29 @@ class SuccessPage extends StatelessWidget {
       child: Scaffold(
         body: SafeArea(
           child: record == null
-              ? EmptyState(
-                  icon: Icons.receipt_long_outlined,
-                  title: l10n.t('success.title'),
-                  message: l10n.t('success.body'),
-                  actionLabel: l10n.t('success.continue'),
-                  onAction: () => context.go(AppRoutes.catalog),
+              ? Column(
+                  children: <Widget>[
+                    const SizedBox(height: 8),
+                    const AuthWordmark(),
+                    Expanded(
+                      child: EmptyState(
+                        icon: Icons.receipt_long_outlined,
+                        title: l10n.t('success.title'),
+                        message: l10n.t('success.body'),
+                        actionLabel: l10n.t('success.continue'),
+                        onAction: () => context.go(AppRoutes.catalog),
+                      ),
+                    ),
+                  ],
                 )
               : Column(
                   children: <Widget>[
                     Expanded(
                       child: ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 20, 16),
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                         children: <Widget>[
+                          const AuthWordmark(),
+                          const SizedBox(height: 16),
                           Center(
                             child: Container(
                               width: 88,
@@ -206,10 +221,7 @@ class SuccessPage extends StatelessWidget {
                                       : l10n.money(record.shipping),
                                 ),
                                 const SizedBox(height: 12),
-                                Divider(
-                                  height: 1,
-                                  color: AppColors.border,
-                                ),
+                                Divider(height: 1, color: AppColors.border),
                                 const SizedBox(height: 12),
                                 _SummaryRow(
                                   label: l10n.t('success.totalDue'),
@@ -223,7 +235,7 @@ class SuccessPage extends StatelessWidget {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 4, 20, 16),
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
